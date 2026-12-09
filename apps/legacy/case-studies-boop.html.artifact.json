@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "case-studies-boop.html",
+  "entry": "case-studies-boop.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T21:20:00.000000Z",
+  "updatedAt": "2026-11-11T21:20:00.000000Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

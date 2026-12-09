@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "case-studies-blueflame.html",
+  "entry": "case-studies-blueflame.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T03:37:50.048Z",
+  "updatedAt": "2026-11-11T03:37:50.048Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

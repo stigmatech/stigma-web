@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-b2b-demo-form-optimization.html",
+  "entry": "blog-b2b-demo-form-optimization.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.849Z",
+  "updatedAt": "2026-11-11T14:42:36.849Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

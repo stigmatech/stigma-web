@@ -1,0 +1,11 @@
+<svg width="225" height="33" viewBox="0 0 225 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2.5" width="221" height="28" rx="4" fill="#FFFFFF"/>
+  <!-- Stigma Cobalt Delta Mark -->
+  <path d="M18.5 8.5L26.5 23.5H10.5L18.5 8.5Z" fill="#0004F6"/>
+  <path d="M18.5 14L22.2 21H14.8L18.5 14Z" fill="#9AA2FF"/>
+  <!-- Managed Intelligence text -->
+  <text x="34" y="20.5" fill="#0C1B2A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" letter-spacing="-0.02em">Managed Intelligence</text>
+  <!-- Dark MIP pill -->
+  <rect x="163" y="8" width="53" height="17" rx="3" fill="#020305"/>
+  <text x="189.5" y="19.5" fill="#FFFFFF" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">MIP · QC</text>
+</svg>

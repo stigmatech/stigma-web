@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "get-in-touch.html",
+  "entry": "get-in-touch.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T15:21:57.437Z",
+  "updatedAt": "2026-11-11T15:21:57.437Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

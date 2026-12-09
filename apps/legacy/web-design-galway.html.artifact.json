@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web-design-galway.html",
+  "entry": "web-design-galway.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-12T02:20:00.000000Z",
+  "updatedAt": "2026-11-12T02:20:00.000000Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

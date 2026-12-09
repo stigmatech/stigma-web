@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<!-- Recreation of a legencymedia.com blog article for design reference. All trademarks, copy, imagery and fonts belong to Legency Media / Fionn Design Limited. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B Website Performance Scorecard: 12 Evidence Checks | Legency Media</title>
+  <meta name="description" content="Assess your B2B website with 12 evidence checks covering buyer needs, lead quality, CRO and measurement. Includes a worksheet and worked example.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preload" href="assets/fonts/PPFrama-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPFramaText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/service-support.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+    <div class="nav__wrap">
+      <div class="nav__bar" data-nav-bar>
+        <div class="nav__top">
+          <a class="nav__logo" href="#top" aria-label="Legency Media home">
+            <img src="assets/img/logo.svg" alt="Legency Media" width="231" height="57">
+          </a>
+          <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+            <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav__toggle-words" aria-hidden="true">
+              <span class="nav__toggle-word nav__toggle-word--menu">Menu</span>
+              <span class="nav__toggle-word nav__toggle-word--close">Close</span>
+            </span>
+          </button>
+        </div>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__panel-inner">
+            <div class="nav__row">
+              <div class="nav__col nav__col--info">
+                <p class="nav__eyebrow">Site</p>
+                <ul class="nav__site-list">
+                  <li><a class="nav__li" href="index.html">Home</a></li>
+                  <li><a class="nav__li" href="about.html">About</a></li>
+                  <li><a class="nav__li" href="how-we-work.html">How we work</a></li>
+                  <li><a class="nav__li" href="case-studies.html">Case studies</a></li>
+                  <li><a class="nav__li" href="blog.html">Blog</a></li>
+                  <li><a class="nav__li" href="resources.html">Resources</a></li>
+                  <li><a class="nav__li" href="get-in-touch.html">Get in touch</a></li>
+                </ul>
+                <div class="nav__social">
+                  <a href="https://www.linkedin.com/company/legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-9h4v1.5"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                  <a href="https://webflow.com/@legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on Webflow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l4 11 4-7 3 7 5-11"/><path d="M16 7l4 11"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="nav__col nav__col--services">
+                <button class="nav__acc-head" type="button" data-acc-toggle aria-expanded="false" aria-controls="nav-services">
+                  <span>Services</span>
+                  <span class="nav__acc-chip" aria-hidden="true"><i></i><i></i></span>
+                </button>
+                <div class="nav__acc" id="nav-services" data-acc>
+                  <div class="nav__acc-clip">
+                    <p class="nav__eyebrow">Services</p>
+                    <div class="nav__services">
+                      <div class="nav__group">
+                        <span class="nav__group-label">Websites</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-webflow-enterprise.html"><span class="nav__link-title">Webflow Enterprise</span><span class="nav__link-blurb">Webflow builds for complex sites and the teams who manage them.</span></a>
+                          <a class="nav__link" href="services-webflow-support.html"><span class="nav__link-title">Webflow support</span><span class="nav__link-blurb">Ongoing development and technical support for your Webflow site.</span></a>
+                          <a class="nav__link" href="services-wordpress-to-webflow-migration.html"><span class="nav__link-title">WordPress to Webflow</span><span class="nav__link-blurb">A planned migration with URL mapping, redirects and search checks.</span></a>
+                          <a class="nav__link" href="services-astro-agency.html"><span class="nav__link-title">Astro web development</span><span class="nav__link-blurb">Fast static sites in your own repository, on the same design system.</span></a>
+                          <a class="nav__link" href="b2b-web-design.html"><span class="nav__link-title">B2B web design</span><span class="nav__link-blurb">Pages that answer the questions buyers and their colleagues ask.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Search &amp; AI</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-search-ai-visibility.html"><span class="nav__link-title">SEO and AI visibility</span><span class="nav__link-blurb">SEO and AI visibility work based on how buyers research your category.</span></a>
+                          <a class="nav__link" href="services-aeo-agency.html"><span class="nav__link-title">AEO agency</span><span class="nav__link-blurb">Improve how AI tools find and describe your business, with citation tracking.</span></a>
+                          <a class="nav__link" href="services-technical-seo.html"><span class="nav__link-title">Technical SEO</span><span class="nav__link-blurb">Fix technical issues affecting search visibility and page performance.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Conversion</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-conversion-rate-optimization.html"><span class="nav__link-title">Conversion rate optimisation</span><span class="nav__link-blurb">Review key pages, improve conversion and test changes where traffic allows.</span></a>
+                          <a class="nav__link" href="services-conversion-measurement.html"><span class="nav__link-title">Measurement &amp; reporting</span><span class="nav__link-blurb">Reliable tracking and monthly reports on progress and next steps.</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nav__book">
+                      <p class="nav__book-title">Let’s talk about your next priorities.</p>
+                      <a class="btn btn--white" href="get-in-touch.html">
+                        <span class="btn__label">Get in touch</span>
+                        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--blue nav__cta" href="get-in-touch.html">
+        <span class="btn__label">Get in touch</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </header>
+
+<main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B2B Website Performance Scorecard: 12 Evidence Checks","description":"Assess your B2B website with 12 evidence checks covering buyer needs, lead quality, CRO and measurement. Includes a worksheet and worked example.","datePublished":"2026-09-29","dateModified":"2026-09-29","image":"https://legencymedia.com/img/covers/b2b-website-performance-scorecard-abstract.jpg","author":{"@type":"Person","name":"Fionn Lennon","image":"https://legencymedia.com/img/authors/fionn-lennon.png","url":"https://legencymedia.com/about/","jobTitle":"Founder, Legency Media"},"publisher":{"@type":"Organization","name":"Legency Media","url":"https://legencymedia.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://legencymedia.com/blog/b2b-website-performance-scorecard/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://legencymedia.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://legencymedia.com/blog/"},{"@type":"ListItem","position":3,"name":"B2B Website Performance Scorecard: 12 Evidence Checks","item":"https://legencymedia.com/blog/b2b-website-performance-scorecard/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good B2B website score?","acceptedAnswer":{"@type":"Answer","text":"The useful result is a supported set of decisions. This scorecard counts supported checks, gaps, unknowns and exclusions separately. It does not assign a universal pass mark. The importance of each gap depends on the task it blocks and the buyers it affects."}},{"@type":"Question","name":"Can we use this before a redesign?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use it to identify which constraints a redesign must solve and which parts already work. Attach the findings to the brief, with baseline measures and an owner for each requirement."}},{"@type":"Question","name":"Does every CRO recommendation need an A/B test?","acceptedAnswer":{"@type":"Answer","text":"A/B testing is useful when a controlled comparison can answer the decision at the available sample size. Reproduced defects, accessibility failures and missing measurement can be addressed and verified directly. Record the type of evidence used and avoid claiming experimental lift from an untested change."}},{"@type":"Question","name":"Can Rialto supply the evidence?","acceptedAnswer":{"@type":"Answer","text":"Rialto can supply saved behaviour, acquisition, content and AI-answer observations where the project has coverage. Check their dates and definitions. Qualification, buyer interviews and delivery decisions still require evidence from the team and its systems."}}]}</script><header class="posthead"><div class="container posthead__inner"><div class="posthead__text"><p class="posthead__kicker"><a class="posthead__crumb" href="blog.html">Blog</a><span class="posthead__sep" aria-hidden="true">/</span><span class="label posthead__tag">CRO</span></p><h1 class="posthead__title">B2B Website Performance Scorecard: 12 Evidence Checks</h1><p class="posthead__summary">A practical worksheet for deciding what to improve, what to measure and what to leave alone.</p></div><img class="posthead__cover" src="assets/img/covers/b2b-website-performance-scorecard-abstract.jpg" srcset="/img/covers/b2b-website-performance-scorecard-abstract.jpg 1600w, /img/covers/b2b-website-performance-scorecard-abstract-2x.jpg 3200w" sizes="(min-width: 901px) 44vw, 100vw" alt="Abstract blue dithered field with the centred headline What should you fix?" width="1600" height="1067" fetchpriority="high"></div></header><div class="container post" data-toc-wrap data-toc-offset="120" data-toc-levels="h2,h3"><aside class="post__rail"><div class="post__meta-row"><span class="post__meta-label">Published</span><time datetime="2026-09-29">September 29, 2026</time></div><div class="post__meta-row"><span class="post__meta-label">Last updated</span><time datetime="2026-09-29">September 29, 2026</time></div><div class="post__meta-row post__meta-row--author"><span class="post__meta-label">Author</span><span class="post__author"><img class="post__author-img" src="assets/img/authors/fionn-lennon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="post__author-text"><span>Fionn Lennon</span><span class="post__author-role">Founder, Legency Media</span></span></span></div><div class="post__share"><span class="post__share-label">Share</span><div class="post__share-icons"><button type="button" data-copy-link aria-label="Copy link to this article"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span class="post__copied" aria-hidden="true">Copied!</span></button><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flegencymedia.com%2Fblog%2Fb2b-website-performance-scorecard%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.4 8.1h4.2V23H.4V8.1Zm7.1 0h4.02v2.03h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V23h-4.19v-7.28c0-1.74-.03-3.97-2.42-3.97-2.42 0-2.79 1.89-2.79 3.84V23H7.5V8.1Z"></path></svg></a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Flegencymedia.com%2Fblog%2Fb2b-website-performance-scorecard%2F&amp;text=B2B%20Website%20Performance%20Scorecard%3A%2012%20Evidence%20Checks" target="_blank" rel="noopener" aria-label="Share on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.22-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg></a></div></div><div class="post__rail-sticky" data-lenis-prevent><div class="post__toc"><span class="post__toc-label">On this page</span><nav data-toc-list class="toc-list" aria-label="On this page"><a data-toc-link data-toc-item data-toc-status="active" href="#" class="toc-link"><span data-toc-text="">Section</span></a></nav></div></div></aside><article class="post__body"><div class="prose" data-toc-content><p>A B2B website performance scorecard helps a marketing team connect website observations to decisions. It should show who the site attracts, whether buyers can evaluate the offer, where the enquiry process needs work and which changes have enough evidence to justify investment.</p>
+<p>Use the 12 checks below to review a homepage, a priority service or product page, and the path to an enquiry. Each check asks for an evidence record and a next action. The result is a list of priorities you can discuss with sales, your website team and leadership.</p>
+<p>The scorecard works for a site on Webflow or another platform. It also works when traffic is too low for a useful A/B test. Conversion rate optimisation, or CRO, includes research, measurement and usability repairs as well as controlled experiments.</p>
+<h2 id="how-do-you-use-the-b2b-website-performance-scorecard">How do you use the B2B website performance scorecard?</h2>
+<p>Choose one audience and one commercial outcome before reviewing pages. For example: heads of operations at software companies evaluating an implementation partner, with a qualified discovery call as the outcome.</p>
+<p>Record the period, the pages and the evidence available. Start with complete weeks or months so that a partial day does not distort the comparison. Note campaigns, outages or tracking changes that could affect the figures.</p>
+<p>For each check, use one of four statuses:</p>
+<ul>
+<li><strong>Supported:</strong> current evidence meets the requirement you wrote down.</li>
+<li><strong>Gap:</strong> a specific observation shows an unmet requirement.</li>
+<li><strong>Unknown:</strong> evidence is missing, too old or too thin.</li>
+<li><strong>Not applicable:</strong> the check does not fit this purchase or page. Record why.</li>
+</ul>
+<p>Count the statuses to show how much of the review is supported. Keep them separate. We do not turn the count into a revenue prediction or an industry percentile. A broken form deserves action even when every other check looks healthy.</p>
+<p>Use this record for each finding:</p>
+<blockquote>
+<p>Page and audience:<br>
+Requirement:<br>
+Status:<br>
+Evidence, source and date:<br>
+What remains uncertain:<br>
+Proposed action:<br>
+Owner and review date:<br>
+Measure of success:</p>
+</blockquote>
+<p>The worksheet is the working document. Keep links to screenshots, analytics reports, research notes and CRM records beside the relevant entry.</p>
+<h2 id="can-buyers-understand-and-assess-the-offer">Can buyers understand and assess the offer?</h2>
+<p>These first four checks examine the decisions someone needs to make before contacting you. An early <a href="https://www.nngroup.com/articles/b2b-usability/">Nielsen Norman Group study of B2B usability</a> found that research and multi-person purchasing created information needs extending beyond a transaction. That research dates to 2006. Use it as a reason to investigate your own buyers’ tasks, with current customer evidence guiding the details.</p>
+<h3 id="1-the-page-identifies-a-buyer-and-a-problem">1. The page identifies a buyer and a problem</h3>
+<p>Ask a person who fits the audience to read the page and explain who it serves, what it helps them do and when they would consider it. Write down their interpretation before explaining your own.</p>
+<p><strong>Evidence to collect:</strong> the exact words on the page, the participant’s explanation and the part that caused uncertainty.</p>
+<p><strong>A gap looks like:</strong> a buyer can name the broad category but cannot tell whether the service supports their company size, use case or implementation needs.</p>
+<p><strong>Next action:</strong> clarify the audience or use case in the opening copy, then repeat the task with another relevant buyer. A colleague’s preference alone does not establish comprehension.</p>
+<h3 id="2-the-page-answers-a-real-evaluation-question">2. The page answers a real evaluation question</h3>
+<p>Review recent discovery-call notes, sales objections and lost-opportunity reasons. Select one question that buyers need answered at this point, such as what a migration includes or how an existing integration will work.</p>
+<p><strong>Evidence to collect:</strong> where the question came from and the passage that answers it.</p>
+<p><strong>A gap looks like:</strong> the answer exists in sales conversations but is missing from the product or service page. Another common gap is an answer that requires readers to understand internal terminology.</p>
+<p><strong>Next action:</strong> publish a direct answer in the relevant context. Give technical detail its own supporting page when the decision requires it. Link to that detail where the question arises.</p>
+<h3 id="3-claims-have-relevant-proof">3. Claims have relevant proof</h3>
+<p>Match each important claim to evidence of the same outcome. Delivery examples support delivery capability. A page-speed result supports a performance claim. An experiment about button clicks supports a claim about those clicks.</p>
+<p><strong>Evidence to collect:</strong> the source, metric, period and conditions behind each claim. Record public-use permission for customer material.</p>
+<p><strong>A gap looks like:</strong> a headline promises revenue growth while the accompanying case reports traffic or engagement. A logo alone also leaves the reader to infer what work was done.</p>
+<p><strong>Next action:</strong> narrow the wording to what the evidence demonstrates, or gather the missing evidence. The <a href="blog-5-trust-signals-every-b2b-homepage-needs.html">B2B website trust guide</a> covers how to present proof alongside the offer.</p>
+<h3 id="4-the-next-step-has-a-clear-commitment">4. The next step has a clear commitment</h3>
+<p>Read the CTA and destination together. Can a buyer tell what they will receive, what information they need to provide and what happens after they act?</p>
+<p><strong>Evidence to collect:</strong> the button label, destination heading, required fields and confirmation message.</p>
+<p><strong>A gap looks like:</strong> “See the platform” opens a sales qualification form with no explanation. A resource invitation that unexpectedly asks for project budget is another mismatch.</p>
+<p><strong>Next action:</strong> describe the actual next step beside the CTA. Give someone still researching a useful route, such as a public checklist or worked example. Reserve detailed qualification for a request that needs it.</p>
+<h2 id="where-should-cro-measurement-start">Where should CRO measurement start?</h2>
+<p>Start with the difference between a visit, a submitted form and a qualified opportunity. Checks five through eight establish whether the numbers describe progress through the intended process.</p>
+<h3 id="5-traffic-sources-can-be-compared-on-a-consistent-basis">5. Traffic sources can be compared on a consistent basis</h3>
+<p>Separate major sources before interpreting a change in the site-wide conversion rate. Record the landing page and campaign where available.</p>
+<p><strong>Evidence to collect:</strong> visits and enquiries by source, together with the attribution method and the share with missing source data.</p>
+<p><strong>A gap looks like:</strong> a large referral spike lowers the overall enquiry rate, and the team concludes that the website has become less effective. The audience mix may have changed.</p>
+<p><strong>Next action:</strong> compare the established sources separately, then assess the new source on its own evidence. Google Analytics distinguishes <a href="https://support.google.com/analytics/answer/11080067?hl=en">user, session and event acquisition scopes</a>; choose the scope deliberately. Use the same definition in each comparison.</p>
+<h3 id="6-the-enquiry-path-has-measurable-stages">6. The enquiry path has measurable stages</h3>
+<p>A useful lead-generation path might contain page view, form start, valid submission and sales acceptance. Use the stages your system can reliably capture.</p>
+<p><strong>Evidence to collect:</strong> distinct visits or people reaching each stage, the counting rule and a successful test record.</p>
+<p><strong>A gap looks like:</strong> the dashboard reports hundreds of CTA impressions alongside a small number of enquiries, without distinguishing exposure from action. Repeated form events can also inflate totals.</p>
+<p><strong>Next action:</strong> document the event definitions and verify one complete journey. Test retries and errors too. Reconcile successful submissions with the actual inbox or CRM before using them in a business report.</p>
+<h3 id="7-sales-qualification-reaches-the-website-review">7. Sales qualification reaches the website review</h3>
+<p>Agree what counts as a relevant enquiry. Include the reason for excluding supplier pitches, recruitment requests, duplicates and enquiries outside the service scope.</p>
+<p><strong>Evidence to collect:</strong> received date, source where known, qualification status, reason and review owner. Keep personal details in the appropriate private system.</p>
+<p><strong>A gap looks like:</strong> a campaign creates more submissions but the sales team accepts fewer useful conversations.</p>
+<p><strong>Next action:</strong> add a short qualification review to the reporting routine. Preserve both submitted and accepted counts. This lets the team see whether a change improved volume, quality or neither.</p>
+<h3 id="8-form-errors-can-be-diagnosed">8. Form errors can be diagnosed</h3>
+<p>Try the form on a phone and with keyboard navigation. Trigger a required-field error, correct it and complete the journey. Check that the system retains valid answers and confirms success clearly.</p>
+<p><strong>Evidence to collect:</strong> the device, the step, the error, whether recovery worked and whether the record arrived.</p>
+<p><strong>A gap looks like:</strong> the form says an answer is invalid without identifying the field or explaining how to fix it.</p>
+<p><strong>Next action:</strong> repair the observed fault and verify it again. The <a href="https://www.w3.org/WAI/tutorials/forms/notifications/">W3C guidance on form notifications</a> describes ways to communicate errors and successful completion accessibly. Four errors in analytics, without a reproduction or explanation, would be a finding to investigate.</p>
+<h2 id="are-visibility-and-delivery-being-measured-usefully">Are visibility and delivery being measured usefully?</h2>
+<p>The final checks connect acquisition, site quality and implementation to decisions. They also expose where more research is needed.</p>
+<h3 id="9-search-and-ai-visibility-have-named-questions-and-dates">9. Search and AI visibility have named questions and dates</h3>
+<p>List the commercial questions the site needs to answer. Link each question to an existing page, any search evidence and dated observations from AI answer checks.</p>
+<p><strong>Evidence to collect:</strong> query or prompt, market, engine, date, relevant page, observation and whether a valid answer was returned.</p>
+<p><strong>A gap looks like:</strong> a combined AI visibility percentage appears without the questions or denominator behind it.</p>
+<p><strong>Next action:</strong> record the observation set and preserve missing checks. Keep citations, referral visits and enquiries as separate measures. Google’s <a href="https://developers.google.com/search/docs/appearance/ai-features">guidance for AI search features</a> also places eligibility within its wider Search requirements; a checklist cannot guarantee inclusion in an answer.</p>
+<h3 id="10-performance-evidence-reflects-actual-use">10. Performance evidence reflects actual use</h3>
+<p>Identify whether reported performance comes from a laboratory test or real users. Check the priority page and device, then look for a specific usability consequence.</p>
+<p><strong>Evidence to collect:</strong> tool, date, page, device, available field sample and the observed issue.</p>
+<p><strong>A gap looks like:</strong> a single desktop test is treated as proof that the mobile form works well. Another gap is a low performance score with no investigation of which part of the experience is affected.</p>
+<p><strong>Next action:</strong> reproduce the slow or unstable interaction and investigate its cause. <a href="https://web.dev/articles/vitals">Web Vitals documentation</a> distinguishes field measurement from diagnostic tools. Its thresholds help assess performance; they do not estimate the additional leads a repair will generate.</p>
+<h3 id="11-the-proposed-test-has-a-feasible-sample">11. The proposed test has a feasible sample</h3>
+<p>Define the outcome, the eligible audience and the smallest change worth detecting. Estimate the sample and duration using the method supported by the experiment tool.</p>
+<p><strong>Evidence to collect:</strong> baseline rate, eligible traffic, chosen statistical settings, allocation, required sample and business deadline.</p>
+<p><strong>A gap looks like:</strong> the test needs several months of eligible visitors, but the team expects a decision next week.</p>
+<p><strong>Next action:</strong> change the research method or the decision scope. Buyer interviews, task-based usability sessions and a verified defect repair can still inform work. <a href="https://support.optimizely.com/hc/en-us/articles/4410288881293-Use-minimum-detectable-effect-when-you-design-an-experiment">Optimizely’s explanation of minimum detectable effect</a> is a useful starting point for sample planning.</p>
+<h3 id="12-every-priority-has-an-owner-and-acceptance-check">12. Every priority has an owner and acceptance check</h3>
+<p>Turn findings into work that someone can finish and verify.</p>
+<p><strong>Evidence to collect:</strong> a named owner, the precise change, dependencies, delivery date and acceptance check.</p>
+<p><strong>A gap looks like:</strong> “Improve conversions” remains on a task board for a month because nobody can tell what completion means.</p>
+<p><strong>Next action:</strong> write a concrete action such as “Explain the discovery-call format beside the form; verify the copy on phone and desktop; review qualified enquiries after two complete weeks.” Note that a before-and-after comparison cannot isolate the effect of the copy from other changes.</p>
+<h2 id="how-do-you-choose-the-first-improvement">How do you choose the first improvement?</h2>
+<p>Handle a reproduced failure that blocks a necessary task first. Then consider how many relevant buyers encounter a gap, how directly it affects their decision and how strong the evidence is. Estimate effort and dependencies before committing.</p>
+<p>Keep an “unknown” entry in the research queue when it could change a substantial investment decision. An unknown source split might justify a measurement task before a redesign.</p>
+<p>Use this sequence in the review meeting:</p>
+<ol>
+<li>Confirm the commercial outcome and the audience.</li>
+<li>Check whether any critical journey is broken.</li>
+<li>Choose a buyer question or task with a documented gap.</li>
+<li>Agree the smallest useful change or research activity.</li>
+<li>Record who owns it and how the result will be assessed.</li>
+</ol>
+<p>Avoid adding the same symptom to several workstreams. A confusing offer can affect hero copy, paid landing pages and forms; record the shared question once and specify where the answer needs to appear.</p>
+<h2 id="a-worked-example-for-a-b2b-service-website">A worked example for a B2B service website</h2>
+<p>Consider this illustrative month: 2,000 sessions, 80 sessions viewing the contact page, 12 submitted enquiries and four accepted opportunities. Sales has reviewed all 12 enquiries. A directory referral supplied 1,200 sessions and one submission, which was a supplier pitch. Other sources supplied 800 sessions, 11 submissions and all four accepted opportunities.</p>
+<p>The overall submission rate is 0.6%. The directory’s rate is approximately 0.08%; the other sources’ rate is approximately 1.38%. These are arithmetic descriptions of this invented example, with sessions as the denominator. They are not industry benchmarks.</p>
+<p>The review would record a source-quality finding and investigate how buyers reach the enquiry page. It would also ask what prevented the eight unaccepted submissions from qualifying. Changing button colour has no supporting evidence here.</p>
+<p>Suppose a usability session then shows that a relevant buyer cannot tell whether ongoing support includes development. That produces a specific copy task. The scorecard entry can carry the quote, affected page, owner and acceptance check without pretending that the observation predicts an uplift.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-a-good-b2b-website-score">What is a good B2B website score?</h3>
+<p>The useful result is a supported set of decisions. This scorecard counts supported checks, gaps, unknowns and exclusions separately. It does not assign a universal pass mark. The importance of each gap depends on the task it blocks and the buyers it affects.</p>
+<h3 id="can-we-use-this-before-a-redesign">Can we use this before a redesign?</h3>
+<p>Yes. Use it to identify which constraints a redesign must solve and which parts already work. Attach the findings to the brief, with baseline measures and an owner for each requirement.</p>
+<h3 id="does-every-cro-recommendation-need-an-ab-test">Does every CRO recommendation need an A/B test?</h3>
+<p>A/B testing is useful when a controlled comparison can answer the decision at the available sample size. Reproduced defects, accessibility failures and missing measurement can be addressed and verified directly. Record the type of evidence used and avoid claiming experimental lift from an untested change.</p>
+<h3 id="can-rialto-supply-the-evidence">Can Rialto supply the evidence?</h3>
+<p>Rialto can supply saved behaviour, acquisition, content and AI-answer observations where the project has coverage. Check their dates and definitions. Qualification, buyer interviews and delivery decisions still require evidence from the team and its systems.</p>
+<p>For help turning the completed worksheet into a measured work plan, <a href="get-in-touch.html">discuss your website priorities</a>. Our <a href="services-conversion-rate-optimization.html">CRO service</a> and <a href="services-conversion-measurement.html">measurement support</a> explain how that work is run.</p>
+</div></article></div><section class="section related"><div class="container"><div class="related__head"><span class="related__label">You May Also Like</span><h2 class="related__title">Related Articles</h2></div><ul class="related__grid"><li><a class="post-card" href="blog-b2b-landing-page-test-brief.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/b2b-landing-page-test-brief.jpg" alt="A blue dithered meeting room with a lit notebook beside the words Give the test a question." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">November 10, 2026</span></div><h3 class="post-card__title">A B2B Landing Page Brief for Conversion Testing</h3><p class="post-card__desc">Plan a B2B landing page test with a clear buyer question, evidence, useful metrics and a copyable brief for your marketing team.</p></a></li><li><a class="post-card" href="blog-ab-testing-case-studies-by-industry.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/ab-testing-case-studies-by-industry.jpg" alt="Two bridge spans over water in blue dither, framing the centred words Read beyond the lift." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">November 3, 2026</span></div><h3 class="post-card__title">A/B Testing Case Studies Across SaaS, Finance and Retail</h3><p class="post-card__desc">Read eight A/B testing cases with their metrics and limits, then turn the evidence into a useful experiment brief for a B2B website.</p></a></li><li><a class="post-card" href="blog-b2b-website-reporting-template.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/b2b-website-reporting-template.jpg" alt="A city grid at night in blue dither beneath the large centred words Make the numbers useful." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">October 27, 2026</span></div><h3 class="post-card__title">A B2B Website Reporting Template for Marketing Leaders</h3><p class="post-card__desc">Build a monthly B2B website report with qualified enquiries, acquisition, search and AI evidence, a worked example and clear next decisions.</p></a></li></ul></div></section></main>
+
+<footer class="site-footer">
+    <section class="closer">
+      <div class="closer__scene" aria-hidden="true"></div>
+      <div class="closer__ring" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <defs><path id="ring-path" d="M500,500 m-430,0 a430,430 0 1,1 860,0 a430,430 0 1,1 -860,0"></path></defs>
+          <text><textPath href="#ring-path">Get in touch — Get in touch — Get in touch — Get in touch — Get in touch — Get in touch —</textPath></text>
+        </svg>
+      </div>
+      <div class="closer__content">
+        <div class="closer__mark"><img src="assets/img/mark-white.svg" alt="" width="78" height="78"></div>
+        <h2 class="closer__title">Let’s talk about your next priorities.</h2>
+        <p class="closer__copy">Tell us what you want to improve and the support your team needs. We’ll review your enquiry and recommend the next step.</p>
+        <a class="btn btn--white" href="get-in-touch.html"><span class="btn__label">Get in touch</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__home" href="index.html" aria-label="Legency Media homepage">
+            <img class="footer__logo" src="assets/img/logo-white.svg" alt="Legency Media" width="441" height="115">
+          </a>
+          <div class="footer__badge"><img src="assets/img/badge-enterprise.svg" alt="Webflow Premium Partner — Enterprise" width="225" height="33" loading="lazy"></div>
+          <a class="footer__award" href="https://www.awwwards.com/" target="_blank" rel="noopener">
+            <span class="footer__award-copy"><span>Awwwards</span><span class="footer__award-name">Honorable Mention</span></span>
+            <span class="footer__award-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="footer__prefsrc" href="https://www.google.com/preferences/source?q=legencymedia.com" target="_blank" rel="noopener">
+            <img src="assets/img/google-preferred-source-dark.png" alt="Add as a preferred source on Google" width="338" height="107" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer__col" aria-label="Websites">
+          <h3>Websites<span class="footer__count">10</span></h3>
+          <ul>
+            <li><a href="services-webflow-enterprise.html">Webflow Enterprise</a></li>
+            <li><a href="webflow-agency.html">Webflow agency</a></li>
+            <li><a href="webflow-agency-ireland.html">Webflow agency Ireland</a></li>
+            <li><a href="services-webflow-support.html">Webflow support</a></li>
+            <li><a href="services-wordpress-to-webflow-migration.html">WordPress to Webflow</a></li>
+            <li><a href="services-astro-agency.html">Astro web development</a></li>
+            <li><a href="b2b-web-design.html">B2B web design</a></li>
+            <li><a href="b2b-website-redesign.html">B2B website redesign</a></li>
+            <li><a href="saas-website-design.html">SaaS website design</a></li>
+            <li><a href="web-design-galway.html">Web design Galway</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Search and AI">
+          <h3>Search &amp; AI<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="services-search-ai-visibility.html">Search &amp; AI visibility</a></li>
+            <li><a href="services-aeo-agency.html">AEO agency</a></li>
+            <li><a href="answer-engine-optimization.html">Answer engine optimisation</a></li>
+            <li><a href="services-technical-seo.html">Technical SEO</a></li>
+            <li><a href="ai-visibility-index.html">AI visibility index</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Conversion">
+          <h3>Conversion<span class="footer__count">2</span></h3>
+          <ul>
+            <li><a href="services-conversion-rate-optimization.html">Conversion rate optimisation</a></li>
+            <li><a href="services-conversion-measurement.html">Measurement &amp; reporting</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Industries">
+          <h3>Industries<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="industries-fintech-ai.html">Fintech &amp; AI</a></li>
+            <li><a href="industries-insurance-insurtech.html">Insurance &amp; insurtech</a></li>
+            <li><a href="industries-crypto-digital-assets.html">Crypto &amp; digital assets</a></li>
+            <li><a href="industries-professional-services.html">Professional services</a></li>
+            <li><a href="industries-ecommerce-technology.html">E-commerce technology</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h3>Company<span class="footer__count">7</span></h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-we-work.html">How we work</a></li>
+            <li><a href="case-studies.html">Case studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+            <li><a href="get-in-touch.html">Get in touch</a></li>
+          </ul>
+          <p class="footer__place">Galway City, Ireland</p>
+        </nav>
+      </div>
+      <div class="container footer__bottom">
+        <p>© 2026 Legency Media</p>
+        <div class="footer__legal">
+          <a href="privacy.html">Privacy policy</a>
+          <a href="cookies.html">Cookie policy</a>
+          <button class="footer__consent" type="button" data-open-consent>Cookie choices</button>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+<div class="consent" data-consent hidden>
+    <div class="consent__card">
+      <h2 class="consent__title">Cookies</h2>
+      <p class="consent__copy">Optional cookies help us measure visits and our LinkedIn ads. <a href="cookies.html">Cookie Policy</a></p>
+      <div class="consent__actions">
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="all">Accept all</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-consent-choice="necessary">Necessary only</button>
+        <button class="consent__link" type="button" data-consent-customise aria-expanded="false">Customise</button>
+      </div>
+      <div class="consent__customise" data-consent-panel hidden>
+        <label class="consent__row"><span><strong>Google Analytics</strong><small>Visit measurement using cookies.</small></span><input type="checkbox" checked></label>
+        <label class="consent__row"><span><strong>LinkedIn ads</strong><small>Measures visits and enquiries from our ads.</small></span><input type="checkbox"></label>
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="custom">Save choices</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

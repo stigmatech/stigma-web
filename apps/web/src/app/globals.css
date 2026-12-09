@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0004f6;
+  --color-brand-blue-lift: #2a32ff;
+  --color-brand-black: #000000;
+  --color-brand-ink: #201d1d;
+  --color-brand-bg: #f2f2f2;
+  --color-brand-white: #ffffff;
+  --color-brand-lime: #9bff60;
+
+  --font-title: "PP Frama", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "PP Frama Text", "Helvetica Neue", Arial, sans-serif;
+
+  --radius-brand: 12px;
+  --radius-brand-sm: 8px;
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "schedule.html",
+  "entry": "schedule.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T15:30:02.877Z",
+  "updatedAt": "2026-11-11T15:41:47.046606Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

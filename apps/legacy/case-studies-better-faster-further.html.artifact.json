@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "case-studies-better-faster-further.html",
+  "entry": "case-studies-better-faster-further.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T22:20:00.000000Z",
+  "updatedAt": "2026-11-11T22:20:00.000000Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

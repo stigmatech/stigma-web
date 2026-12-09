@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS / Editor / Local Scratch
+.DS_Store
+*.log
+.file-versions/
+.od-frames/
+.od-skills/
+.sanity/
+studio-stigma-technologies/
+modele_demonstration_releve_compte.pdf

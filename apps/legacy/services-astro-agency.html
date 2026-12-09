@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- Recreation of the legencymedia.com Astro agency page for design reference. All trademarks, copy, imagery and fonts belong to Legency Media / Fionn Design Limited. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro Web Development Agency | Legency Media</title>
+  <meta name="description" content="Astro web development for B2B teams, with CMS editing, migrations, SEO and AI visibility. Build your website or connected application with Legency Media.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preload" href="assets/fonts/PPFrama-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPFramaText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/service-support.css">
+  <link rel="stylesheet" href="assets/css/astro-agency.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+    <div class="nav__wrap">
+      <div class="nav__bar" data-nav-bar>
+        <div class="nav__top">
+          <a class="nav__logo" href="#top" aria-label="Legency Media home">
+            <img src="assets/img/logo.svg" alt="Legency Media" width="231" height="57">
+          </a>
+          <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+            <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav__toggle-words" aria-hidden="true">
+              <span class="nav__toggle-word nav__toggle-word--menu">Menu</span>
+              <span class="nav__toggle-word nav__toggle-word--close">Close</span>
+            </span>
+          </button>
+        </div>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__panel-inner">
+            <div class="nav__row">
+              <div class="nav__col nav__col--info">
+                <p class="nav__eyebrow">Site</p>
+                <ul class="nav__site-list">
+                  <li><a class="nav__li" href="index.html">Home</a></li>
+                  <li><a class="nav__li" href="about.html">About</a></li>
+                  <li><a class="nav__li" href="how-we-work.html">How we work</a></li>
+                  <li><a class="nav__li" href="case-studies.html">Case studies</a></li>
+                  <li><a class="nav__li" href="blog.html">Blog</a></li>
+                  <li><a class="nav__li" href="resources.html">Resources</a></li>
+                  <li><a class="nav__li" href="get-in-touch.html">Get in touch</a></li>
+                </ul>
+                <div class="nav__social">
+                  <a href="https://www.linkedin.com/company/legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-9h4v1.5"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                  <a href="https://webflow.com/@legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on Webflow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l4 11 4-7 3 7 5-11"/><path d="M16 7l4 11"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="nav__col nav__col--services">
+                <button class="nav__acc-head" type="button" data-acc-toggle aria-expanded="false" aria-controls="nav-services">
+                  <span>Services</span>
+                  <span class="nav__acc-chip" aria-hidden="true"><i></i><i></i></span>
+                </button>
+                <div class="nav__acc" id="nav-services" data-acc>
+                  <div class="nav__acc-clip">
+                    <p class="nav__eyebrow">Services</p>
+                    <div class="nav__services">
+                      <div class="nav__group">
+                        <span class="nav__group-label">Websites</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-webflow-enterprise.html"><span class="nav__link-title">Webflow Enterprise</span><span class="nav__link-blurb">Webflow builds for complex sites and the teams who manage them.</span></a>
+                          <a class="nav__link" href="services-webflow-support.html"><span class="nav__link-title">Webflow support</span><span class="nav__link-blurb">Ongoing development and technical support for your Webflow site.</span></a>
+                          <a class="nav__link" href="services-wordpress-to-webflow-migration.html"><span class="nav__link-title">WordPress to Webflow</span><span class="nav__link-blurb">A planned migration with URL mapping, redirects and search checks.</span></a>
+                          <a class="nav__link" href="services-astro-agency.html"><span class="nav__link-title">Astro web development</span><span class="nav__link-blurb">Fast static sites in your own repository, on the same design system.</span></a>
+                          <a class="nav__link" href="b2b-web-design.html"><span class="nav__link-title">B2B web design</span><span class="nav__link-blurb">Pages that answer the questions buyers and their colleagues ask.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Search &amp; AI</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-search-ai-visibility.html"><span class="nav__link-title">SEO and AI visibility</span><span class="nav__link-blurb">SEO and AI visibility work based on how buyers research your category.</span></a>
+                          <a class="nav__link" href="services-aeo-agency.html"><span class="nav__link-title">AEO agency</span><span class="nav__link-blurb">Improve how AI tools find and describe your business, with citation tracking.</span></a>
+                          <a class="nav__link" href="services-technical-seo.html"><span class="nav__link-title">Technical SEO</span><span class="nav__link-blurb">Fix technical issues affecting search visibility and page performance.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Conversion</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-conversion-rate-optimization.html"><span class="nav__link-title">Conversion rate optimisation</span><span class="nav__link-blurb">Review key pages, improve conversion and test changes where traffic allows.</span></a>
+                          <a class="nav__link" href="services-conversion-measurement.html"><span class="nav__link-title">Measurement &amp; reporting</span><span class="nav__link-blurb">Reliable tracking and monthly reports on progress and next steps.</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nav__book">
+                      <p class="nav__book-title">Let’s talk about your next priorities.</p>
+                      <a class="btn btn--white" href="get-in-touch.html">
+                        <span class="btn__label">Get in touch</span>
+                        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--blue nav__cta" href="get-in-touch.html">
+        <span class="btn__label">Get in touch</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main"><section class="astro-hero"><div class="astro-hero__art" aria-hidden="true"></div><div class="container astro-hero__shell"><div class="astro-hero__copy"><span class="label">Astro development agency</span><h1>Astro web development<br><span>for B2B teams.</span></h1><p>Our Astro web development gives B2B teams a website they can manage. We build with the Astro framework, connect your CMS and support search visibility. Custom applications can extend the site when your service needs them.</p><div class="astro-actions"><a class="btn-bubble-arrow btn-bubble-arrow--blue" href="get-in-touch.html"><div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div><div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Discuss your project</span></div><div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div></a><a class="quiet-link" href="#services">Explore the services <span aria-hidden="true">↓</span></a></div></div><div class="astro-hero__orbit" aria-hidden="true"><div class="astro-dither-logo" aria-hidden="true"><img class="astro-dither-logo__brand" src="assets/img/marks/legency.svg" alt="" width="57" height="57"><img class="astro-dither-logo__fallback" src="assets/img/marks/astro-dither-poster.png" alt="" width="450" height="450" fetchpriority="high"></div></div><div class="astro-hero__foot"><a class="badge-link" href="https://webflow.com/@legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on Webflow - Premium Partner, Enterprise tier"><img class="badge" src="assets/img/badge-enterprise-blue.svg" alt="Webflow Premium Partner - Enterprise" width="221" height="29"></a><a href="blog-building-astro-websites-with-lumos.html">Explore our own Astro website <span aria-hidden="true">↗</span></a></div></div></section><section class="astro-services section" id="services" aria-labelledby="services-title"><div class="container"><div class="section-heading"><span class="label">How we can help</span><h2 data-no-roll id="services-title">Astro development services for your next project.</h2><p>Build or migrate an Astro website, improve its search visibility, or connect it to an online service.</p></div><div class="service-choices"><a class="service-choice" href="#websites"><span class="service-choice__top"><span>Website builds</span><span class="service-choice__symbol" aria-hidden="true">↗</span></span><h3>A site your team can run.</h3><p>Design, CMS publishing and migrations for your next launch.</p><span class="service-choice__link">Explore website builds <span aria-hidden="true">↗</span></span></a><a class="service-choice" href="#visibility"><span class="service-choice__top"><span>Search &amp; AI visibility</span><span class="service-choice__symbol" aria-hidden="true">✳</span></span><h3>Help buyers discover you.</h3><p>SEO and answer engine optimisation, with progress you can measure.</p><span class="service-choice__link">Explore search &amp; AI visibility <span aria-hidden="true">↗</span></span></a><a class="service-choice" href="#applications"><span class="service-choice__top"><span>Custom applications</span><span class="service-choice__symbol" aria-hidden="true">⌘</span></span><h3>Bring your service online.</h3><p>Booking platforms, customer portals and connected workflows.</p><span class="service-choice__link">Explore custom applications <span aria-hidden="true">↗</span></span></a></div><div class="client-proof"><p>Our agency work includes</p><a href="case-studies-blueflame.html" aria-label="View our Blueflame AI case study"><img src="assets/img/partners/blueflame-2026.svg" alt="Blueflame AI" width="150" height="36" loading="lazy"></a><a href="case-studies-k2-group.html" aria-label="View our K2 Group case study"><img src="assets/img/partners/k2-group.svg" alt="K2 Group" width="126" height="36" loading="lazy"></a><a href="case-studies-channelsight.html" aria-label="View our ChannelSight case study"><img src="assets/img/partners/channelsight.png" alt="ChannelSight" width="158" height="36" loading="lazy"></a><span>Webflow client projects</span></div></div></section><section class="astro-detail section" id="websites" aria-labelledby="websites-title"><div class="container detail-grid"><div class="detail-copy"><span class="label">Website design &amp; development</span><h2 data-no-roll id="websites-title">Astro websites your marketing team can manage.</h2><p>Publish campaign pages and update content through a CMS matched to your editors. Our Astro website development includes reusable page sections, preview controls and training for your team.</p><p>We migrate WordPress and other sites to Astro, mapping existing content, redirects and integrations. Before launch, we check page performance, search access and the paths visitors take to enquire.</p><ul class="detail-list"><li>Marketing websites, resource libraries and structured catalogues</li><li>CMS previews, publishing controls and editor training</li><li>URL mapping, redirects and checks on key conversion paths</li><li>Documented hosting, costs and ongoing support</li></ul><a class="btn-bubble-arrow btn-bubble-arrow--blue" href="get-in-touch.html?service=astro"><div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div><div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Discuss your website</span></div><div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div></a></div><div class="service-visual publishing-visual" role="img" aria-label="Illustrative launch overview with publishing controls, example site-health score of 96 out of 100 and 18 of 30 AI answers citing a website. All values are example data."><span class="visual-caption">Illustrative launch overview · example data</span><div class="launch-board"><div class="launch-heading"><img src="assets/img/marks/astro.svg" alt="" width="24" height="30" loading="lazy"><span>Website launch</span><span class="launch-status"><i></i>Ready for review</span></div><div class="launch-page"><div class="launch-page__copy"><span>CAMPAIGN PAGE</span><strong>Your next launch,<br>ready to publish.</strong><div class="launch-lines"><i></i><i></i></div><span class="launch-page__button">Explore the campaign <span>↗</span></span></div><div class="launch-sections"><span class="launch-sections__label">Page sections</span><div class="launch-section"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM3 8h14M11 8v8"></path></svg><span>Hero</span><i>✓</i></div><div class="launch-section"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM6 8h8M6 11h6"></path></svg><span>Content</span><i>✓</i></div><div class="launch-section"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM6 9h8v4H6z"></path></svg><span>Contact</span><i>✓</i></div><span class="launch-sections__saved"><i></i>All changes saved</span></div></div><div class="launch-checks"><span><i>✓</i>Content approved</span><span><i>✓</i>Mobile checked</span><span><i>✓</i>Forms tested</span></div><div class="launch-publish"><span>Publishing controls for your team</span><b>Preview &amp; publish <span aria-hidden="true">↗</span></b></div></div><div class="launch-metrics"><div class="metric-widget"><span class="widget-label">Site health</span><div class="metric-widget__value"><strong>96<small>/100</small></strong><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="score-track" cx="22" cy="22" r="18"></circle><circle class="score-line" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="96 100"></circle></svg></div><p>Technical launch checks</p><div class="widget-bars" aria-hidden="true"><i style="--bar:64%;--delay:0s"></i><i style="--bar:82%;--delay:-0.4s"></i><i style="--bar:72%;--delay:-0.8s"></i><i style="--bar:88%;--delay:-1.2000000000000002s"></i><i style="--bar:84%;--delay:-1.6s"></i><i style="--bar:96%;--delay:-2s"></i></div></div><div class="metric-widget metric-widget--ai"><span class="widget-label">AI visibility</span><div class="metric-widget__value"><strong>60<small>%</small></strong></div><p>18 of 30 answers cite the site</p><div class="widget-engines"><img src="assets/img/engines/chatgpt.svg" alt="" width="26" height="26" loading="lazy"><img src="assets/img/engines/perplexity.svg" alt="" width="26" height="26" loading="lazy"><img src="assets/img/engines/gemini.svg" alt="" width="26" height="26" loading="lazy"><img src="assets/img/engines/claude.svg" alt="" width="26" height="26" loading="lazy"></div></div></div></div></div><div class="container proof-pair"><a href="blog-building-astro-websites-with-lumos.html"><span class="proof-tag">Our Astro build</span><h3>See how our own site is built.</h3><p>The reusable components, publishing choices and handover behind legencymedia.com.</p><span class="text-link">Read the build walkthrough <span aria-hidden="true">↗</span></span></a><a href="case-studies-blueflame.html"><span class="proof-tag">Webflow client work</span><h3>Explore our work with Blueflame AI.</h3><p>Website delivery and ongoing support for a B2B marketing team. Our Astro work follows the same discipline.</p><span class="text-link">View the case study <span aria-hidden="true">↗</span></span></a></div></section><section class="astro-detail astro-detail--dark section" id="visibility" aria-labelledby="visibility-title"><div class="container detail-grid detail-grid--reverse"><div class="detail-copy"><span class="label">Search &amp; AI visibility</span><h2 data-no-roll id="visibility-title">SEO and AI visibility for Astro websites.</h2><p>An Astro website still needs useful content and a sound SEO setup. We plan page titles, internal links, sitemaps and structured data around the searches that matter to your business.</p><p>Answer engine optimisation (AEO) builds on that work. We check how ChatGPT, Perplexity, Gemini and Claude describe your business, improve the pages buyers need, and track citations alongside visits and enquiries.</p><ul class="detail-list"><li>Buyer-question research and a visibility baseline</li><li>Service pages, useful content and technical improvements</li><li>AI citation monitoring and source checks</li><li>Reporting that connects findings to the next action</li></ul><div class="astro-actions"><a class="btn-bubble-arrow btn-bubble-arrow--blue" href="get-in-touch.html?service=aeo"><div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div><div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Discuss your visibility</span></div><div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div></a><a class="quiet-link" href="services-search-ai-visibility.html">Explore our approach <span aria-hidden="true">↗</span></a></div></div><div class="service-visual visibility-visual" role="img" aria-label="Illustrative AI visibility report with example data: 18 of 30 answers cite a website, or 60 percent. ChatGPT 6 of 8, Perplexity 5 of 8, Gemini 4 of 7 and Claude 3 of 7. These are example figures, not client results."><span class="visual-caption">Illustrative visibility report · example data</span><div class="visibility-top"><div><span class="widget-label">Answers citing your website</span><strong>60<small>%</small></strong><p>18 of 30 monitored answers</p></div><svg class="visibility-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="score-track" cx="50" cy="50" r="40"></circle><circle class="score-line" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="60 100"></circle><path d="m38 51 8 8 17-19" fill="none" stroke="currentColor" stroke-width="3"></path></svg></div><div class="engine-breakdown"><div class="engine-breakdown__heading"><span>AI engine</span><span>Answers citing the site</span></div><div class="engine-metric" style="--delay:0s"><img src="assets/img/engines/chatgpt.svg" alt="" width="28" height="28" loading="lazy"><span>ChatGPT</span><div class="engine-meter" aria-hidden="true"><i style="width:75%"></i></div><b>6<small> / 8</small></b></div><div class="engine-metric" style="--delay:-1.4s"><img src="assets/img/engines/perplexity.svg" alt="" width="28" height="28" loading="lazy"><span>Perplexity</span><div class="engine-meter" aria-hidden="true"><i style="width:62.5%"></i></div><b>5<small> / 8</small></b></div><div class="engine-metric" style="--delay:-2.8s"><img src="assets/img/engines/gemini.svg" alt="" width="28" height="28" loading="lazy"><span>Gemini</span><div class="engine-meter" aria-hidden="true"><i style="width:57.14285714285714%"></i></div><b>4<small> / 7</small></b></div><div class="engine-metric" style="--delay:-4.199999999999999s"><img src="assets/img/engines/claude.svg" alt="" width="28" height="28" loading="lazy"><span>Claude</span><div class="engine-meter" aria-hidden="true"><i style="width:42.857142857142854%"></i></div><b>3<small> / 7</small></b></div></div><div class="visibility-process"><span><i></i>Review sources</span><b aria-hidden="true">→</b><span><i></i>Improve content</span><b aria-hidden="true">→</b><span><i></i>Recheck</span></div><p class="visibility-footnote">Each citation links back to the answer and its source.</p></div></div></section><section class="astro-detail section" id="applications" aria-labelledby="applications-title"><div class="container detail-grid"><div class="detail-copy"><span class="label">Custom web applications</span><h2 data-no-roll id="applications-title">Custom applications connected to your Astro website.</h2><p>Let customers book a session, manage their account or complete a process online. We design and build applications around the people using them and the team running the service.</p><p>That can mean a coaching platform with sessions and progress, a customer portal, or an internal workflow connected to your existing tools.</p><ul class="detail-list"><li>Bookings, payments and customer accounts</li><li>Roles, permissions and administration</li><li>Integrations with the tools your business uses</li><li>A scoped first release, with testing and ongoing support</li></ul><p class="detail-note">We scope authentication, data and integrations before choosing the stack. Astro supports server-rendered features and interactive components; the application architecture follows the complexity of your service.</p><a class="btn-bubble-arrow btn-bubble-arrow--blue" href="get-in-touch.html?service=app"><div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div><div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Discuss your application</span></div><div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div></a></div><div class="service-visual application-visual" role="img" aria-label="Illustrative coaching platform with a session booking, programme progress and coach administration. This is an example interface, not a client case study."><span class="visual-caption">Example platform, illustrative interface</span><div class="app-window"><div class="app-sidebar"><span class="app-brand" aria-hidden="true">↗</span><span class="active">Overview</span><span>Sessions</span><span>Progress</span><span>Resources</span></div><div class="app-content"><span class="app-greeting">YOUR PROGRAMME</span><strong>Make time for<br>your next step.</strong><div class="session-card"><span>Upcoming session</span><b>Leadership coaching</b><div><span>Thursday · 10:00</span><i>Online</i></div><span class="visual-button">View session <span aria-hidden="true">↗</span></span></div><div class="progress-card"><span>Your programme</span><div><i></i><i></i><i></i><i></i></div><small>Sessions and resources in one place</small></div></div></div><div class="admin-slip"><span aria-hidden="true">✓</span><div><strong>Built for both sides</strong><span>A customer experience your team can manage.</span></div></div></div></div></section><section class="astro-process section" aria-labelledby="process-title"><div class="container"><div class="section-heading"><span class="label">A clear route to launch</span><h2 data-no-roll id="process-title">Our Astro development process.</h2><p>Your publishing needs, integrations and support requirements shape the recommendation. We explain where Astro fits and where another platform makes more sense.</p></div><ol class="process-grid"><li><span class="process-number">01</span><h3>Share the goal</h3><p>Tell us what needs to improve, who will use it and the constraints on budget or timing.</p></li><li><span class="process-number">02</span><h3>Review the plan</h3><p>Agree the scope, design, platform, costs and responsibilities before development starts.</p></li><li><span class="process-number">03</span><h3>Launch with a handover</h3><p>Test the key journeys, train your team and agree how the site or application will be supported.</p></li></ol></div></section><section class="astro-faq section" aria-labelledby="faq-title"><div class="container faq-grid"><div><span class="label">Before we begin</span><h2 data-no-roll id="faq-title">Planning your Astro website.</h2></div><div class="faq-items"><details><summary><h3>Is Astro a good choice for a B2B marketing website?</h3><span aria-hidden="true">+</span></summary><p>Astro suits content-heavy websites and teams that want ownership of their code. We plan the CMS, publishing controls and ongoing support around the people running the site. Our own website runs on Astro; our Webflow Enterprise experience informs the design systems and handover.</p></details><details><summary><h3>Can our marketing team edit an Astro site without a developer?</h3><span aria-hidden="true">+</span></summary><p>Yes, with a connected CMS and an agreed set of page sections. Your team can edit content, preview changes and publish within that system. We establish who needs to edit what before recommending the CMS, and include training in the handover.</p></details><details><summary><h3>How does Astro compare with Webflow?</h3><span aria-hidden="true">+</span></summary><p>Webflow offers visual page editing and managed hosting. Astro gives your team ownership of the code and flexibility over hosting, content and integrations. We work with both. The choice depends on your publishing needs, application requirements and who will maintain the site.</p></details><details><summary><h3>What does it cost to host an Astro site?</h3><span aria-hidden="true">+</span></summary><p>Hosting costs depend on traffic and the features the site needs. A static marketing site can have low running costs; a platform may also need a database, authentication, payments and other services. The proposal names those services, their expected costs and the support required.</p></details><details><summary><h3>Can you move our existing site to Astro?</h3><span aria-hidden="true">+</span></summary><p>Yes. We review the existing content and integrations, rebuild the page templates, and map old URLs to their new destinations. Redirects and key journeys are checked before launch. Search performance is monitored after the switch, with any issues investigated.</p></details><details><summary><h3>What happens after launch?</h3><span aria-hidden="true">+</span></summary><p>You keep the source code, accounts and build documentation. We can agree ongoing development, maintenance, search and AI visibility work, or hand the site over to your team. For applications, support includes the services and integrations agreed in the scope.</p></details></div></div></section><section class="astro-close section"><div class="container close-grid"><div><span class="label">Your next project</span><h2 data-no-roll>Tell us about<br>your Astro project.</h2><p>Share your goals, current website and the support you need. We will review your enquiry and recommend the next step.</p></div><div class="close-action"><a class="btn-bubble-arrow btn-bubble-arrow--blue" href="get-in-touch.html"><div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div><div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Discuss your project</span></div><div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div></a><p>Astro development, search visibility or a connected application.</p><a class="quiet-link" href="schedule.html">Prefer to book a call? <span aria-hidden="true">↗</span></a></div></div></section></main>
+
+<footer class="site-footer">
+    <section class="closer">
+      <div class="closer__scene" aria-hidden="true"></div>
+      <div class="closer__ring" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <defs><path id="ring-path" d="M500,500 m-430,0 a430,430 0 1,1 860,0 a430,430 0 1,1 -860,0"></path></defs>
+          <text><textPath href="#ring-path">Get in touch — Get in touch — Get in touch — Get in touch — Get in touch — Get in touch —</textPath></text>
+        </svg>
+      </div>
+      <div class="closer__content">
+        <div class="closer__mark"><img src="assets/img/mark-white.svg" alt="" width="78" height="78"></div>
+        <h2 class="closer__title">Let’s talk about your next priorities.</h2>
+        <p class="closer__copy">Tell us what you want to improve and the support your team needs. We’ll review your enquiry and recommend the next step.</p>
+        <a class="btn btn--white" href="get-in-touch.html"><span class="btn__label">Get in touch</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__home" href="index.html" aria-label="Legency Media homepage">
+            <img class="footer__logo" src="assets/img/logo-white.svg" alt="Legency Media" width="441" height="115">
+          </a>
+          <div class="footer__badge"><img src="assets/img/badge-enterprise.svg" alt="Webflow Premium Partner — Enterprise" width="225" height="33"></div>
+          <a class="footer__award" href="https://www.awwwards.com/" target="_blank" rel="noopener">
+            <span class="footer__award-copy"><span>Awwwards</span><span class="footer__award-name">Honorable Mention</span></span>
+            <span class="footer__award-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="footer__prefsrc" href="https://www.google.com/preferences/source?q=legencymedia.com" target="_blank" rel="noopener">
+            <img src="assets/img/google-preferred-source-dark.png" alt="Add as a preferred source on Google" width="338" height="107">
+          </a>
+        </div>
+        <nav class="footer__col" aria-label="Websites">
+          <h3>Websites<span class="footer__count">10</span></h3>
+          <ul>
+            <li><a href="services-webflow-enterprise.html">Webflow Enterprise</a></li>
+            <li><a href="webflow-agency.html">Webflow agency</a></li>
+            <li><a href="webflow-agency-ireland.html">Webflow agency Ireland</a></li>
+            <li><a href="services-webflow-support.html">Webflow support</a></li>
+            <li><a href="services-wordpress-to-webflow-migration.html">WordPress to Webflow</a></li>
+            <li><a href="services-astro-agency.html">Astro web development</a></li>
+            <li><a href="b2b-web-design.html">B2B web design</a></li>
+            <li><a href="b2b-website-redesign.html">B2B website redesign</a></li>
+            <li><a href="saas-website-design.html">SaaS website design</a></li>
+            <li><a href="web-design-galway.html">Web design Galway</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Search and AI">
+          <h3>Search &amp; AI<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="services-search-ai-visibility.html">Search &amp; AI visibility</a></li>
+            <li><a href="services-aeo-agency.html">AEO agency</a></li>
+            <li><a href="answer-engine-optimization.html">Answer engine optimisation</a></li>
+            <li><a href="services-technical-seo.html">Technical SEO</a></li>
+            <li><a href="ai-visibility-index.html">AI visibility index</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Conversion">
+          <h3>Conversion<span class="footer__count">2</span></h3>
+          <ul>
+            <li><a href="services-conversion-rate-optimization.html">Conversion rate optimisation</a></li>
+            <li><a href="services-conversion-measurement.html">Measurement &amp; reporting</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Industries">
+          <h3>Industries<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="industries-fintech-ai.html">Fintech &amp; AI</a></li>
+            <li><a href="industries-insurance-insurtech.html">Insurance &amp; insurtech</a></li>
+            <li><a href="industries-crypto-digital-assets.html">Crypto &amp; digital assets</a></li>
+            <li><a href="industries-professional-services.html">Professional services</a></li>
+            <li><a href="industries-ecommerce-technology.html">E-commerce technology</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h3>Company<span class="footer__count">7</span></h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-we-work.html">How we work</a></li>
+            <li><a href="case-studies.html">Case studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+            <li><a href="get-in-touch.html">Get in touch</a></li>
+          </ul>
+          <p class="footer__place">Galway City, Ireland</p>
+        </nav>
+      </div>
+      <div class="container footer__bottom">
+        <p>© 2026 Legency Media</p>
+        <div class="footer__legal">
+          <a href="privacy.html">Privacy policy</a>
+          <a href="cookies.html">Cookie policy</a>
+          <button class="footer__consent" type="button" data-open-consent>Cookie choices</button>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+<div class="consent" data-consent hidden>
+    <div class="consent__card">
+      <h2 class="consent__title">Cookies</h2>
+      <p class="consent__copy">Optional cookies help us measure visits and our LinkedIn ads. <a href="cookies.html">Cookie Policy</a></p>
+      <div class="consent__actions">
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="all">Accept all</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-consent-choice="necessary">Necessary only</button>
+        <button class="consent__link" type="button" data-consent-customise aria-expanded="false">Customise</button>
+      </div>
+      <div class="consent__customise" data-consent-panel hidden>
+        <label class="consent__row"><span><strong>Google Analytics</strong><small>Visit measurement using cookies.</small></span><input type="checkbox" checked></label>
+        <label class="consent__row"><span><strong>LinkedIn ads</strong><small>Measures visits and enquiries from our ads.</small></span><input type="checkbox"></label>
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="custom">Save choices</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "b2b-web-design.html",
+  "entry": "b2b-web-design.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-12T00:10:00.000000Z",
+  "updatedAt": "2026-11-12T00:10:00.000000Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

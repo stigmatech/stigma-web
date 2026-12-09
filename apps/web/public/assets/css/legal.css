@@ -1,0 +1,38 @@
+.legalhead{padding-top:clamp(140px,12vw,167px)}.legalhead__title{font-size:var(--h1);max-width:20ch}.legalhead__updated{margin-top:var(--sp-2);font-size:var(--para-sm);opacity:.6}.legal{padding-top:var(--sp-4)}.prose{max-width:68ch}.prose h2{font-size:var(--h6);margin-top:var(--sp-5);margin-bottom:var(--sp-2);line-height:1.1}.prose h2:first-of-type{margin-top:var(--sp-4)}.prose p{font-size:var(--para-sm);margin-bottom:var(--sp-3);line-height:1.6}.prose a{color:var(--blue);text-underline-offset:.15em;text-decoration:underline}.prose strong{font-weight:700}.prose ul{margin:0 0 var(--sp-3) var(--sp-3);font-size:var(--para-sm);line-height:1.6}.prose li{margin-bottom:var(--sp-1)}.consent-reopen{border:1px solid var(--ink);border-radius:var(--radius-sm);color:var(--ink);font-family:var(--font-body);cursor:pointer;background:0 0;padding:.75rem 1.25rem;font-size:.9375rem;font-weight:700;line-height:1;transition:background .18s,color .18s}.consent-reopen:hover{background:var(--ink);color:var(--white)}.consent-reopen:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sm-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5) var(--sp-5);align-items:start}
+.sm-group{min-width:0}
+.sm-group--wide{grid-column:1/-1}
+.sm-group__title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);font-size:1.125rem;line-height:1.2;padding-bottom:.65rem;margin-bottom:.15rem;border-bottom:1px solid #201d1d33}
+.sm-group__count{font-family:var(--font-body);font-weight:700;font-size:.78rem;letter-spacing:.02em;opacity:.5;font-variant-numeric:tabular-nums}
+.sm-list{list-style:none;margin:0;padding:0;font-size:var(--para-sm);line-height:1.5}
+.sm-list--wide{columns:2;column-gap:var(--sp-5)}
+.sm-list li{padding:.55rem 0;border-bottom:1px solid #201d1d14;break-inside:avoid}
+.sm-list a{color:var(--ink);text-decoration:none;transition:color .18s}
+.sm-list a:hover,.sm-list a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+.sm-list a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.sm-note{margin-top:var(--sp-5);font-size:var(--para-sm);opacity:.7}
+.sm-note a{color:var(--blue);text-underline-offset:.15em}
+@media (width<=900px){
+  .sm-groups{grid-template-columns:1fr;gap:var(--sp-4)}
+  .sm-list--wide{columns:1}
+}
+.sm-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--sp-5)}
+.sm-nav__item{display:inline-flex;align-items:center;gap:.5em;min-height:40px;padding:.45rem .9rem;border:1px solid #201d1d33;border-radius:100px;background:var(--white);color:var(--ink);font-size:var(--para-sm);font-weight:600;line-height:1;text-decoration:none;transition:border-color .18s,color .18s,background .18s}
+.sm-nav__item:hover,.sm-nav__item:focus-visible{border-color:var(--blue);color:var(--blue)}
+.sm-nav__item:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sm-nav__item:active{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.sm-nav__count{font-family:var(--font-body);font-weight:700;font-size:.78em;opacity:.55;font-variant-numeric:tabular-nums}
+.sm-nav__item:active .sm-nav__count{opacity:.8}
+.sm-group{scroll-margin-top:130px}
+.sm-group:target .sm-group__title{color:var(--blue);border-bottom-color:var(--blue)}
+@media (width<=900px){
+  .sm-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sm-nav::-webkit-scrollbar{display:none}
+  .sm-nav__item{flex:0 0 auto}
+}
+.sm-top{display:inline-flex;align-items:center;gap:.45em;margin-top:var(--sp-2);padding:.5rem .1rem;font-size:var(--para-sm);font-weight:600;color:var(--ink);opacity:.65;text-decoration:none;min-height:40px;transition:color .18s,opacity .18s}
+.sm-top:hover,.sm-top:focus-visible{color:var(--blue);opacity:1}
+.sm-top:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.sm-top__arrow{font-size:1.05em;line-height:1;transition:transform .18s}
+.sm-top:hover .sm-top__arrow{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.sm-top__arrow{transition:none}}

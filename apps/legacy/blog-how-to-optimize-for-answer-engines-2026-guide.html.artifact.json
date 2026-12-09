@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-how-to-optimize-for-answer-engines-2026-guide.html",
+  "entry": "blog-how-to-optimize-for-answer-engines-2026-guide.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.859Z",
+  "updatedAt": "2026-11-11T14:42:36.859Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

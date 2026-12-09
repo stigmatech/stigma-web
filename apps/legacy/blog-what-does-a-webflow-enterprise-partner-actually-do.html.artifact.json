@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-what-does-a-webflow-enterprise-partner-actually-do.html",
+  "entry": "blog-what-does-a-webflow-enterprise-partner-actually-do.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.865Z",
+  "updatedAt": "2026-11-11T14:42:36.865Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

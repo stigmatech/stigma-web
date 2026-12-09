@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "industries-fintech-ai.html",
+  "entry": "industries-fintech-ai.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T18:30:00.000000Z",
+  "updatedAt": "2026-11-11T18:30:00.000000Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

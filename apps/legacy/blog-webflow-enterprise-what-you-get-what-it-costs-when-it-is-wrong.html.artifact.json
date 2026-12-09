@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-webflow-enterprise-what-you-get-what-it-costs-when-it-is-wrong.html",
+  "entry": "blog-webflow-enterprise-what-you-get-what-it-costs-when-it-is-wrong.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.863Z",
+  "updatedAt": "2026-11-11T14:42:36.863Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

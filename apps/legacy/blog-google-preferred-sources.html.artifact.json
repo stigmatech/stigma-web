@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-google-preferred-sources.html",
+  "entry": "blog-google-preferred-sources.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.856Z",
+  "updatedAt": "2026-11-11T14:42:36.856Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

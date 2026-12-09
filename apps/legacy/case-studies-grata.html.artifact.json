@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "case-studies-grata.html",
+  "entry": "case-studies-grata.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-10T22:24:06.003Z",
+  "updatedAt": "2026-11-10T22:24:06.003Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

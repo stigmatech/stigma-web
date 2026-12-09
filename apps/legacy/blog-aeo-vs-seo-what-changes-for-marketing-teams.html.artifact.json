@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-aeo-vs-seo-what-changes-for-marketing-teams.html",
+  "entry": "blog-aeo-vs-seo-what-changes-for-marketing-teams.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.848Z",
+  "updatedAt": "2026-11-11T14:42:36.848Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

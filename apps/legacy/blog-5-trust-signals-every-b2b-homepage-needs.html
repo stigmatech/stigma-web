@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- Recreation of a legencymedia.com blog article for design reference. All trademarks, copy, imagery and fonts belong to Legency Media / Fionn Design Limited. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Five Trust Signals Every B2B Website Needs | Legency Media</title>
+  <meta name="description" content="The five proof elements B2B buyers look for before they will fill in a form, where each one belongs, and what our own A/B tests measured.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preload" href="assets/fonts/PPFrama-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPFramaText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/service-support.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+    <div class="nav__wrap">
+      <div class="nav__bar" data-nav-bar>
+        <div class="nav__top">
+          <a class="nav__logo" href="#top" aria-label="Legency Media home">
+            <img src="assets/img/logo.svg" alt="Legency Media" width="231" height="57">
+          </a>
+          <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+            <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav__toggle-words" aria-hidden="true">
+              <span class="nav__toggle-word nav__toggle-word--menu">Menu</span>
+              <span class="nav__toggle-word nav__toggle-word--close">Close</span>
+            </span>
+          </button>
+        </div>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__panel-inner">
+            <div class="nav__row">
+              <div class="nav__col nav__col--info">
+                <p class="nav__eyebrow">Site</p>
+                <ul class="nav__site-list">
+                  <li><a class="nav__li" href="index.html">Home</a></li>
+                  <li><a class="nav__li" href="about.html">About</a></li>
+                  <li><a class="nav__li" href="how-we-work.html">How we work</a></li>
+                  <li><a class="nav__li" href="case-studies.html">Case studies</a></li>
+                  <li><a class="nav__li" href="blog.html">Blog</a></li>
+                  <li><a class="nav__li" href="resources.html">Resources</a></li>
+                  <li><a class="nav__li" href="get-in-touch.html">Get in touch</a></li>
+                </ul>
+                <div class="nav__social">
+                  <a href="https://www.linkedin.com/company/legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-9h4v1.5"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                  <a href="https://webflow.com/@legencymedia" target="_blank" rel="noopener" aria-label="Legency Media on Webflow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l4 11 4-7 3 7 5-11"/><path d="M16 7l4 11"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="nav__col nav__col--services">
+                <button class="nav__acc-head" type="button" data-acc-toggle aria-expanded="false" aria-controls="nav-services">
+                  <span>Services</span>
+                  <span class="nav__acc-chip" aria-hidden="true"><i></i><i></i></span>
+                </button>
+                <div class="nav__acc" id="nav-services" data-acc>
+                  <div class="nav__acc-clip">
+                    <p class="nav__eyebrow">Services</p>
+                    <div class="nav__services">
+                      <div class="nav__group">
+                        <span class="nav__group-label">Websites</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-webflow-enterprise.html"><span class="nav__link-title">Webflow Enterprise</span><span class="nav__link-blurb">Webflow builds for complex sites and the teams who manage them.</span></a>
+                          <a class="nav__link" href="services-webflow-support.html"><span class="nav__link-title">Webflow support</span><span class="nav__link-blurb">Ongoing development and technical support for your Webflow site.</span></a>
+                          <a class="nav__link" href="services-wordpress-to-webflow-migration.html"><span class="nav__link-title">WordPress to Webflow</span><span class="nav__link-blurb">A planned migration with URL mapping, redirects and search checks.</span></a>
+                          <a class="nav__link" href="services-astro-agency.html"><span class="nav__link-title">Astro web development</span><span class="nav__link-blurb">Fast static sites in your own repository, on the same design system.</span></a>
+                          <a class="nav__link" href="b2b-web-design.html"><span class="nav__link-title">B2B web design</span><span class="nav__link-blurb">Pages that answer the questions buyers and their colleagues ask.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Search &amp; AI</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-search-ai-visibility.html"><span class="nav__link-title">SEO and AI visibility</span><span class="nav__link-blurb">SEO and AI visibility work based on how buyers research your category.</span></a>
+                          <a class="nav__link" href="services-aeo-agency.html"><span class="nav__link-title">AEO agency</span><span class="nav__link-blurb">Improve how AI tools find and describe your business, with citation tracking.</span></a>
+                          <a class="nav__link" href="services-technical-seo.html"><span class="nav__link-title">Technical SEO</span><span class="nav__link-blurb">Fix technical issues affecting search visibility and page performance.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Conversion</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="services-conversion-rate-optimization.html"><span class="nav__link-title">Conversion rate optimisation</span><span class="nav__link-blurb">Review key pages, improve conversion and test changes where traffic allows.</span></a>
+                          <a class="nav__link" href="services-conversion-measurement.html"><span class="nav__link-title">Measurement &amp; reporting</span><span class="nav__link-blurb">Reliable tracking and monthly reports on progress and next steps.</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nav__book">
+                      <p class="nav__book-title">Let’s talk about your next priorities.</p>
+                      <a class="btn btn--white" href="get-in-touch.html">
+                        <span class="btn__label">Get in touch</span>
+                        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--blue nav__cta" href="get-in-touch.html">
+        <span class="btn__label">Get in touch</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </header>
+
+<main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Five Trust Signals Every B2B Website Needs","description":"The five proof elements B2B buyers look for before they will fill in a form, where each one belongs, and what our own A/B tests measured.","datePublished":"2026-08-10","dateModified":"2026-08-10","image":"https://legencymedia.com/img/covers/5-trust-signals-every-b2b-homepage-needs.jpg","author":{"@type":"Person","name":"Fionn Lennon","image":"https://legencymedia.com/img/authors/fionn-lennon.png","url":"https://legencymedia.com/about/","jobTitle":"Founder, Legency Media"},"publisher":{"@type":"Organization","name":"Legency Media","url":"https://legencymedia.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://legencymedia.com/blog/5-trust-signals-every-b2b-homepage-needs/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://legencymedia.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://legencymedia.com/blog/"},{"@type":"ListItem","position":3,"name":"The Five Trust Signals Every B2B Website Needs","item":"https://legencymedia.com/blog/5-trust-signals-every-b2b-homepage-needs/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes a good B2B website?","acceptedAnswer":{"@type":"Answer","text":"A good B2B website answers a buyer's questions without a sales call and proves its claims. In practice that means four things: clear pricing or a clear reason for withholding it, named client references with permission on file, numbers carrying units and dates, and one obvious next step per page."}},{"@type":"Question","name":"How much does a B2B website cost?","acceptedAnswer":{"@type":"Answer","text":"Cost tracks the number of page templates and the amount of content, more than the visual design. A small B2B website with five to eight templates and no content migration sits in a different bracket to a redesign that moves several hundred pages. Any agency quoting before it counts your templates and your URLs is guessing."}},{"@type":"Question","name":"How long does a B2B website redesign typically take?","acceptedAnswer":{"@type":"Answer","text":"Most of the elapsed time goes on content and approvals rather than build. The build itself is usually the shortest phase. Projects slip when nobody owns writing the pages or signing them off."}},{"@type":"Question","name":"How do I improve my B2B website conversion rate?","acceptedAnswer":{"@type":"Answer","text":"Start with the call to action copy and the number of competing actions per section. Both are cheap to change and quick to test. Redesign the page only once you have clean measurement in place, and set the test goal to the form submission rather than to clicks or engagement."}}]}</script><header class="posthead"><div class="container posthead__inner"><div class="posthead__text"><p class="posthead__kicker"><a class="posthead__crumb" href="blog.html">Blog</a><span class="posthead__sep" aria-hidden="true">/</span><span class="label posthead__tag">Strategy</span></p><h1 class="posthead__title">The Five Trust Signals Every B2B Website Needs</h1></div><img class="posthead__cover" src="assets/img/covers/5-trust-signals-every-b2b-homepage-needs.jpg" srcset="/img/covers/5-trust-signals-every-b2b-homepage-needs.jpg 1600w, /img/covers/5-trust-signals-every-b2b-homepage-needs-2x.jpg 3200w" sizes="(min-width: 901px) 44vw, 100vw" alt="A city skyline at dusk rendered as a blue pixel dither, captioned Five signals buyers look for" width="1600" height="1067" fetchpriority="high"></div></header><div class="container post" data-toc-wrap data-toc-offset="120" data-toc-levels="h2,h3"><aside class="post__rail"><div class="post__meta-row"><span class="post__meta-label">Published</span><time datetime="2026-08-10">August 10, 2026</time></div><div class="post__meta-row"><span class="post__meta-label">Last updated</span><time datetime="2026-08-10">August 10, 2026</time></div><div class="post__meta-row post__meta-row--author"><span class="post__meta-label">Author</span><span class="post__author"><img class="post__author-img" src="assets/img/authors/fionn-lennon.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="post__author-text"><span>Fionn Lennon</span><span class="post__author-role">Founder, Legency Media</span></span></span></div><div class="post__share"><span class="post__share-label">Share</span><div class="post__share-icons"><button type="button" data-copy-link aria-label="Copy link to this article"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span class="post__copied" aria-hidden="true">Copied!</span></button><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flegencymedia.com%2Fblog%2F5-trust-signals-every-b2b-homepage-needs%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.4 8.1h4.2V23H.4V8.1Zm7.1 0h4.02v2.03h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V23h-4.19v-7.28c0-1.74-.03-3.97-2.42-3.97-2.42 0-2.79 1.89-2.79 3.84V23H7.5V8.1Z"></path></svg></a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Flegencymedia.com%2Fblog%2F5-trust-signals-every-b2b-homepage-needs%2F&amp;text=The%20Five%20Trust%20Signals%20Every%20B2B%20Website%20Needs" target="_blank" rel="noopener" aria-label="Share on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.22-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg></a></div></div><div class="post__rail-sticky" data-lenis-prevent><div class="post__toc"><span class="post__toc-label">On this page</span><nav data-toc-list class="toc-list" aria-label="On this page"><a data-toc-link data-toc-item data-toc-status="active" href="#" class="toc-link"><span data-toc-text="">Section</span></a></nav></div></div></aside><article class="post__body"><div class="prose" data-toc-content><p>Your B2B website gets judged by people who will never speak to you first. Gartner’s research on the B2B buying journey puts the share of purchase time buyers spend meeting potential suppliers at 17%. A typical buying group runs to six or ten decision makers (<a href="https://www.gartner.com/en/sales/insights/b2b-buying-journey">Gartner, The B2B Buying Journey</a>).</p>
+<p>Split 17% across three shortlisted vendors and any single sales team gets around 5% of the buyer’s attention. The B2B website carries the rest.</p>
+<p>That is why proof beats polish. This piece sets out the five signals buyers look for, where each belongs, and what we measured ourselves. Where we quote a number, we say where it came from.</p>
+<h2 id="what-makes-a-b2b-website-look-credible">What makes a B2B website look credible?</h2>
+<p>Credibility comes from four things, and design is only the first. Nielsen Norman Group’s research names them as design quality, upfront disclosure, comprehensive and current content, and connection to the rest of the web (<a href="https://www.nngroup.com/articles/trustworthy-design/">Aurora Harley, NN/g, 8 May 2016</a>).</p>
+<p>Most B2B websites are strong on the first and thin on the other three. The design is clean, the pricing is hidden, the last blog post is fourteen months old, and nothing links out to anywhere.</p>
+<p>There is a commercial signal in the search data too. Advertisers pay $23.86 a click for “b2b web design agency”, $23.16 for “b2b web design” and $23.87 for “saas web design agency” (Semrush, us database, August 2026). Companies bidding at that level are buying attention. What the page does with the attention decides whether the spend earns anything.</p>
+<h2 id="which-client-logos-actually-prove-a-b2b-website-is-credible">Which client logos actually prove a B2B website is credible?</h2>
+<p>Recognisable names beat volume, and named permission beats both. A wall of twenty unfamiliar logos reads as filler. Four logos a buyer recognises reads as a reference list.</p>
+<p>Two rules make a logo strip work. Use companies your buyer’s peers would name. Get written permission before you publish.</p>
+<p>Teams skip the permission part, and it is the part that bites. Our own ask is short. Tell the client you are updating the website. Ask whether they are happy for their logo to appear in a client section. Say plainly that nothing elaborate is involved.</p>
+<p>A logo-only request clears far more often than a full case study request, because it costs the client nothing to approve.</p>
+<p>Keep a record of who said yes and when. A logo strip you cannot evidence is a legal problem waiting for a quiet week.</p>
+<h2 id="what-makes-a-number-on-a-b2b-website-believable">What makes a number on a B2B website believable?</h2>
+<p>A number is believable when a buyer can imagine the source. “18 months average client relationship” survives a follow-up question because invoices exist. “300% growth” does not, because nobody says growth in what, from what, over what period.</p>
+<p>Three tests before a number goes on the page. Name the unit, name the window, and be ready to show the source if asked.</p>
+<p>We hold ourselves to this, and it costs us claims. Marketing blogs circulate trust-badge and testimonial statistics freely: a 15% to 25% conversion lift from a compliance badge, a 270% lift from stacking five trust signals.</p>
+<p>We traced the popular ones back and found no disclosed method, no sample size and no control group behind them. They do not appear in our client documents and they will not appear here.</p>
+<p>The reverse case matters too. On one Irish manufacturer’s homepage we sampled in June 2026, a genuine “150,000 customers” claim sat in plain text. The site carried no review or rating markup anywhere. The claim was true, and a machine reading the page had no way to treat it as more than a slogan.</p>
+<h2 id="where-should-security-badges-sit-on-a-b2b-website">Where should security badges sit on a B2B website?</h2>
+<p>Next to the action they de-risk, not in the footer. A compliance badge answers a question the buyer is asking at the moment they commit, so it belongs beside the form or the button.</p>
+<p>For B2B software, the badges that carry weight are the ones a security reviewer will ask about anyway: SOC 2, ISO 27001, GDPR handling, and where data is hosted.</p>
+<p>One caution on placement. Badges near a form compete with the form for attention. They work best small, greyscale and directly under the submit button rather than beside the first field.</p>
+<p>We have never run a controlled test on badge placement on a client site, so we will not tell you the size of the lift. A badge no reviewer can find does nothing at all.</p>
+<h2 id="how-specific-does-a-b2b-website-testimonial-need-to-be">How specific does a B2B website testimonial need to be?</h2>
+<p>Specific enough that it could only have been said by that person about you. A named person describing a concrete before-and-after beats three anonymous quotes about professionalism.</p>
+<p>The strongest testimonial format we use follows a simple shape. What the situation was. What changed. What that meant in the buyer’s own units.</p>
+<p>“We went from waiting five days for a website update to getting them the same day” carries more than “great to work with”, and a reader can check it.</p>
+<p>Ask for it properly. We request a fifteen to twenty minute conversation about the client’s experience and offer a small credit as a thank you. We then send the written quote back for approval before anything goes live. Written approval is what lets the quote stay up.</p>
+<h2 id="how-do-you-improve-b2b-website-conversion-rates">How do you improve B2B website conversion rates?</h2>
+<p>Test the words on the button before you redesign the page. The largest single conversion change we have measured on a client site came from changing call to action copy rather than layout.</p>
+<p>The test ran for 21 days between 6 and 27 March 2026 on a B2B software homepage, with roughly 2,500 sessions on each side. Changing the primary call to action from “Request a Demo” to “See it in Action” moved conversion from 6.34% to 9.22%. That is a 45% relative lift at 99.21% confidence.</p>
+<p>A second test on the same site between 6 and 23 April 2026 changed homepage messaging and replaced rotating cards with static solution links. Top navigation call to action clicks went from 0.9% to 2.2%. Hero call to action clicks went from 1.4% to 3.1%. The share of visitors scrolling past the third section went from 33% to 50%.</p>
+<p>Two tests from the same programme that did not work are worth more to you than the two that did.</p>
+<p>A demo page layout test in March 2026 produced a 20% relative improvement in conversion at a confidence level below 1%. We logged it as inconclusive and did not ship it.</p>
+<p>A header test in January 2026 measured generic click engagement instead of demo form submissions, which produced no usable signal at all. The lesson we recorded: set the goal to the business action, never to engagement.</p>
+<h2 id="what-should-a-b2b-website-call-to-action-say">What should a B2B website call to action say?</h2>
+<p>Say what happens next, and ask for one thing per section. “See it in Action” outperformed “Request a Demo” in the test above because it describes what the visitor gets rather than what the visitor owes.</p>
+<p>One primary action per band of the page is the rule we build to. A row of three equal-weight buttons splits attention and reliably underperforms a single button with one quiet secondary link beside it.</p>
+<p>Match the commitment level to the page. A pricing page can ask for a call. A blog post cannot, and asking anyway is how a good article turns into a bounce.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-makes-a-good-b2b-website">What makes a good B2B website?</h3>
+<p>A good B2B website answers a buyer’s questions without a sales call and proves its claims. In practice that means four things: clear pricing or a clear reason for withholding it, named client references with permission on file, numbers carrying units and dates, and one obvious next step per page.</p>
+<h3 id="how-much-does-a-b2b-website-cost">How much does a B2B website cost?</h3>
+<p>Cost tracks the number of page templates and the amount of content, more than the visual design. A small B2B website with five to eight templates and no content migration sits in a different bracket to a redesign that moves several hundred pages. Any agency quoting before it counts your templates and your URLs is guessing.</p>
+<h3 id="how-long-does-a-b2b-website-redesign-typically-take">How long does a B2B website redesign typically take?</h3>
+<p>Most of the elapsed time goes on content and approvals rather than build. The build itself is usually the shortest phase. Projects slip when nobody owns writing the pages or signing them off.</p>
+<h3 id="how-do-i-improve-my-b2b-website-conversion-rate">How do I improve my B2B website conversion rate?</h3>
+<p>Start with the call to action copy and the number of competing actions per section. Both are cheap to change and quick to test. Redesign the page only once you have clean measurement in place, and set the test goal to the form submission rather than to clicks or engagement.</p>
+<hr>
+<p><em>Search and cost-per-click figures are Semrush, us database, August 2026. A/B test results are our own, measured on client sites and reported without naming them. Third-party research is linked at the point of use.</em></p>
+</div></article></div><section class="section related"><div class="container"><div class="related__head"><span class="related__label">You May Also Like</span><h2 class="related__title">Related Articles</h2></div><ul class="related__grid"><li><a class="post-card" href="blog-b2b-landing-page-test-brief.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/b2b-landing-page-test-brief.jpg" alt="A blue dithered meeting room with a lit notebook beside the words Give the test a question." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">November 10, 2026</span></div><h3 class="post-card__title">A B2B Landing Page Brief for Conversion Testing</h3><p class="post-card__desc">Plan a B2B landing page test with a clear buyer question, evidence, useful metrics and a copyable brief for your marketing team.</p></a></li><li><a class="post-card" href="blog-ab-testing-case-studies-by-industry.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/ab-testing-case-studies-by-industry.jpg" alt="Two bridge spans over water in blue dither, framing the centred words Read beyond the lift." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">November 3, 2026</span></div><h3 class="post-card__title">A/B Testing Case Studies Across SaaS, Finance and Retail</h3><p class="post-card__desc">Read eight A/B testing cases with their metrics and limits, then turn the evidence into a useful experiment brief for a B2B website.</p></a></li><li><a class="post-card" href="blog-b2b-website-reporting-template.html"><div class="post-card__media"><img class="post-card__img" src="assets/img/covers/b2b-website-reporting-template.jpg" alt="A city grid at night in blue dither beneath the large centred words Make the numbers useful." width="1600" height="1067" loading="lazy" decoding="async"></div><div class="post-card__meta"><span class="post-card__tag" data-tag="cro">CRO</span><span class="post-card__date">October 27, 2026</span></div><h3 class="post-card__title">A B2B Website Reporting Template for Marketing Leaders</h3><p class="post-card__desc">Build a monthly B2B website report with qualified enquiries, acquisition, search and AI evidence, a worked example and clear next decisions.</p></a></li></ul></div></section></main>
+
+<footer class="site-footer">
+    <section class="closer">
+      <div class="closer__scene" aria-hidden="true"></div>
+      <div class="closer__ring" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <defs><path id="ring-path" d="M500,500 m-430,0 a430,430 0 1,1 860,0 a430,430 0 1,1 -860,0"></path></defs>
+          <text><textPath href="#ring-path">Get in touch — Get in touch — Get in touch — Get in touch — Get in touch — Get in touch —</textPath></text>
+        </svg>
+      </div>
+      <div class="closer__content">
+        <div class="closer__mark"><img src="assets/img/mark-white.svg" alt="" width="78" height="78"></div>
+        <h2 class="closer__title">Let’s talk about your next priorities.</h2>
+        <p class="closer__copy">Tell us what you want to improve and the support your team needs. We’ll review your enquiry and recommend the next step.</p>
+        <a class="btn btn--white" href="get-in-touch.html"><span class="btn__label">Get in touch</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__home" href="index.html" aria-label="Legency Media homepage">
+            <img class="footer__logo" src="assets/img/logo-white.svg" alt="Legency Media" width="441" height="115">
+          </a>
+          <div class="footer__badge"><img src="assets/img/badge-enterprise.svg" alt="Webflow Premium Partner — Enterprise" width="225" height="33" loading="lazy"></div>
+          <a class="footer__award" href="https://www.awwwards.com/" target="_blank" rel="noopener">
+            <span class="footer__award-copy"><span>Awwwards</span><span class="footer__award-name">Honorable Mention</span></span>
+            <span class="footer__award-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="footer__prefsrc" href="https://www.google.com/preferences/source?q=legencymedia.com" target="_blank" rel="noopener">
+            <img src="assets/img/google-preferred-source-dark.png" alt="Add as a preferred source on Google" width="338" height="107" loading="lazy">
+          </a>
+        </div>
+        <nav class="footer__col" aria-label="Websites">
+          <h3>Websites<span class="footer__count">10</span></h3>
+          <ul>
+            <li><a href="services-webflow-enterprise.html">Webflow Enterprise</a></li>
+            <li><a href="webflow-agency.html">Webflow agency</a></li>
+            <li><a href="webflow-agency-ireland.html">Webflow agency Ireland</a></li>
+            <li><a href="services-webflow-support.html">Webflow support</a></li>
+            <li><a href="services-wordpress-to-webflow-migration.html">WordPress to Webflow</a></li>
+            <li><a href="services-astro-agency.html">Astro web development</a></li>
+            <li><a href="b2b-web-design.html">B2B web design</a></li>
+            <li><a href="b2b-website-redesign.html">B2B website redesign</a></li>
+            <li><a href="saas-website-design.html">SaaS website design</a></li>
+            <li><a href="web-design-galway.html">Web design Galway</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Search and AI">
+          <h3>Search &amp; AI<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="services-search-ai-visibility.html">Search &amp; AI visibility</a></li>
+            <li><a href="services-aeo-agency.html">AEO agency</a></li>
+            <li><a href="answer-engine-optimization.html">Answer engine optimisation</a></li>
+            <li><a href="services-technical-seo.html">Technical SEO</a></li>
+            <li><a href="ai-visibility-index.html">AI visibility index</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Conversion">
+          <h3>Conversion<span class="footer__count">2</span></h3>
+          <ul>
+            <li><a href="services-conversion-rate-optimization.html">Conversion rate optimisation</a></li>
+            <li><a href="services-conversion-measurement.html">Measurement &amp; reporting</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Industries">
+          <h3>Industries<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="industries-fintech-ai.html">Fintech &amp; AI</a></li>
+            <li><a href="industries-insurance-insurtech.html">Insurance &amp; insurtech</a></li>
+            <li><a href="industries-crypto-digital-assets.html">Crypto &amp; digital assets</a></li>
+            <li><a href="industries-professional-services.html">Professional services</a></li>
+            <li><a href="industries-ecommerce-technology.html">E-commerce technology</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h3>Company<span class="footer__count">7</span></h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-we-work.html">How we work</a></li>
+            <li><a href="case-studies.html">Case studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+            <li><a href="get-in-touch.html">Get in touch</a></li>
+          </ul>
+          <p class="footer__place">Galway City, Ireland</p>
+        </nav>
+      </div>
+      <div class="container footer__bottom">
+        <p>© 2026 Legency Media</p>
+        <div class="footer__legal">
+          <a href="privacy.html">Privacy policy</a>
+          <a href="cookies.html">Cookie policy</a>
+          <button class="footer__consent" type="button" data-open-consent>Cookie choices</button>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+<div class="consent" data-consent hidden>
+    <div class="consent__card">
+      <h2 class="consent__title">Cookies</h2>
+      <p class="consent__copy">Optional cookies help us measure visits and our LinkedIn ads. <a href="cookies.html">Cookie Policy</a></p>
+      <div class="consent__actions">
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="all">Accept all</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-consent-choice="necessary">Necessary only</button>
+        <button class="consent__link" type="button" data-consent-customise aria-expanded="false">Customise</button>
+      </div>
+      <div class="consent__customise" data-consent-panel hidden>
+        <label class="consent__row"><span><strong>Google Analytics</strong><small>Visit measurement using cookies.</small></span><input type="checkbox" checked></label>
+        <label class="consent__row"><span><strong>LinkedIn ads</strong><small>Measures visits and enquiries from our ads.</small></span><input type="checkbox"></label>
+        <button class="btn btn--blue btn--sm" type="button" data-consent-choice="custom">Save choices</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

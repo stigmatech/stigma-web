@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "services-astro-agency.html",
+  "entry": "services-astro-agency.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T16:27:26.590182Z",
+  "updatedAt": "2026-11-11T16:27:26.590182Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

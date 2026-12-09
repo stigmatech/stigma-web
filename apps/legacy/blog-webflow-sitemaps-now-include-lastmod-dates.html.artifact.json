@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-webflow-sitemaps-now-include-lastmod-dates.html",
+  "entry": "blog-webflow-sitemaps-now-include-lastmod-dates.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.864Z",
+  "updatedAt": "2026-11-11T14:42:36.864Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

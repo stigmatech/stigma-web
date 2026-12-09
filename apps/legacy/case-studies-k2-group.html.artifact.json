@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "case-studies-k2-group.html",
+  "entry": "case-studies-k2-group.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T03:46:13.471Z",
+  "updatedAt": "2026-11-11T03:46:13.471Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

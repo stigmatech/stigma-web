@@ -1,0 +1,321 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: 'Préparation des données pour l’IA d’entreprise | Stigma Technologies',
+  description: 'Guide technique : comment assainir, structurer et sécuriser vos données internes avant de déployer Microsoft Copilot ou des agents IA autonomes (RAG).',
+  openGraph: {
+    title: 'Préparation des données pour l’IA d’entreprise | Stigma Technologies',
+    description: 'Guide technique : comment assainir, structurer et sécuriser vos données internes avant de déployer Microsoft Copilot ou des agents IA autonomes (RAG).',
+    url: 'https://stigmatech.ca/resources-how-to-improve-your-readability-score',
+    locale: 'fr_CA',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://stigmatech.ca/resources-how-to-improve-your-readability-score',
+  },
+};
+
+const content = `
+
+  <a class="skip-link" href="#main">Passer au contenu principal</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__wrap">
+      <div class="nav__bar" data-nav-bar>
+        <div class="nav__top">
+          <a class="nav__logo" href="/" aria-label="Stigma Technologies accueil">
+            <img src="/assets/img/logo.svg" alt="Stigma Technologies" width="231" height="57">
+          </a>
+          <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Ouvrir le menu">
+            <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav__toggle-words" aria-hidden="true">
+              <span class="nav__toggle-word nav__toggle-word--menu">Menu</span>
+              <span class="nav__toggle-word nav__toggle-word--close">Fermer</span>
+            </span>
+          </button>
+        </div>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__panel-inner">
+            <div class="nav__row">
+              <div class="nav__col nav__col--info">
+                <p class="nav__eyebrow">Navigation</p>
+                <ul class="nav__site-list">
+                  <li><a class="nav__li" href="/">Accueil</a></li>
+                  <li><a class="nav__li" href="/a-propos">À propos</a></li>
+                  <li><a class="nav__li" href="/methode">Notre méthode</a></li>
+                  <li><a class="nav__li" href="/etudes-de-cas">Études de cas</a></li>
+                  <li><a class="nav__li" href="/blog">Blogue</a></li>
+                  <li><a class="nav__li" href="/ressources">Ressources &amp; Guides</a></li>
+                  <li><a class="nav__li" href="/contact">Nous joindre</a></li>
+                </ul>
+                <div class="nav__social">
+                  <a href="https://www.linkedin.com/company/stigmatech/" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur LinkedIn" data-social="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.96V17.34H8.34M7.15 9.19C7.98 9.19 8.5 8.64 8.5 7.95C8.48 7.24 7.98 6.71 7.17 6.71C6.36 6.71 5.83 7.24 5.83 7.95C5.83 8.64 6.34 9.19 7.13 9.19H7.15M18.04 17.34V13.23C18.04 11.03 16.87 10 15.3 10C14.03 10 13.47 10.71 13.15 11.2V10.17H10.77C10.8 10.84 10.77 17.34 10.77 17.34H13.15V13.34C13.15 13.13 13.17 12.91 13.23 12.76C13.4 12.33 13.79 11.89 14.44 11.89C15.29 11.89 15.66 12.54 15.66 13.49V17.34H18.04Z"/></svg>
+                  </a>
+                  <a href="https://x.com/StigmaTechno" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur X" data-social="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/StigmaTechnologie" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur Facebook" data-social="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25V9.6H7.4v3.2h2.78V21h3.32z"/></svg>
+                  </a>
+                  <a href="https://www.youtube.com/@Stigmatech" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur YouTube" data-social="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="nav__col nav__col--services">
+                <button class="nav__acc-head" type="button" data-acc-toggle aria-expanded="false" aria-controls="nav-services">
+                  <span>Nos Services</span>
+                  <span class="nav__acc-chip" aria-hidden="true"><i></i><i></i></span>
+                </button>
+                <div class="nav__acc" id="nav-services" data-acc>
+                  <div class="nav__acc-clip">
+                    <p class="nav__eyebrow">Domaines d’expertise</p>
+                    <div class="nav__services">
+                      <div class="nav__group">
+                        <span class="nav__group-label">Gestion TI &amp; Infonuagique</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/informatique-geree"><span class="nav__link-title">Services informatiques gérés</span><span class="nav__link-blurb">Gestion proactive 24/7 de vos postes, serveurs et réseaux d’entreprise.</span></a>
+                          <a class="nav__link" href="/services/soutien-ti-24-7"><span class="nav__link-title">Soutien TI &amp; Helpdesk illimité</span><span class="nav__link-blurb">Assistance technique rapide pour vos employés au Québec et au Canada.</span></a>
+                          <a class="nav__link" href="/services/migration-cloud-microsoft-365"><span class="nav__link-title">Migration Cloud &amp; Microsoft 365</span><span class="nav__link-blurb">Transition sécurisée vers le cloud sans interruption de vos activités.</span></a>
+                          <a class="nav__link" href="/services/sauvegardes-continuite"><span class="nav__link-title">Sauvegardes &amp; Continuité des affaires</span><span class="nav__link-blurb">Protection contre les pannes et reprise après sinistre avec Veeam et Acronis.</span></a>
+                          <a class="nav__link" href="/services/reseautique-securisee"><span class="nav__link-title">Architecture réseau &amp; Wi-Fi sécurisé</span><span class="nav__link-blurb">Infrastructures résilientes, pare-feu gérés et connectivité haute vitesse.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Cybersécurité &amp; Loi 25</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/cybersecurite-zero-trust"><span class="nav__link-title">Cybersécurité adaptative Zero-Trust</span><span class="nav__link-blurb">Protection avancée des terminaux EDR/XDR avec SentinelOne et Bitdefender.</span></a>
+                          <a class="nav__link" href="/services/human-risk-management"><span class="nav__link-title">Human Risk Management (HRM)</span><span class="nav__link-blurb">Score de risque humain, simulations d’hameçonnage, Dark Web et politiques Loi 25.</span></a>
+                          <a class="nav__link" href="/services/conformite-loi-25"><span class="nav__link-title">Conformité Loi 25 au Québec</span><span class="nav__link-blurb">Audit de gouvernance, protection des renseignements personnels et politiques.</span></a>
+                          <a class="nav__link" href="/services/securite-courriel-proofpoint"><span class="nav__link-title">Sécurité du courriel &amp; Sensibilisation</span><span class="nav__link-blurb">Filtrage anti-hameçonnage Proofpoint et simulations d’attaques pour vos équipes.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Intelligence Artificielle &amp; Modèle MIP</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/fde"><span class="nav__link-title">Ingénierie IA embarquée (FDE)</span><span class="nav__link-blurb">Audit opérationnel gratuit et déploiement IA économique en 30 jours.</span></a>
+                          <a class="nav__link" href="/services/agents-ia"><span class="nav__link-title">Déploiement d’agents IA autonomes</span><span class="nav__link-blurb">Automatisation intelligente des processus opérationnels et flux d’affaires.</span></a>
+                          <a class="nav__link" href="/services/subventions-scale-ai-essor"><span class="nav__link-title">Subventions Scale AI &amp; ESSOR</span><span class="nav__link-blurb">Financement gouvernemental jusqu’à 85% de vos projets technologiques et IA.</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nav__book">
+                      <p class="nav__book-title">Échangeons sur vos priorités technologiques.</p>
+                      <a class="btn btn--white" href="/contact">
+                        <span class="btn__label">Nous joindre</span>
+                        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--blue nav__cta" href="/contact">
+        <span class="btn__label">Nous joindre</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="reshero">
+      <div class="container reshero__inner">
+        <div class="reshero__text">
+          <p class="reshero__kicker">
+            <a class="reshero__crumb" href="/ressources">Ressources</a>
+            <span class="reshero__sep" aria-hidden="true">/</span>
+            <span class="label reshero__tag">Guide pratique</span>
+          </p>
+          <h1 class="reshero__title">Comment préparer et assainir vos données pour déployer des agents IA</h1>
+          <p class="reshero__sub">La feuille de route technique pour structurer vos bases documentaires internes, éliminer les hallucinations et sécuriser vos accès avant le déploiement de Copilot ou d’agents privés.</p>
+          <div class="reshero__cta">
+            <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/rendez-vous">
+              <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+              <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Échanger sur votre projet IA</span></div>
+              <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+            </a>
+          </div>
+        </div>
+        <img class="reshero__cover" src="/assets/img/covers/how-to-improve-your-readability-score.jpg" alt="Guide de préparation des données pour l'intelligence artificielle" width="2400" height="1600" fetchpriority="high">
+      </div>
+    </header>
+
+    <div class="container resbody" data-toc-wrap data-toc-offset="120" data-toc-levels="h2,h3">
+      <aside class="resrail">
+        <div class="resrail__row"><span class="resrail__label">Format</span><span>Guide d'ingénierie</span></div>
+        <div class="resrail__row"><span class="resrail__label">Publication</span><time datetime="2026-08-14">Août 2026</time></div>
+        <div class="resrail__row"><span class="resrail__label">Mise à jour</span><time datetime="2026-11-15">Novembre 2026</time></div>
+        <a class="resrail__link" href="/rendez-vous">Audit de vos données</a>
+        <div class="resrail__sticky">
+          <div class="resrail__toc">
+            <span class="resrail__toc-label">Sur cette page</span>
+            <nav data-toc-list class="toc-list" aria-label="Sur cette page">
+              <a data-toc-link data-toc-item data-toc-status="active" href="#" class="toc-link"><span data-toc-text="">Section</span></a>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <article class="prose" data-toc-content>
+        <p>L’adoption de l’intelligence artificielle en entreprise — qu’il s’agisse de Microsoft 365 Copilot ou d’agents autonomes déployés sur mesure — ne dépend pas de la puissance brute du modèle de langage, mais de <strong>la qualité et de l’étanchéité des données</strong> qui l’alimentent.</p>
+        <p>Connecter un modèle d’IA à un système de fichiers en vrac, truffé de versions contradictoires et de documents non classifiés, produit deux désastres immédiats : des hallucinations récurrentes dans les réponses fournies aux employés, et des fuites graves de renseignements confidentiels (salaires, litiges, secrets d'affaires).</p>
+        <p>Ce guide détaille la démarche méthodologique appliquée par Stigma Technologies pour préparer, assainir et vectoriser vos données d’entreprise en conformité totale avec la Loi 25.</p>
+
+        <h2 id="pourquoi-lassainissement-est-indispensable">Pourquoi l’assainissement préalable décide du succès de votre IA</h2>
+        <p>Dans une architecture de génération augmentée de récupération (RAG — <em>Retrieval-Augmented Generation</em>), l’agent IA recherche les passages les plus pertinents dans vos documents avant de formuler une réponse. Si vos serveurs contiennent 10 versions différentes d’un même contrat de travail ou des procès-verbaux obsolètes, le modèle sélectionnera indifféremment des informations caduques.</p>
+        <div class="statrow">
+          <div class="stat"><b>-85%</b><span>de risques d'hallucination après assainissement</span></div>
+          <div class="stat"><b>100%</b><span>étanchéité des privilèges Loi 25</span></div>
+          <div class="stat"><b>Jusqu'à 85%</b><span>de subventions Scale AI &amp; ESSOR</span></div>
+          <div class="stat stat--down"><b>0 fuite</b><span>vers les modèles d'IA publics</span></div>
+        </div>
+
+        <h2 id="les-quatre-piliers-dassainissement">Les quatre piliers de la préparation des données d’entreprise</h2>
+
+        <h3 id="1-nettoyage-et-deduplication">1. Nettoyage et déduplication des sources (ROT Data)</h3>
+        <p>Dans la majorité des organisations, entre 30% et 50% des fichiers stockés relèvent de la catégorie ROT (<em>Redundant, Obsolete, Trivial</em>). Avant toute indexation :</p>
+        <ul>
+          <li>Supprimez ou archivez hors-ligne les doublons et les brouillons anciens.</li>
+          <li>Identifiez la version unique de vérité (SSOT — <em>Single Source of Truth</em>) pour chaque politique, procédure ou grille tarifaire.</li>
+          <li>Convertissez les documents numérisés de mauvaise qualité via un OCR moderne pour garantir une lisibilité machine parfaite.</li>
+        </ul>
+
+        <h3 id="2-structuration-et-decoupage-semantique">2. Structuration et découpage sémantique (Chunking)</h3>
+        <p>Les modèles d’IA ne lisent pas un document de 150 pages d'un seul bloc. Ils ingèrent des « blocs » (chunks) sémantiques :</p>
+        <ul>
+          <li>Ajoutez des en-têtes explicites sous forme de questions précises (ex. : « Quelle est la politique de remboursement des frais de déplacement ? »).</li>
+          <li>Rédigez la réponse directe dès le premier paragraphe sous chaque titre.</li>
+          <li>Formatez les énumérations en listes à puces plutôt qu'en longs paragraphes denses.</li>
+        </ul>
+
+        <h3 id="3-cloisonnement-des-acces-et-loi-25">3. Cloisonnement des accès et conformité Loi 25</h3>
+        <p>L’erreur la plus fréquente lors de l’activation de Copilot est d’accorder à l’IA un accès plus large qu’aux employés. Si un dossier contenant les états financiers ou les évaluations de rendement était malencontreusement accessible à tout le personnel sur SharePoint, Copilot répondra en une seconde à un employé curieux qui interroge les salaires de la direction.</p>
+        <p>Stigma Technologies met en place une gouvernance stricte basée sur <strong>Microsoft Purview</strong> :</p>
+        <ul>
+          <li>Étiquetage automatique de sensibilité (Public, Interne, Confidentiel, Secret).</li>
+          <li>Contrôle d'accès basé sur les rôles (RBAC) pour isoler les renseignements personnels.</li>
+          <li>Journalisation des requêtes et détection des tentatives d'exfiltration.</li>
+        </ul>
+
+        <h3 id="4-hebergement-souverain-au-canada">4. Hébergement souverain des modèles et des vecteurs</h3>
+        <p>Toutes les bases de données vectorielles (ex. Azure AI Search, Pinecone privé) et les modèles de langage doivent être hébergés dans des centres de données situés au Canada (Azure Canada Central / East). Aucune donnée de votre entreprise ne doit servir à l'entraînement public des modèles de tiers.</p>
+
+        <h2 id="plan-daction-en-cinq-etapes">Plan d’action en 5 étapes pour préparer votre organisation</h2>
+        <ol>
+          <li><strong>Cartographie des données sensibles :</strong> Inventoriez vos dépôts de fichiers (SharePoint, OneDrive, ERP, serveurs locaux) et classez les données critiques.</li>
+          <li><strong>Purge des accès orphelins :</strong> Révisez les permissions et supprimez les partages ouverts à « Tout le monde ».</li>
+          <li><strong>Projet pilote sur un cas d'usage ciblé :</strong> Démarrez par un service précis (ex. soutien technique interne, révision de soumissions ou RH) avec un corpus documentaire restreint et maîtrisé.</li>
+          <li><strong>Mesure de pertinence :</strong> Testez les réponses de l’agent avec un panel de 50 questions types réelles formulées par vos collaborateurs.</li>
+          <li><strong>Déploiement progressif et formation :</strong> Formez vos équipes à l’art de l’invite (prompting) sécurisée et surveillez l’adoption.</li>
+        </ol>
+
+        <h2 id="subventions-applicables">Financement : Obtenez jusqu’à 85% de subventions</h2>
+        <p>Les projets de structuration de données, de déploiement de modèles prédictifs et d'automatisation intelligente sont éligibles aux programmes <strong>Scale AI</strong> et <strong>ESSOR (Investissement Québec)</strong>. Stigma Technologies vous accompagne dans le montage technique et financier de votre demande de subvention.</p>
+        <p><a href="/rendez-vous">Prenez rendez-vous pour une session de cadrage de 30 minutes avec nos experts IA</a> ou consultez notre <a href="/ressources/grille-modernisation-cloud">grille d’évaluation pour la modernisation cloud</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <section class="closer">
+      <div class="closer__scene" aria-hidden="true"></div>
+      <div class="closer__content">
+        <div class="closer__mark"><img src="/assets/img/mark-white.svg" alt="" width="78" height="78"></div>
+        <h2 class="closer__title">Accélérez vos TI et protégez vos données dès aujourd’hui.</h2>
+        <p class="closer__copy">Parlez à nos experts certifiés à Montréal. Nous analyserons votre maturité technologique et vous guiderons vers les solutions et subventions les plus avantageuses.</p>
+        <a class="btn btn--white" href="/contact"><span class="btn__label">Nous joindre</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__home" href="/" aria-label="Stigma Technologies accueil">
+            <img class="footer__logo" src="/assets/img/logo-white.svg" alt="Stigma Technologies" width="441" height="115">
+          </a>
+          <div class="footer__badge"><img src="/assets/img/badge-enterprise.svg" alt="Stigma Technologies — Managed Intelligence Provider (MIP)" width="225" height="33" loading="lazy"></div>
+        </div>
+        <nav class="footer__col" aria-label="Gestion TI">
+          <h3>Gestion TI<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="/services/informatique-geree">Services informatiques gérés</a></li>
+            <li><a href="/services/soutien-ti-24-7">Soutien technique 24/7</a></li>
+            <li><a href="/services/migration-cloud-microsoft-365">Migration Cloud &amp; Azure</a></li>
+            <li><a href="/services/sauvegardes-continuite">Sauvegardes &amp; Continuité Veeam</a></li>
+            <li><a href="/services/reseautique-securisee">Réseautique &amp; Pare-feu</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Cybersécurité">
+          <h3>Cybersécurité<span class="footer__count">6</span></h3>
+          <ul>
+            <li><a href="/services/cybersecurite-zero-trust">Protection EDR/XDR SentinelOne</a></li>
+            <li><a href="/services/human-risk-management">Human Risk Management (HRM)</a></li>
+            <li><a href="/services/conformite-loi-25">Conformité Loi 25 Québec</a></li>
+            <li><a href="/services/securite-courriel-proofpoint">Protection courriel Proofpoint</a></li>
+            <li><a href="/services/surveillance-soc-dark-web">Surveillance Dark Web &amp; SOC</a></li>
+            <li><a href="/services/audit-maturite-cyber-ia">Audit &amp; Indice Cyber &amp; IA</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Intelligence Artificielle">
+          <h3>IA &amp; Financement<span class="footer__count">4</span></h3>
+          <ul>
+            <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
+            <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Secteurs">
+          <h3>Secteurs<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="/secteurs/services-financiers-fintech">Services financiers &amp; FinTech</a></li>
+            <li><a href="/secteurs/assurances-juridique">Assurances &amp; Juridique</a></li>
+            <li><a href="/secteurs/distribution-logistique">Distribution &amp; Logistique</a></li>
+            <li><a href="/secteurs/services-professionnels">Services professionnels</a></li>
+            <li><a href="/secteurs/manufacturier-commerce">Manufacturier &amp; Commerce</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Entreprise">
+          <h3>Entreprise<span class="footer__count">7</span></h3>
+          <ul>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/methode">Notre méthode</a></li>
+            <li><a href="/etudes-de-cas">Études de cas</a></li>
+            <li><a href="/blog">Blogue</a></li>
+            <li><a href="/ressources">Ressources</a></li>
+            <li><a href="/plan-du-site">Plan du site</a></li>
+            <li><a href="/contact">Nous joindre</a></li>
+          </ul>
+          <p class="footer__place">Montréal, QC, Canada · +1 (844) 978-4462</p>
+        </nav>
+      </div>
+      <div class="container footer__bottom">
+        <p>© 2026 Stigma Technologies Inc. Tous droits réservés.</p>
+        <div class="footer__legal">
+          <a href="/confidentialite">Politique de confidentialité</a>
+          <a href="/temoins">Politique de témoins (cookies)</a>
+          <button class="footer__consent" type="button" data-open-consent>Préférences de témoins</button>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+`;
+
+export default function Page() {
+  return (
+    <>
+      <link rel="stylesheet" href="/assets/css/service-support.css" />
+      <link rel="stylesheet" href="/assets/css/resource-article.css" />
+      <link rel="stylesheet" href="/assets/css/service-support.css" />
+      <link rel="stylesheet" href="/assets/css/resource-article.css" />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />
+      <Script src="/assets/js/main.js" strategy="afterInteractive" />
+    </>
+  );
+}

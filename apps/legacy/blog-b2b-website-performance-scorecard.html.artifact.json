@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog-b2b-website-performance-scorecard.html",
+  "entry": "blog-b2b-website-performance-scorecard.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-11T14:42:36.851Z",
+  "updatedAt": "2026-11-11T14:42:36.851Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

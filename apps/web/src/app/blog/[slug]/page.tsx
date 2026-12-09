@@ -1,0 +1,778 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Script from "next/script";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import type { PortableTextBlock } from "sanity";
+import {
+  formatFrenchDate,
+  getBlogPostBySlug,
+  getRelatedBlogPosts,
+} from "@/sanity/lib/fetchPosts";
+import { urlFor } from "@/sanity/lib/client";
+import {
+  ArticleShareButtons,
+  ArticleToc,
+} from "./ArticleShareAndTocClient";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function extractBlockText(block: unknown): string {
+  if (!block || typeof block !== "object" || !("children" in block)) return "";
+  const children = (block as { children?: unknown }).children;
+  if (!Array.isArray(children)) return "";
+  return children
+    .map((child: unknown) =>
+      typeof child === "object" && child !== null && "text" in child
+        ? String((child as { text?: string }).text || "")
+        : ""
+    )
+    .join("");
+}
+
+function extractToc(body?: PortableTextBlock[]) {
+  if (!Array.isArray(body)) return [];
+  return body
+    .filter(
+      (b) =>
+        b._type === "block" && (b.style === "h2" || b.style === "h3")
+    )
+    .map((b) => {
+      const text = extractBlockText(b).trim();
+      return {
+        id: slugifyHeading(text),
+        text,
+        depth: b.style === "h3" ? "3" : "2",
+      };
+    })
+    .filter((item) => item.text.length > 0);
+}
+
+const portableTextComponents: PortableTextComponents = {
+  block: {
+    h2: ({ children, value }) => {
+      const id = slugifyHeading(extractBlockText(value));
+      return <h2 id={id}>{children}</h2>;
+    },
+    h3: ({ children, value }) => {
+      const id = slugifyHeading(extractBlockText(value));
+      return <h3 id={id}>{children}</h3>;
+    },
+    blockquote: ({ children }) => <blockquote>{children}</blockquote>,
+  },
+  types: {
+    image: ({ value }) => {
+      const imageUrl = urlFor(value)?.width(1400).auto("format").url();
+      if (!imageUrl) return null;
+      return (
+        <figure className="fig">
+          <img
+            src={imageUrl}
+            alt={value?.alt || ""}
+            loading="lazy"
+            style={{ width: "100%", height: "auto", borderRadius: 10 }}
+          />
+          {value?.caption && <figcaption>{value.caption}</figcaption>}
+        </figure>
+      );
+    },
+    callout: ({
+      value,
+    }: {
+      value?: { tone?: string; title?: string; text?: string };
+    }) => {
+      if (!value?.title && !value?.text) return null;
+      const tone =
+        value.tone === "tip" || value.tone === "warning" ? value.tone : "info";
+      return (
+        <aside className={`post-callout post-callout--${tone}`}>
+          {value.title && (
+            <p className="post-callout__title">{value.title}</p>
+          )}
+          {value.text && <p className="post-callout__text">{value.text}</p>}
+        </aside>
+      );
+    },
+    dataTable: ({
+      value,
+    }: {
+      value?: {
+        caption?: string;
+        headers?: string[];
+        rows?: Array<{ _key?: string; cells?: string[] }>;
+      };
+    }) => {
+      if (!Array.isArray(value?.headers) || value.headers.length === 0)
+        return null;
+      const rows = Array.isArray(value.rows) ? value.rows : [];
+      return (
+        <div className="post-table-wrap">
+          <table className="post-table">
+            {value.caption && <caption>{value.caption}</caption>}
+            <thead>
+              <tr>
+                {value.headers.map((header, idx) => (
+                  <th key={`${header}-${idx}`} scope="col">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIdx) => (
+                <tr key={row._key || `row-${rowIdx}`}>
+                  {(row.cells || []).map((cell, cellIdx) => (
+                    <td key={`cell-${rowIdx}-${cellIdx}`}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    },
+    statHighlight: ({
+      value,
+    }: {
+      value?: {
+        items?: Array<{ _key?: string; value?: string; label?: string }>;
+      };
+    }) => {
+      const items = Array.isArray(value?.items) ? value.items : [];
+      if (items.length === 0) return null;
+      return (
+        <div className="post-stats">
+          {items.map((item, idx) => (
+            <div key={item._key || `stat-${idx}`} className="post-stats__card">
+              <span className="post-stats__value">{item.value}</span>
+              <span className="post-stats__label">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      );
+    },
+  },
+  marks: {
+    link: ({ children, value }) => {
+      const href = value?.href || "#";
+      const isExternal = href.startsWith("http");
+      return (
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+  if (!post) {
+    return { title: "Article introuvable | Stigma Technologies" };
+  }
+
+  const canonical = `https://stigmatech.ca/blog/${post.slug}`;
+
+  return {
+    title: post.seoTitle || `${post.title} | Stigma Technologies`,
+    description: post.seoDescription || post.excerpt,
+    alternates: { canonical },
+    openGraph: {
+      title: post.seoTitle || post.title,
+      description: post.seoDescription || post.excerpt,
+      url: canonical,
+      locale: "fr_CA",
+      type: "article",
+      publishedTime: post.publishedAt,
+      images: post.coverUrl ? [{ url: post.coverUrl }] : undefined,
+    },
+  };
+}
+
+const headerHtml = `
+  <a class="skip-link" href="#main">Passer au contenu principal</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__wrap">
+      <div class="nav__bar" data-nav-bar>
+        <div class="nav__top">
+          <a class="nav__logo" href="/" aria-label="Stigma Technologies accueil">
+            <img src="/assets/img/logo.svg" alt="Stigma Technologies" width="231" height="57">
+          </a>
+          <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Ouvrir le menu">
+            <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav__toggle-words" aria-hidden="true">
+              <span class="nav__toggle-word nav__toggle-word--menu">Menu</span>
+              <span class="nav__toggle-word nav__toggle-word--close">Fermer</span>
+            </span>
+          </button>
+        </div>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__panel-inner">
+            <div class="nav__row">
+              <div class="nav__col nav__col--info">
+                <p class="nav__eyebrow">Navigation</p>
+                <ul class="nav__site-list">
+                  <li><a class="nav__li" href="/">Accueil</a></li>
+                  <li><a class="nav__li" href="/a-propos">À propos</a></li>
+                  <li><a class="nav__li" href="/methode">Notre méthode</a></li>
+                  <li><a class="nav__li" href="/etudes-de-cas">Études de cas</a></li>
+                  <li><a class="nav__li" href="/blog" aria-current="page">Blogue</a></li>
+                  <li><a class="nav__li" href="/ressources">Ressources &amp; Guides</a></li>
+                  <li><a class="nav__li" href="/contact">Nous joindre</a></li>
+                </ul>
+                <div class="nav__social">
+                  <a href="https://www.linkedin.com/company/stigmatech/" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur LinkedIn" data-social="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.96V17.34H8.34M7.15 9.19C7.98 9.19 8.5 8.64 8.5 7.95C8.48 7.24 7.98 6.71 7.17 6.71C6.36 6.71 5.83 7.24 5.83 7.95C5.83 8.64 6.34 9.19 7.13 9.19H7.15M18.04 17.34V13.23C18.04 11.03 16.87 10 15.3 10C14.03 10 13.47 10.71 13.15 11.2V10.17H10.77C10.8 10.84 10.77 17.34 10.77 17.34H13.15V13.34C13.15 13.13 13.17 12.91 13.23 12.76C13.4 12.33 13.79 11.89 14.44 11.89C15.29 11.89 15.66 12.54 15.66 13.49V17.34H18.04Z"/></svg>
+                  </a>
+                  <a href="https://x.com/StigmaTechno" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur X" data-social="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/StigmaTechnologie" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur Facebook" data-social="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25V9.6H7.4v3.2h2.78V21h3.32z"/></svg>
+                  </a>
+                  <a href="https://www.youtube.com/@Stigmatech" target="_blank" rel="noopener noreferrer" aria-label="Stigma Technologies sur YouTube" data-social="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="nav__col nav__col--services">
+                <button class="nav__acc-head" type="button" data-acc-toggle aria-expanded="false" aria-controls="nav-services">
+                  <span>Nos Services</span>
+                  <span class="nav__acc-chip" aria-hidden="true"><i></i><i></i></span>
+                </button>
+                <div class="nav__acc" id="nav-services" data-acc>
+                  <div class="nav__acc-clip">
+                    <p class="nav__eyebrow">Domaines d’expertise</p>
+                    <div class="nav__services">
+                      <div class="nav__group">
+                        <span class="nav__group-label">Gestion TI &amp; Infonuagique</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/informatique-geree"><span class="nav__link-title">Services informatiques gérés</span><span class="nav__link-blurb">Gestion proactive 24/7 de vos postes, serveurs et réseaux d’entreprise.</span></a>
+                          <a class="nav__link" href="/services/soutien-ti-24-7"><span class="nav__link-title">Soutien TI &amp; Helpdesk illimité</span><span class="nav__link-blurb">Assistance technique rapide pour vos employés au Québec et au Canada.</span></a>
+                          <a class="nav__link" href="/services/migration-cloud-microsoft-365"><span class="nav__link-title">Migration Cloud &amp; Microsoft 365</span><span class="nav__link-blurb">Transition sécurisée vers le cloud sans interruption de vos activités.</span></a>
+                          <a class="nav__link" href="/services/sauvegardes-continuite"><span class="nav__link-title">Sauvegardes &amp; Continuité des affaires</span><span class="nav__link-blurb">Protection contre les pannes et reprise après sinistre avec Veeam et Acronis.</span></a>
+                          <a class="nav__link" href="/services/reseautique-securisee"><span class="nav__link-title">Architecture réseau &amp; Wi-Fi sécurisé</span><span class="nav__link-blurb">Infrastructures résilientes, pare-feu gérés et connectivité haute vitesse.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Cybersécurité &amp; Loi 25</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/cybersecurite-zero-trust"><span class="nav__link-title">Cybersécurité adaptative Zero-Trust</span><span class="nav__link-blurb">Protection avancée des terminaux EDR/XDR avec SentinelOne et Bitdefender.</span></a>
+                          <a class="nav__link" href="/services/human-risk-management"><span class="nav__link-title">Human Risk Management (HRM)</span><span class="nav__link-blurb">Score de risque humain, simulations d’hameçonnage, Dark Web et politiques Loi 25.</span></a>
+                          <a class="nav__link" href="/services/conformite-loi-25"><span class="nav__link-title">Conformité Loi 25 au Québec</span><span class="nav__link-blurb">Audit de gouvernance, protection des renseignements personnels et politiques.</span></a>
+                          <a class="nav__link" href="/services/securite-courriel-proofpoint"><span class="nav__link-title">Sécurité du courriel &amp; Sensibilisation</span><span class="nav__link-blurb">Filtrage anti-hameçonnage Proofpoint et simulations d’attaques pour vos équipes.</span></a>
+                        </div>
+                      </div>
+                      <div class="nav__group">
+                        <span class="nav__group-label">Intelligence Artificielle &amp; Modèle MIP</span>
+                        <div class="nav__group-list">
+                          <a class="nav__link" href="/services/fde"><span class="nav__link-title">Ingénierie IA embarquée (FDE)</span><span class="nav__link-blurb">Audit opérationnel gratuit et déploiement IA économique en 30 jours.</span></a>
+                          <a class="nav__link" href="/services/agents-ia"><span class="nav__link-title">Déploiement d’agents IA autonomes</span><span class="nav__link-blurb">Automatisation intelligente des processus opérationnels et flux d’affaires.</span></a>
+                          <a class="nav__link" href="/services/subventions-scale-ai-essor"><span class="nav__link-title">Subventions Scale AI &amp; ESSOR</span><span class="nav__link-blurb">Financement gouvernemental jusqu’à 85 % de vos projets technologiques et IA.</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nav__book">
+                      <p class="nav__book-title">Échangeons sur vos priorités technologiques.</p>
+                      <a class="btn btn--white" href="/contact">
+                        <span class="btn__label">Nous joindre</span>
+                        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--blue nav__cta" href="/contact">
+        <span class="btn__label">Nous joindre</span>
+        <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </header>
+`;
+
+const footerHtml = `
+  <footer class="site-footer">
+    <section class="closer">
+      <div class="closer__scene" aria-hidden="true"></div>
+      <div class="closer__content">
+        <div class="closer__mark"><img src="/assets/img/mark-white.svg" alt="" width="78" height="78"></div>
+        <h2 class="closer__title">Accélérez vos TI et protégez vos données dès aujourd’hui.</h2>
+        <p class="closer__copy">Parlez à nos experts certifiés à Montréal. Nous analyserons votre maturité technologique et vous guiderons vers les solutions et subventions les plus avantageuses.</p>
+        <a class="btn btn--white" href="/contact"><span class="btn__label">Nous joindre</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__home" href="/" aria-label="Stigma Technologies accueil">
+            <img class="footer__logo" src="/assets/img/logo-white.svg" alt="Stigma Technologies" width="441" height="115">
+          </a>
+          <div class="footer__badge"><img src="/assets/img/badge-enterprise.svg" alt="Stigma Technologies — Managed Intelligence Provider (MIP)" width="225" height="33" loading="lazy"></div>
+        </div>
+        <nav class="footer__col" aria-label="Gestion TI">
+          <h3>Gestion TI<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="/services/informatique-geree">Services informatiques gérés</a></li>
+            <li><a href="/services/soutien-ti-24-7">Soutien technique 24/7</a></li>
+            <li><a href="/services/migration-cloud-microsoft-365">Migration Cloud &amp; Azure</a></li>
+            <li><a href="/services/sauvegardes-continuite">Sauvegardes &amp; Continuité Veeam</a></li>
+            <li><a href="/services/reseautique-securisee">Réseautique &amp; Pare-feu</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Cybersécurité">
+          <h3>Cybersécurité<span class="footer__count">6</span></h3>
+          <ul>
+            <li><a href="/services/cybersecurite-zero-trust">Protection EDR/XDR SentinelOne</a></li>
+            <li><a href="/services/human-risk-management">Human Risk Management (HRM)</a></li>
+            <li><a href="/services/conformite-loi-25">Conformité Loi 25 Québec</a></li>
+            <li><a href="/services/securite-courriel-proofpoint">Protection courriel Proofpoint</a></li>
+            <li><a href="/services/surveillance-soc-dark-web">Surveillance Dark Web &amp; SOC</a></li>
+            <li><a href="/services/audit-maturite-cyber-ia">Audit &amp; Indice Cyber &amp; IA</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Intelligence Artificielle">
+          <h3>IA &amp; Financement<span class="footer__count">4</span></h3>
+          <ul>
+            <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
+            <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Secteurs">
+          <h3>Secteurs<span class="footer__count">5</span></h3>
+          <ul>
+            <li><a href="/secteurs/services-financiers-fintech">Services financiers &amp; FinTech</a></li>
+            <li><a href="/secteurs/assurances-juridique">Assurances &amp; Juridique</a></li>
+            <li><a href="/secteurs/distribution-logistique">Distribution &amp; Logistique</a></li>
+            <li><a href="/secteurs/services-professionnels">Services professionnels</a></li>
+            <li><a href="/secteurs/manufacturier-commerce">Manufacturier &amp; Commerce</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Entreprise">
+          <h3>Entreprise<span class="footer__count">7</span></h3>
+          <ul>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/methode">Notre méthode</a></li>
+            <li><a href="/etudes-de-cas">Études de cas</a></li>
+            <li><a href="/blog">Blogue</a></li>
+            <li><a href="/ressources">Ressources</a></li>
+            <li><a href="/plan-du-site">Plan du site</a></li>
+            <li><a href="/contact">Nous joindre</a></li>
+          </ul>
+          <p class="footer__place">Montréal, QC, Canada · +1 (844) 978-4462</p>
+        </nav>
+      </div>
+      <div class="container footer__bottom">
+        <p>© 2026 Stigma Technologies Inc. Tous droits réservés.</p>
+        <div class="footer__legal">
+          <a href="/confidentialite">Politique de confidentialité</a>
+          <a href="/temoins">Politique de témoins (cookies)</a>
+          <button class="footer__consent" type="button" data-open-consent>Préférences de témoins</button>
+        </div>
+      </div>
+    </section>
+  </footer>
+`;
+
+export default async function BlogArticlePage({ params }: PageProps) {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const relatedPosts = await getRelatedBlogPosts(slug);
+  const showToc = post.showToc !== false;
+  const toc = showToc ? extractToc(post.body) : [];
+  const articleUrl = `https://stigmatech.ca/blog/${post.slug}`;
+
+  const defaultQuickLinks = [
+    ...(toc[0]
+      ? [{ label: "Lire l'essentiel", href: `#${toc[0].id}` }]
+      : []),
+    { label: "Planifier une consultation (30 min)", href: "/rendez-vous" },
+    { label: "Diagnostic Gratuit Loi 25", href: "/diagnostic-loi-25" },
+  ];
+  const quickLinks =
+    Array.isArray(post.quickLinks) && post.quickLinks.length > 0
+      ? post.quickLinks
+      : defaultQuickLinks;
+
+  const takeaways = Array.isArray(post.keyTakeaways)
+    ? post.keyTakeaways.filter((item) => Boolean(item && item.trim()))
+    : [];
+
+  const faqItems = Array.isArray(post.faq)
+    ? post.faq.filter((item) => item?.question && item?.answer)
+    : [];
+
+  const ctaConfig = {
+    kicker:
+      post.cta?.kicker || "Accompagnement Stigma Technologies · Montréal",
+    title:
+      post.cta?.title ||
+      "Vous souhaitez passer de la théorie à l’exécution ?",
+    description:
+      post.cta?.description ||
+      "Échangez 30 minutes avec un conseiller principal à Montréal pour évaluer vos priorités TI, votre conformité Loi 25 ou votre admissibilité aux subventions IA (Scale AI, ESSOR).",
+    primaryLabel: post.cta?.primaryLabel || "Réserver une rencontre (30 min)",
+    primaryHref: post.cta?.primaryHref || "/rendez-vous",
+    secondaryLabel:
+      post.cta?.secondaryLabel ||
+      "Découvrir l'Audit Opérationnel Gratuit FDE →",
+    secondaryHref: post.cta?.secondaryHref || "/services/fde",
+  };
+
+  const jsonLdGraph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.publishedAt,
+      image: post.coverUrl,
+      author: {
+        "@type": "Person",
+        name: post.authorName || "Équipe Stigma Technologies",
+        jobTitle: post.authorRole || "Managed Intelligence Provider",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Stigma Technologies",
+        url: "https://stigmatech.ca",
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Accueil",
+          item: "https://stigmatech.ca/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blogue",
+          item: "https://stigmatech.ca/blog",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: articleUrl,
+        },
+      ],
+    },
+  ];
+
+  if (faqItems.length > 0) {
+    jsonLdGraph.push({
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": jsonLdGraph,
+  };
+
+  return (
+    <>
+      <link rel="stylesheet" href="/assets/css/service-support.css" />
+      <link rel="stylesheet" href="/assets/css/blog.css" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <div
+        style={{ display: "contents" }}
+        dangerouslySetInnerHTML={{ __html: headerHtml }}
+      />
+
+      <main id="main">
+        <header className="posthead">
+          <div className="container posthead__inner">
+            <div className="posthead__text">
+              <p className="posthead__kicker">
+                <a className="posthead__crumb" href="/blog">
+                  Blogue
+                </a>
+                <span className="posthead__sep" aria-hidden="true">
+                  /
+                </span>
+                <span className="label posthead__tag">
+                  {post.categoryTitle}
+                </span>
+              </p>
+              <h1 className="posthead__title">{post.title}</h1>
+              <p className="posthead__summary">{post.excerpt}</p>
+              <nav className="posthead__links" aria-label="Raccourcis de l'article">
+                {quickLinks.map((link, idx) => (
+                  <a key={`${link.href}-${idx}`} href={link.href}>
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <div
+              className={
+                post.applyBlueDither ? "stigma-blue-dither" : undefined
+              }
+              style={{ borderRadius: "var(--radius)" }}
+            >
+              <img
+                className="posthead__cover"
+                src={post.coverUrl}
+                alt={post.coverAlt}
+                width={1600}
+                height={1067}
+              />
+            </div>
+          </div>
+        </header>
+
+        <div className="container post">
+          <aside className="post__rail">
+            <div className="post__meta-row">
+              <span className="post__meta-label">Publié le</span>
+              <time dateTime={post.publishedAt}>
+                {formatFrenchDate(post.publishedAt)}
+              </time>
+            </div>
+            {post.readTime && (
+              <div className="post__meta-row">
+                <span className="post__meta-label">Lecture</span>
+                <span>{post.readTime}</span>
+              </div>
+            )}
+            <div className="post__meta-row post__meta-row--author">
+              <span className="post__meta-label">Auteur</span>
+              <div className="post__author">
+                {post.authorImageUrl ? (
+                  <img
+                    className="post__author-img"
+                    src={post.authorImageUrl}
+                    alt={post.authorName || "Stigma Technologies"}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                  />
+                ) : (
+                  <img
+                    className="post__author-img"
+                    src="/assets/img/mark-white.svg"
+                    alt="Stigma Technologies"
+                    width={40}
+                    height={40}
+                    style={{ padding: "8px" }}
+                  />
+                )}
+                <div className="post__author-text">
+                  <span>{post.authorName || "Équipe Stigma Technologies"}</span>
+                  <span className="post__author-role">
+                    {post.authorRole || "Managed Intelligence Provider"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <ArticleShareButtons url={articleUrl} title={post.title} />
+            <ArticleToc items={toc} />
+          </aside>
+
+          <article className="post__body">
+            {/* Table des matières pliable sur mobile */}
+            {toc.length > 0 && (
+              <details className="toc-panel">
+                <summary>Dans cet article</summary>
+                <nav className="toc-list" aria-label="Table des matières mobile">
+                  {toc.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className="toc-link"
+                      data-toc-depth={item.depth}
+                    >
+                      <span>{item.text}</span>
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            )}
+
+            <div className="prose">
+              {takeaways.length > 0 && (
+                <aside
+                  className="post-takeaways"
+                  aria-label="L'essentiel à retenir"
+                >
+                  <span className="post-takeaways__label">
+                    L&apos;essentiel à retenir
+                  </span>
+                  <ul className="post-takeaways__list">
+                    {takeaways.map((point, idx) => (
+                      <li key={`takeaway-${idx}`}>{point}</li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+
+              {post.body && post.body.length > 0 ? (
+                <PortableText
+                  value={post.body}
+                  components={portableTextComponents}
+                />
+              ) : (
+                <p>{post.excerpt}</p>
+              )}
+            </div>
+
+            {faqItems.length > 0 && (
+              <section className="post-faq" aria-label="Questions fréquentes">
+                <span className="post-faq__label">Questions fréquentes</span>
+                <h2 className="post-faq__title">
+                  Réponses rapides sur ce sujet
+                </h2>
+                <div className="post-faq__list">
+                  {faqItems.map((item, idx) => (
+                    <details
+                      key={`faq-${idx}`}
+                      className="post-faq__item"
+                      open={idx === 0}
+                    >
+                      <summary>{item.question}</summary>
+                      <p className="post-faq__answer">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <div className="post-cta">
+              <span className="post-cta__kicker">{ctaConfig.kicker}</span>
+              <h2>{ctaConfig.title}</h2>
+              <p>{ctaConfig.description}</p>
+              <div className="post-cta__actions">
+                <a className="btn btn--blue" href={ctaConfig.primaryHref}>
+                  <span className="btn__label">{ctaConfig.primaryLabel}</span>
+                  <span className="btn__arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M8 7h9v9" />
+                    </svg>
+                  </span>
+                </a>
+                {ctaConfig.secondaryLabel && ctaConfig.secondaryHref && (
+                  <a
+                    className="post-cta__secondary"
+                    href={ctaConfig.secondaryHref}
+                  >
+                    {ctaConfig.secondaryLabel}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </div>
+
+        {relatedPosts.length > 0 && (
+          <section className="section">
+            <div className="container">
+              <div className="related__head">
+                <div>
+                  <span className="label related__label">
+                    Poursuivre la lecture
+                  </span>
+                  <h2 className="related__title">Articles recommandés</h2>
+                </div>
+                <a className="btn btn--ghost btn--sm" href="/blog">
+                  Tous les articles →
+                </a>
+              </div>
+              <div className="related__grid">
+                {relatedPosts.map((rel) => (
+                  <a key={rel._id} className="post-card" href={rel.href}>
+                    <div
+                      className={`post-card__media${
+                        rel.applyBlueDither ? " stigma-blue-dither" : ""
+                      }`}
+                    >
+                      <img
+                        className="post-card__img"
+                        src={rel.coverUrl}
+                        alt={rel.coverAlt}
+                        width={1600}
+                        height={1067}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="post-card__meta">
+                      <span className="post-card__tag" data-tag={rel.filterKey}>
+                        {rel.categoryTitle}
+                      </span>
+                      <span className="post-card__date">
+                        {formatFrenchDate(rel.publishedAt)}
+                      </span>
+                    </div>
+                    <h3 className="post-card__title">{rel.title}</h3>
+                    <p className="post-card__desc">{rel.excerpt}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      <div
+        style={{ display: "contents" }}
+        dangerouslySetInnerHTML={{ __html: footerHtml }}
+      />
+      <Script src="/assets/js/main.js" strategy="afterInteractive" />
+    </>
+  );
+}

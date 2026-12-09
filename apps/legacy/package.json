@@ -1,0 +1,11 @@
+{
+  "name": "@stigma/legacy",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 3001",
+    "build": "echo 'Static HTML legacy site - no build step required'",
+    "lint": "echo 'No lint configured for legacy'",
+    "typecheck": "echo 'No typecheck configured for legacy'"
+  }
+}
