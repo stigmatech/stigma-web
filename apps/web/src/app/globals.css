@@ -15,3 +15,25 @@
   --radius-brand: 12px;
   --radius-brand-sm: 8px;
 }
+
+/* c15t Consent UI — Stigma Technologies Brand Tokens */
+:root:root {
+  --c15t-primary: #0004f6;
+  --c15t-primary-hover: #0003c7;
+  --c15t-text-on-primary: #ffffff;
+  --c15t-surface: #ffffff;
+  --c15t-surface-hover: #f5f7fc;
+  --c15t-border: rgba(12, 27, 42, 0.14);
+  --c15t-border-hover: rgba(0, 4, 246, 0.35);
+  --c15t-text: #0c1b2a;
+  --c15t-text-muted: #475569;
+  --c15t-overlay: rgba(2, 3, 5, 0.55);
+  --c15t-switch-track: #cbd5e1;
+  --c15t-switch-track-active: #0004f6;
+  --c15t-switch-thumb: #ffffff;
+  --c15t-font-family: "PP Frama Text", "Helvetica Neue", Arial, sans-serif;
+  --c15t-radius-sm: 6px;
+  --c15t-radius-md: 10px;
+  --c15t-radius-lg: 16px;
+  --c15t-shadow-lg: 0 22px 60px rgba(2, 3, 5, 0.18), 0 4px 16px rgba(2, 3, 5, 0.08);
+}

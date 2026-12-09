@@ -8,6 +8,7 @@ out/
 dist/
 build/
 .turbo/
+.vercel/
 
 # Environment
 .env
@@ -23,3 +24,5 @@ build/
 .sanity/
 studio-stigma-technologies/
 modele_demonstration_releve_compte.pdf
+.vercel
+.env*

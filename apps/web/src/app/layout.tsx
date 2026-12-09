@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import CookieConsent from "@/components/CookieConsent";
+import { ConsentRoot } from "@c15t/nextjs";
+import { resolveConsent } from "@c15t/nextjs/server";
+import ConsentControls from "@/components/ConsentControls";
 import SanityAnnouncementBar from "@/components/SanityAnnouncementBar";
 import "./globals.css";
 
@@ -109,9 +111,11 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/css/main.css" />
       </head>
       <body id="top">
-        {children}
-        <SanityAnnouncementBar />
-        <CookieConsent />
+        <ConsentRoot state={resolveConsent({ language: "fr" })}>
+          {children}
+          <SanityAnnouncementBar />
+          <ConsentControls />
+        </ConsentRoot>
       </body>
     </html>
   );
