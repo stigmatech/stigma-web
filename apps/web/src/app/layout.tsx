@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { ConsentRoot } from "@c15t/nextjs";
 import { resolveConsent } from "@c15t/nextjs/server";
 import ConsentControls from "@/components/ConsentControls";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import SanityAnnouncementBar from "@/components/SanityAnnouncementBar";
 import "./globals.css";
 
@@ -77,13 +79,16 @@ const organizationJsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const h = await headers();
+  const lang = h.get("x-stigma-lang") === "en" ? "en" : "fr";
+
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <head>
         <script
           type="application/ld+json"
@@ -111,8 +116,9 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/css/main.css" />
       </head>
       <body id="top">
-        <ConsentRoot state={resolveConsent({ language: "fr" })}>
+        <ConsentRoot state={resolveConsent({ language: lang })}>
           {children}
+          <LanguageSwitch />
           <SanityAnnouncementBar />
           <ConsentControls />
         </ConsentRoot>

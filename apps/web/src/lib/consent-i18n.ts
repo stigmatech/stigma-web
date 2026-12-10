@@ -52,5 +52,52 @@ export const consentI18n = {
         },
       },
     },
+    en: {
+      common: {
+        acceptAll: "Accept all",
+        rejectAll: "Reject all",
+        customize: "Customize",
+        save: "Save preferences",
+        close: "Close",
+        acknowledge: "Got it",
+      },
+      cookieBanner: {
+        title: "Cookies & your privacy",
+        description:
+          "In accordance with Quebec Law 25, PIPEDA, and GDPR, we use essential cookies to operate this site and, only with your explicit consent, optional analytics and marketing cookies.",
+      },
+      consentManagerDialog: {
+        title: "Privacy preferences",
+        description:
+          "Manage your cookie choices at any time. Essential cookies ensure site security and anti-spam protection.",
+      },
+      consentTypes: {
+        necessary: {
+          title: "Essential cookies",
+          description:
+            "Required for session security, Cloudflare Turnstile anti-bot protection, and saving your privacy choices.",
+        },
+        measurement: {
+          title: "Analytics",
+          description:
+            "Anonymized statistics to measure traffic and improve site performance.",
+        },
+        marketing: {
+          title: "Marketing & B2B",
+          description:
+            "Measures the reach of our professional insights and B2B campaigns.",
+        },
+        experience: {
+          title: "Experience",
+          description:
+            "Interactive features that improve navigation and online scheduling.",
+        },
+        functionality: {
+          title: "Functionality",
+          description:
+            "User-requested external tools such as online appointment scheduling.",
+        },
+      },
+    },
   },
 } satisfies I18nOption;

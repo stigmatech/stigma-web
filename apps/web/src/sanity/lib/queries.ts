@@ -53,7 +53,7 @@ export interface BlogPostDetail extends BlogPostSummary {
 }
 
 export const POSTS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)] | order(featured desc, publishedAt desc) {
+  *[_type == "post" && defined(slug.current) && coalesce(language, "fr") == $lang] | order(featured desc, publishedAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -98,7 +98,7 @@ export const POST_BY_SLUG_QUERY = defineQuery(`
 `);
 
 export const RELATED_POSTS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current) && slug.current != $slug] | order(publishedAt desc)[0...3] {
+  *[_type == "post" && defined(slug.current) && slug.current != $slug && coalesce(language, "fr") == $lang] | order(publishedAt desc)[0...3] {
     _id,
     title,
     "slug": slug.current,

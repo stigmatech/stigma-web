@@ -6,7 +6,7 @@ import "./ContactHub.css";
 
 type ActiveTab = "message" | "cal";
 
-const TOPIC_OPTIONS = [
+const TOPIC_OPTIONS_FR = [
   { id: "managed-it", label: "Services TI gérés 24/7" },
   { id: "loi-25", label: "Cybersécurité & Loi 25" },
   { id: "hrm", label: "Human Risk (HRM)" },
@@ -15,7 +15,22 @@ const TOPIC_OPTIONS = [
   { id: "urgent-cyber", label: "Urgence Cyber / Soutien" },
 ];
 
-export default function ContactHubClient() {
+const TOPIC_OPTIONS_EN = [
+  { id: "managed-it", label: "24/7 Managed IT Services" },
+  { id: "loi-25", label: "Cybersecurity & Law 25" },
+  { id: "hrm", label: "Human Risk (HRM)" },
+  { id: "fde", label: "AI Agents & FDE (30d)" },
+  { id: "scale-ai", label: "Scale AI / ESSOR Grants" },
+  { id: "urgent-cyber", label: "Cyber Emergency / Support" },
+];
+
+export default function ContactHubClient({
+  lang = "fr",
+}: {
+  lang?: "fr" | "en";
+}) {
+  const isEn = lang === "en";
+  const topicOptions = isEn ? TOPIC_OPTIONS_EN : TOPIC_OPTIONS_FR;
   const [activeTab, setActiveTab] = useState<ActiveTab>("message");
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -27,9 +42,15 @@ export default function ContactHubClient() {
   const [company, setCompany] = useState("");
   const [companyWebsite, setCompanyWebsite] = useState("");
   const [phone, setPhone] = useState("");
-  const [companySize, setCompanySize] = useState("11 à 50 employés");
-  const [industry, setIndustry] = useState("Services professionnels & Juridique");
-  const [timing, setTiming] = useState("D'ici 1 à 3 mois");
+  const [companySize, setCompanySize] = useState(
+    isEn ? "11 to 50 employees" : "11 à 50 employés"
+  );
+  const [industry, setIndustry] = useState(
+    isEn ? "Professional & Legal Services" : "Services professionnels & Juridique"
+  );
+  const [timing, setTiming] = useState(
+    isEn ? "Within 1 to 3 months" : "D'ici 1 à 3 mois"
+  );
   const [message, setMessage] = useState("");
   const [websiteConfirmation, setWebsiteConfirmation] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -84,7 +105,9 @@ export default function ContactHubClient() {
       !company.trim()
     ) {
       setErrorText(
-        "Veuillez indiquer votre nom complet, un courriel professionnel valide et le nom de votre entreprise."
+        isEn
+          ? "Please enter your full name, a valid work email, and your company name."
+          : "Veuillez indiquer votre nom complet, un courriel professionnel valide et le nom de votre entreprise."
       );
       return;
     }
@@ -92,9 +115,9 @@ export default function ContactHubClient() {
     setSubmitting(true);
     setErrorText(null);
 
-    const topicsLabels = TOPIC_OPTIONS.filter((t) =>
-      selectedTopics.includes(t.id)
-    ).map((t) => t.label);
+    const topicsLabels = topicOptions
+      .filter((t) => selectedTopics.includes(t.id))
+      .map((t) => t.label);
 
     const isUrgent = selectedTopics.includes("urgent-cyber");
 
@@ -114,18 +137,33 @@ export default function ContactHubClient() {
           services: selectedTopics.length > 0 ? selectedTopics : ["guidance"],
           companySize,
           industry,
-          timing: isUrgent ? "Dès que possible / Urgent" : timing,
-          source: "Page Contact — Hub Hybride (stigmatech.ca/contact)",
-          dealTitle: `${company.trim()} — ${topicsLabels[0] || "Demande de contact"}`,
+          timing: isUrgent
+            ? isEn
+              ? "ASAP / Urgent"
+              : "Dès que possible / Urgent"
+            : timing,
+          source: isEn
+            ? "Contact Page — Hybrid Hub (stigmatech.ca/en/contact)"
+            : "Page Contact — Hub Hybride (stigmatech.ca/contact)",
+          dealTitle: `${company.trim()} — ${
+            topicsLabels[0] || (isEn ? "Contact request" : "Demande de contact")
+          }`,
           nextStep: isUrgent
-            ? "Rappel prioritaire urgence cyber / TI"
-            : "Répondre et proposer un échange 30 min sous 2h ouvrables",
+            ? isEn
+              ? "Priority callback for cyber / IT urgency"
+              : "Rappel prioritaire urgence cyber / TI"
+            : isEn
+              ? "Reply and propose a 30-min call within 2 business hours"
+              : "Répondre et proposer un échange 30 min sous 2h ouvrables",
           goals: [
             topicsLabels.length > 0
-              ? `Sujets sélectionnés : ${topicsLabels.join(", ")}.`
+              ? `${isEn ? "Selected topics" : "Sujets sélectionnés"} : ${topicsLabels.join(", ")}.`
               : "",
-            phone.trim() ? `Téléphone : ${phone.trim()}.` : "",
-            message.trim() || "Demande de prise de contact rapide.",
+            phone.trim()
+              ? `${isEn ? "Phone" : "Téléphone"} : ${phone.trim()}.`
+              : "",
+            message.trim() ||
+              (isEn ? "Quick contact request." : "Demande de prise de contact rapide."),
           ]
             .filter(Boolean)
             .join(" "),
@@ -140,7 +178,9 @@ export default function ContactHubClient() {
       if (!res.ok || !data.ok) {
         throw new Error(
           data.error ||
-            "Impossible de transmettre votre message pour le moment."
+            (isEn
+              ? "Unable to send your message right now."
+              : "Impossible de transmettre votre message pour le moment.")
         );
       }
 
@@ -151,7 +191,9 @@ export default function ContactHubClient() {
       setErrorText(
         err instanceof Error
           ? err.message
-          : "Une erreur est survenue. Appelez-nous au +1 (844) 978-4462."
+          : isEn
+            ? "An error occurred. Please call us at +1 (844) 978-4462."
+            : "Une erreur est survenue. Appelez-nous au +1 (844) 978-4462."
       );
     } finally {
       setSubmitting(false);
@@ -159,9 +201,16 @@ export default function ContactHubClient() {
   };
 
   return (
-    <section className="chub" aria-label="Modes de contact Stigma Technologies">
+    <section
+      className="chub"
+      aria-label={
+        isEn
+          ? "Stigma Technologies contact options"
+          : "Modes de contact Stigma Technologies"
+      }
+    >
       <div className="container chub__grid">
-        {/* Colonne gauche : Accès directs & Réassurance */}
+        {/* Left rail: Direct access & trust */}
         <aside className="chub__rail">
           <div className="chub__card chub__card--urgent">
             <div className="chub__card-head">
@@ -171,15 +220,18 @@ export default function ContactHubClient() {
                 </svg>
               </span>
               <span className="chub__card-kicker">
-                Ligne directe &amp; Urgence Cyber 24/7
+                {isEn
+                  ? "Direct Line & 24/7 Cyber Emergency"
+                  : "Ligne directe & Urgence Cyber 24/7"}
               </span>
             </div>
             <a className="chub__card-value" href="tel:+18449784462">
               +1 (844) 978-4462
             </a>
             <p className="chub__card-desc">
-              Parlez directement à notre équipe basée à Montréal pour une
-              demande urgente, un incident de sécurité ou une évaluation rapide.
+              {isEn
+                ? "Speak directly with our Montreal-based team for an urgent request, a security incident, or a quick assessment."
+                : "Parlez directement à notre équipe basée à Montréal pour une demande urgente, un incident de sécurité ou une évaluation rapide."}
             </p>
           </div>
 
@@ -191,7 +243,9 @@ export default function ContactHubClient() {
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
               </span>
-              <span className="chub__card-kicker">Courriel direct</span>
+              <span className="chub__card-kicker">
+                {isEn ? "Direct email" : "Courriel direct"}
+              </span>
             </div>
             <div className="chub__email-row">
               <a
@@ -206,12 +260,19 @@ export default function ContactHubClient() {
                 data-copied={copiedEmail}
                 onClick={handleCopyEmail}
               >
-                {copiedEmail ? "Copié ✓" : "Copier"}
+                {copiedEmail
+                  ? isEn
+                    ? "Copied ✓"
+                    : "Copié ✓"
+                  : isEn
+                    ? "Copy"
+                    : "Copier"}
               </button>
             </div>
             <p className="chub__card-desc">
-              Réponse garantie en moins de 2 heures ouvrables (lundi au
-              vendredi, heure de Montréal).
+              {isEn
+                ? "Guaranteed response in under 2 business hours (Monday to Friday, Eastern Time)."
+                : "Réponse garantie en moins de 2 heures ouvrables (lundi au vendredi, heure de Montréal)."}
             </p>
           </div>
 
@@ -224,16 +285,30 @@ export default function ContactHubClient() {
                 </svg>
               </span>
               <span className="chub__card-kicker">
-                Outils gratuits en autonomie
+                {isEn ? "Free self-serve tools" : "Outils gratuits en autonomie"}
               </span>
             </div>
             <div className="chub__shortcuts">
-              <a className="chub__shortcut" href="/diagnostic-loi-25">
-                <span>Diagnostic Gratuit Loi 25 (3 min)</span>
+              <a
+                className="chub__shortcut"
+                href={isEn ? "/en/law-25-diagnostic" : "/diagnostic-loi-25"}
+              >
+                <span>
+                  {isEn
+                    ? "Free Law 25 Diagnostic (3 min)"
+                    : "Diagnostic Gratuit Loi 25 (3 min)"}
+                </span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a className="chub__shortcut" href="/services/fde">
-                <span>Calculateur ROI IA Embarquée (FDE)</span>
+              <a
+                className="chub__shortcut"
+                href={isEn ? "/en/services/fde" : "/services/fde"}
+              >
+                <span>
+                  {isEn
+                    ? "Embedded AI (FDE) ROI Calculator"
+                    : "Calculateur ROI IA Embarquée (FDE)"}
+                </span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -247,11 +322,15 @@ export default function ContactHubClient() {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </span>
-              <span className="chub__card-kicker">Siège social &amp; Réseaux</span>
+              <span className="chub__card-kicker">
+                {isEn ? "Headquarters & Social" : "Siège social & Réseaux"}
+              </span>
             </div>
             <p className="chub__card-desc">
-              <strong>Montréal, QC, Canada</strong> · Intervention partout au
-              Québec et au Canada.
+              <strong>Montreal, QC, Canada</strong> ·{" "}
+              {isEn
+                ? "Serving businesses across Quebec and Canada."
+                : "Intervention partout au Québec et au Canada."}
             </p>
             <div className="chub__socials">
               <a
@@ -303,7 +382,9 @@ export default function ContactHubClient() {
           <div
             className="chub__tabs"
             role="tablist"
-            aria-label="Choisir votre mode de contact"
+            aria-label={
+              isEn ? "Choose your contact method" : "Choisir votre mode de contact"
+            }
           >
             <button
               type="button"
@@ -319,9 +400,13 @@ export default function ContactHubClient() {
                 </svg>
               </span>
               <span className="chub__tab-text">
-                <span className="chub__tab-title">Écrire un message rapide</span>
+                <span className="chub__tab-title">
+                  {isEn ? "Write a quick message" : "Écrire un message rapide"}
+                </span>
                 <span className="chub__tab-sub">
-                  1 étape · Réponse sous 2 h ouvrables
+                  {isEn
+                    ? "1 step · Reply within 2 business hours"
+                    : "1 étape · Réponse sous 2 h ouvrables"}
                 </span>
               </span>
             </button>
@@ -340,9 +425,13 @@ export default function ContactHubClient() {
                 </svg>
               </span>
               <span className="chub__tab-text">
-                <span className="chub__tab-title">Réserver un appel (30 min)</span>
+                <span className="chub__tab-title">
+                  {isEn ? "Book a 30-min call" : "Réserver un appel (30 min)"}
+                </span>
                 <span className="chub__tab-sub">
-                  Choisissez votre créneau en direct
+                  {isEn
+                    ? "Pick your live time slot"
+                    : "Choisissez votre créneau en direct"}
                 </span>
               </span>
             </button>
@@ -354,11 +443,26 @@ export default function ContactHubClient() {
                 <span className="chub__success-badge" aria-hidden="true">
                   ✓
                 </span>
-                <h2>Merci ! Votre message est bien arrivé.</h2>
+                <h2>
+                  {isEn
+                    ? "Thank you! Your message has been received."
+                    : "Merci ! Votre message est bien arrivé."}
+                </h2>
                 <p>
-                  Un conseiller principal de <strong>Stigma Technologies</strong>{" "}
-                  à Montréal a bien reçu votre demande et vous répondra sous 2
-                  heures ouvrables.
+                  {isEn ? (
+                    <>
+                      A senior advisor at <strong>Stigma Technologies</strong> in
+                      Montreal has received your request and will reply within 2
+                      business hours.
+                    </>
+                  ) : (
+                    <>
+                      Un conseiller principal de{" "}
+                      <strong>Stigma Technologies</strong> à Montréal a bien
+                      reçu votre demande et vous répondra sous 2 heures
+                      ouvrables.
+                    </>
+                  )}
                 </p>
                 <div className="chub__actions">
                   <button
@@ -366,7 +470,9 @@ export default function ContactHubClient() {
                     className="chub__submit"
                     onClick={() => setActiveTab("cal")}
                   >
-                    Ou bloquer 30 min dès maintenant →
+                    {isEn
+                      ? "Or book a 30-min slot now →"
+                      : "Ou bloquer 30 min dès maintenant →"}
                   </button>
                   <button
                     type="button"
@@ -376,14 +482,16 @@ export default function ContactHubClient() {
                       setMessage("");
                     }}
                   >
-                    Envoyer un autre message
+                    {isEn ? "Send another message" : "Envoyer un autre message"}
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 <div className="chub__hp" aria-hidden="true">
-                  <label htmlFor="chub-website-confirm">Laissez ce champ vide</label>
+                  <label htmlFor="chub-website-confirm">
+                    {isEn ? "Leave this field empty" : "Laissez ce champ vide"}
+                  </label>
                   <input
                     id="chub-website-confirm"
                     name="websiteConfirmation"
@@ -396,10 +504,12 @@ export default function ContactHubClient() {
                 </div>
 
                 <span className="chub__topics-label">
-                  De quoi souhaitez-vous discuter ?
+                  {isEn
+                    ? "What would you like to discuss?"
+                    : "De quoi souhaitez-vous discuter ?"}
                 </span>
                 <div className="chub__topics">
-                  {TOPIC_OPTIONS.map((topic) => {
+                  {topicOptions.map((topic) => {
                     const selected = selectedTopics.includes(topic.id);
                     return (
                       <button
@@ -418,7 +528,9 @@ export default function ContactHubClient() {
 
                 <div className="chub__form-grid">
                   <div className="chub__field">
-                    <label htmlFor="chub-name">Nom complet *</label>
+                    <label htmlFor="chub-name">
+                      {isEn ? "Full name *" : "Nom complet *"}
+                    </label>
                     <input
                       id="chub-name"
                       type="text"
@@ -426,12 +538,14 @@ export default function ContactHubClient() {
                       autoComplete="name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="ex. : Jean-François Morin"
+                      placeholder={
+                        isEn ? "e.g. Alex Martin" : "ex. : Jean-François Morin"
+                      }
                     />
                   </div>
                   <div className="chub__field">
                     <label htmlFor="chub-email">
-                      Courriel professionnel *
+                      {isEn ? "Work email *" : "Courriel professionnel *"}
                     </label>
                     <input
                       id="chub-email"
@@ -440,11 +554,17 @@ export default function ContactHubClient() {
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="ex. : jfmorin@entreprise.ca"
+                      placeholder={
+                        isEn
+                          ? "e.g. amartin@company.ca"
+                          : "ex. : jfmorin@entreprise.ca"
+                      }
                     />
                   </div>
                   <div className="chub__field">
-                    <label htmlFor="chub-company">Entreprise *</label>
+                    <label htmlFor="chub-company">
+                      {isEn ? "Company *" : "Entreprise *"}
+                    </label>
                     <input
                       id="chub-company"
                       type="text"
@@ -452,12 +572,24 @@ export default function ContactHubClient() {
                       autoComplete="organization"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="ex. : Groupe Industriel QC"
+                      placeholder={
+                        isEn
+                          ? "e.g. Quebec Industrial Group"
+                          : "ex. : Groupe Industriel QC"
+                      }
                     />
                   </div>
                   <div className="chub__field">
                     <label htmlFor="chub-company-url">
-                      Site web de l&apos;entreprise <span>(facultatif)</span>
+                      {isEn ? (
+                        <>
+                          Company website <span>(optional)</span>
+                        </>
+                      ) : (
+                        <>
+                          Site web de l&apos;entreprise <span>(facultatif)</span>
+                        </>
+                      )}
                     </label>
                     <input
                       id="chub-company-url"
@@ -466,12 +598,24 @@ export default function ContactHubClient() {
                       autoComplete="url"
                       value={companyWebsite}
                       onChange={(e) => setCompanyWebsite(e.target.value)}
-                      placeholder="ex. : https://entreprise.ca"
+                      placeholder={
+                        isEn
+                          ? "e.g. https://company.ca"
+                          : "ex. : https://entreprise.ca"
+                      }
                     />
                   </div>
                   <div className="chub__field">
                     <label htmlFor="chub-phone">
-                      Téléphone <span>(facultatif)</span>
+                      {isEn ? (
+                        <>
+                          Phone <span>(optional)</span>
+                        </>
+                      ) : (
+                        <>
+                          Téléphone <span>(facultatif)</span>
+                        </>
+                      )}
                     </label>
                     <input
                       id="chub-phone"
@@ -479,67 +623,124 @@ export default function ContactHubClient() {
                       autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="ex. : (514) 555-0192"
+                      placeholder={
+                        isEn ? "e.g. (514) 555-0192" : "ex. : (514) 555-0192"
+                      }
                     />
                   </div>
                   <div className="chub__field">
                     <label htmlFor="chub-size">
-                      Taille de l&apos;entreprise
+                      {isEn ? "Company size" : "Taille de l'entreprise"}
                     </label>
                     <select
                       id="chub-size"
                       value={companySize}
                       onChange={(e) => setCompanySize(e.target.value)}
                     >
-                      <option>1 à 10 employés</option>
-                      <option>11 à 50 employés</option>
-                      <option>51 à 200 employés</option>
-                      <option>201 à 500 employés</option>
-                      <option>Plus de 500 employés</option>
+                      {isEn ? (
+                        <>
+                          <option>1 to 10 employees</option>
+                          <option>11 to 50 employees</option>
+                          <option>51 to 200 employees</option>
+                          <option>201 to 500 employees</option>
+                          <option>500+ employees</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>1 à 10 employés</option>
+                          <option>11 à 50 employés</option>
+                          <option>51 à 200 employés</option>
+                          <option>201 à 500 employés</option>
+                          <option>Plus de 500 employés</option>
+                        </>
+                      )}
                     </select>
                   </div>
                   <div className="chub__field">
-                    <label htmlFor="chub-industry">Secteur d&apos;activité</label>
+                    <label htmlFor="chub-industry">
+                      {isEn ? "Industry" : "Secteur d'activité"}
+                    </label>
                     <select
                       id="chub-industry"
                       value={industry}
                       onChange={(e) => setIndustry(e.target.value)}
                     >
-                      <option>Manufacturier &amp; Industriel</option>
-                      <option>Services financiers &amp; FinTech</option>
-                      <option>Assurances &amp; Juridique</option>
-                      <option>Services professionnels &amp; Juridique</option>
-                      <option>Distribution &amp; Logistique</option>
-                      <option>Construction &amp; Immobilier</option>
-                      <option>Santé &amp; Cliniques</option>
-                      <option>Commerce &amp; E-commerce</option>
-                      <option>Autre secteur</option>
+                      {isEn ? (
+                        <>
+                          <option>Manufacturing &amp; Industrial</option>
+                          <option>Financial Services &amp; FinTech</option>
+                          <option>Insurance &amp; Legal</option>
+                          <option>Professional &amp; Legal Services</option>
+                          <option>Distribution &amp; Logistics</option>
+                          <option>Construction &amp; Real Estate</option>
+                          <option>Healthcare &amp; Clinics</option>
+                          <option>Retail &amp; E-commerce</option>
+                          <option>Other industry</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>Manufacturier &amp; Industriel</option>
+                          <option>Services financiers &amp; FinTech</option>
+                          <option>Assurances &amp; Juridique</option>
+                          <option>Services professionnels &amp; Juridique</option>
+                          <option>Distribution &amp; Logistique</option>
+                          <option>Construction &amp; Immobilier</option>
+                          <option>Santé &amp; Cliniques</option>
+                          <option>Commerce &amp; E-commerce</option>
+                          <option>Autre secteur</option>
+                        </>
+                      )}
                     </select>
                   </div>
                   <div className="chub__field">
-                    <label htmlFor="chub-timing">Échéancier souhaité</label>
+                    <label htmlFor="chub-timing">
+                      {isEn ? "Target timeline" : "Échéancier souhaité"}
+                    </label>
                     <select
                       id="chub-timing"
                       value={timing}
                       onChange={(e) => setTiming(e.target.value)}
                     >
-                      <option>Dès que possible / Urgent</option>
-                      <option>D&apos;ici 1 à 3 mois</option>
-                      <option>Dans plus de 3 mois</option>
-                      <option>Exploration / Échéancier flexible</option>
+                      {isEn ? (
+                        <>
+                          <option>ASAP / Urgent</option>
+                          <option>Within 1 to 3 months</option>
+                          <option>In 3+ months</option>
+                          <option>Exploring / Flexible timeline</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>Dès que possible / Urgent</option>
+                          <option>D&apos;ici 1 à 3 mois</option>
+                          <option>Dans plus de 3 mois</option>
+                          <option>Exploration / Échéancier flexible</option>
+                        </>
+                      )}
                     </select>
                   </div>
                   <div className="chub__field chub__field--full">
                     <label htmlFor="chub-message">
-                      Votre contexte en quelques lignes{" "}
-                      <span>(facultatif)</span>
+                      {isEn ? (
+                        <>
+                          Your context in a few lines <span>(optional)</span>
+                        </>
+                      ) : (
+                        <>
+                          Votre contexte en quelques lignes{" "}
+                          <span>(facultatif)</span>
+                        </>
+                      )}
                     </label>
                     <textarea
                       id="chub-message"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Nombre d'employés, priorité TI/Loi 25, projet IA ou question rapide..."
+                      placeholder={
+                        isEn
+                          ? "Headcount, IT/Law 25 priority, AI project, or quick question..."
+                          : "Nombre d'employés, priorité TI/Loi 25, projet IA ou question rapide..."
+                      }
                     />
                   </div>
                 </div>
@@ -563,8 +764,12 @@ export default function ContactHubClient() {
                   >
                     <span className="btn__label">
                       {submitting
-                        ? "Envoi en cours..."
-                        : "Envoyer mon message"}
+                        ? isEn
+                          ? "Sending..."
+                          : "Envoi en cours..."
+                        : isEn
+                          ? "Send my message"
+                          : "Envoyer mon message"}
                     </span>
                     <span className="btn__arrow" aria-hidden="true">
                       <svg
@@ -585,14 +790,26 @@ export default function ContactHubClient() {
                     className="chub__alt-btn"
                     onClick={() => setActiveTab("cal")}
                   >
-                    Préférer un appel de 30 min
+                    {isEn
+                      ? "Prefer a 30-min call"
+                      : "Préférer un appel de 30 min"}
                   </button>
                 </div>
 
                 <p className="chub__privacy">
-                  Protégé conformément à la Loi 25 du Québec. Vos coordonnées ne
-                  servent qu&apos;à répondre à votre demande.{" "}
-                  <a href="/confidentialite">Politique de confidentialité</a>.
+                  {isEn ? (
+                    <>
+                      Protected in compliance with Quebec Law 25. Your details
+                      are only used to respond to your inquiry.{" "}
+                      <a href="/en/privacy">Privacy Policy</a>.
+                    </>
+                  ) : (
+                    <>
+                      Protégé conformément à la Loi 25 du Québec. Vos coordonnées
+                      ne servent qu&apos;à répondre à votre demande.{" "}
+                      <a href="/confidentialite">Politique de confidentialité</a>.
+                    </>
+                  )}
                 </p>
               </form>
             )
@@ -600,8 +817,9 @@ export default function ContactHubClient() {
             <div>
               <div className="chub__cal-head">
                 <p>
-                  Sélectionnez une plage de 30 minutes avec un conseiller
-                  principal Stigma Technologies.
+                  {isEn
+                    ? "Pick a 30-minute time slot with a senior Stigma Technologies advisor."
+                    : "Sélectionnez une plage de 30 minutes avec un conseiller principal Stigma Technologies."}
                 </p>
                 <a
                   className="chub__cal-ext"
@@ -609,13 +827,19 @@ export default function ContactHubClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Ouvrir le calendrier dans un onglet ↗
+                  {isEn
+                    ? "Open calendar in a new tab ↗"
+                    : "Ouvrir le calendrier dans un onglet ↗"}
                 </a>
               </div>
               <iframe
                 className="chub__cal-frame"
                 src="https://cal.com/stigmatech/30min?embed=true&layout=month_view&theme=light"
-                title="Prendre rendez-vous de 30 minutes avec Stigma Technologies"
+                title={
+                  isEn
+                    ? "Book a 30-minute meeting with Stigma Technologies"
+                    : "Prendre rendez-vous de 30 minutes avec Stigma Technologies"
+                }
                 loading="lazy"
               />
             </div>

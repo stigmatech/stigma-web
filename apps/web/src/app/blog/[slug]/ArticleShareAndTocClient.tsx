@@ -11,10 +11,13 @@ interface TocItem {
 export function ArticleShareButtons({
   url,
   title,
+  lang = "fr",
 }: {
   url: string;
   title: string;
+  lang?: "fr" | "en";
 }) {
+  const isEn = lang === "en";
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -32,14 +35,16 @@ export function ArticleShareButtons({
 
   return (
     <div className="post__share">
-      <span className="post__share-label">Partager</span>
+      <span className="post__share-label">{isEn ? "Share" : "Partager"}</span>
       <div className="post__share-icons">
         <button
           type="button"
           data-copy-link=""
           data-copied={copied ? "true" : undefined}
           onClick={handleCopy}
-          aria-label="Copier le lien de cet article"
+          aria-label={
+            isEn ? "Copy link to this article" : "Copier le lien de cet article"
+          }
         >
           <svg
             width="18"
@@ -55,14 +60,14 @@ export function ArticleShareButtons({
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
           <span className="post__copied" aria-hidden="true">
-            Copié !
+            {isEn ? "Copied!" : "Copié !"}
           </span>
         </button>
         <a
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Partager sur LinkedIn"
+          aria-label={isEn ? "Share on LinkedIn" : "Partager sur LinkedIn"}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.4 8.1h4.2V23H.4V8.1Zm7.1 0h4.02v2.03h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V23h-4.19v-7.28c0-1.74-.03-3.97-2.42-3.97-2.42 0-2.79 1.89-2.79 3.84V23H7.5V8.1Z" />
@@ -72,7 +77,7 @@ export function ArticleShareButtons({
           href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Partager sur X"
+          aria-label={isEn ? "Share on X" : "Partager sur X"}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.22-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
@@ -83,7 +88,14 @@ export function ArticleShareButtons({
   );
 }
 
-export function ArticleToc({ items }: { items: TocItem[] }) {
+export function ArticleToc({
+  items,
+  lang = "fr",
+}: {
+  items: TocItem[];
+  lang?: "fr" | "en";
+}) {
+  const isEn = lang === "en";
   const [activeId, setActiveId] = useState<string>(items[0]?.id || "");
 
   useEffect(() => {
@@ -112,8 +124,13 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
 
   return (
     <div className="post__rail-sticky" data-lenis-prevent="">
-      <nav className="post__toc" aria-label="Dans cet article">
-        <span className="post__toc-label">Dans cet article</span>
+      <nav
+        className="post__toc"
+        aria-label={isEn ? "In this article" : "Dans cet article"}
+      >
+        <span className="post__toc-label">
+          {isEn ? "In this article" : "Dans cet article"}
+        </span>
         <div className="toc-list">
           {items.map((item) => (
             <a

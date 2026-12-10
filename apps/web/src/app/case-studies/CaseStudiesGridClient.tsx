@@ -7,7 +7,7 @@ type FilterKey = "all" | "cyber" | "cloud-ia";
 
 function getCategory(cs: CaseStudyItem): "cyber" | "cloud-ia" {
   const hay = `${cs.title} ${cs.industry} ${cs.summary}`.toLowerCase();
-  if (/loi 25|cyber|zero-trust|soc|hameçonnage|sécurité|dark web/.test(hay)) {
+  if (/loi 25|law 25|cyber|zero-trust|soc|hameçonnage|phishing|sécurité|security|dark web/.test(hay)) {
     return "cyber";
   }
   return "cloud-ia";
@@ -15,9 +15,13 @@ function getCategory(cs: CaseStudyItem): "cyber" | "cloud-ia" {
 
 export default function CaseStudiesGridClient({
   studies,
+  lang = "fr",
 }: {
   studies: CaseStudyItem[];
+  lang?: "fr" | "en";
 }) {
+  const isEn = lang === "en";
+  const baseHref = isEn ? "/en/case-studies" : "/etudes-de-cas";
   const [filter, setFilter] = useState<FilterKey>("all");
 
   const filtered = useMemo(() => {
@@ -28,7 +32,7 @@ export default function CaseStudiesGridClient({
   return (
     <section
       className="work section"
-      aria-label="Études de cas clients"
+      aria-label={isEn ? "Client case studies" : "Études de cas clients"}
       data-case-gallery
     >
       <div className="container">
@@ -36,7 +40,7 @@ export default function CaseStudiesGridClient({
           <div
             className="work__filters"
             role="group"
-            aria-label="Filtrer par domaine"
+            aria-label={isEn ? "Filter by domain" : "Filtrer par domaine"}
             data-case-filters
           >
             <button
@@ -45,7 +49,7 @@ export default function CaseStudiesGridClient({
               aria-controls="case-grid"
               onClick={() => setFilter("all")}
             >
-              Toutes les réalisations
+              {isEn ? "All case studies" : "Toutes les réalisations"}
             </button>
             <button
               type="button"
@@ -53,7 +57,7 @@ export default function CaseStudiesGridClient({
               aria-controls="case-grid"
               onClick={() => setFilter("cyber")}
             >
-              Cybersécurité &amp; Loi 25
+              {isEn ? "Cybersecurity & Law 25" : "Cybersécurité & Loi 25"}
             </button>
             <button
               type="button"
@@ -61,11 +65,14 @@ export default function CaseStudiesGridClient({
               aria-controls="case-grid"
               onClick={() => setFilter("cloud-ia")}
             >
-              TI gérés, Cloud &amp; IA
+              {isEn ? "Managed IT, Cloud & AI" : "TI gérés, Cloud & IA"}
             </button>
           </div>
           <p className="work__count" aria-live="polite" aria-atomic="true">
-            {filtered.length} projet{filtered.length > 1 ? "s" : ""}
+            {filtered.length}{" "}
+            {isEn
+              ? `project${filtered.length > 1 ? "s" : ""}`
+              : `projet${filtered.length > 1 ? "s" : ""}`}
           </p>
         </div>
 
@@ -74,7 +81,7 @@ export default function CaseStudiesGridClient({
             <article key={cs._id} className="work-card">
               <a
                 className="work-card__visual"
-                href={`/etudes-de-cas/${cs.slug}`}
+                href={`${baseHref}/${cs.slug}`}
                 tabIndex={-1}
                 aria-hidden="true"
               >
@@ -94,7 +101,7 @@ export default function CaseStudiesGridClient({
                   <span className="work-card__industry">{cs.industry}</span>
                 </div>
                 <h2>
-                  <a href={`/etudes-de-cas/${cs.slug}`}>{cs.title}</a>
+                  <a href={`${baseHref}/${cs.slug}`}>{cs.title}</a>
                 </h2>
                 <p className="work-card__summary">{cs.summary}</p>
                 {cs.metrics.length > 0 && (
@@ -108,15 +115,17 @@ export default function CaseStudiesGridClient({
                   </dl>
                 )}
                 <div className="work-card__bottom">
-                  <ul className="work-card__tags" aria-label="Secteur">
-                    <li>{cs.industry}</li>
-                    <li>Modèle MIP</li>
-                  </ul>
-                  <a
-                    className="work-card__cta"
-                    href={`/etudes-de-cas/${cs.slug}`}
+                  <ul
+                    className="work-card__tags"
+                    aria-label={isEn ? "Industry" : "Secteur"}
                   >
-                    <span>Voir l’étude de cas</span>
+                    <li>{cs.industry}</li>
+                    <li>{isEn ? "MIP Model" : "Modèle MIP"}</li>
+                  </ul>
+                  <a className="work-card__cta" href={`${baseHref}/${cs.slug}`}>
+                    <span>
+                      {isEn ? "View case study" : "Voir l’étude de cas"}
+                    </span>
                     <span className="work-card__cta-arrow" aria-hidden="true">
                       <svg
                         viewBox="0 0 24 24"

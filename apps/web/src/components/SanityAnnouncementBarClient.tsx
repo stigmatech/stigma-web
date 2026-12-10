@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { getLangFromPathname } from "@/lib/i18n-routes";
 
 interface AnnouncementProps {
   badge?: string;
@@ -16,8 +18,25 @@ export function SanityAnnouncementBarClient({
   linkUrl,
 }: AnnouncementProps) {
   const [dismissed, setDismissed] = useState(false);
+  const pathname = usePathname();
+  const isEn = getLangFromPathname(pathname) === "en";
 
   if (dismissed) return null;
+
+  const displayBadge = isEn
+    ? badge === "Loi 25 · Gratuit"
+      ? "Law 25 · Free"
+      : badge
+    : badge;
+  const displayText =
+    isEn && linkUrl === "/diagnostic-loi-25"
+      ? "Assess your Quebec Law 25 compliance in 3 minutes and get your action plan."
+      : text;
+  const displayLinkUrl =
+    isEn && linkUrl === "/diagnostic-loi-25"
+      ? "/en/law-25-diagnostic"
+      : linkUrl;
+  const displayLinkLabel = isEn ? "Take the diagnostic →" : linkLabel || "En savoir plus →";
 
   return (
     <aside
@@ -43,7 +62,7 @@ export function SanityAnnouncementBarClient({
         lineHeight: 1.4,
       }}
     >
-      {badge && (
+      {displayBadge && (
         <span
           style={{
             background: "#0004f6",
@@ -57,14 +76,14 @@ export function SanityAnnouncementBarClient({
             whiteSpace: "nowrap",
           }}
         >
-          {badge}
+          {displayBadge}
         </span>
       )}
       <div style={{ flex: 1 }}>
-        <span>{text}</span>{" "}
-        {linkUrl && (
+        <span>{displayText}</span>{" "}
+        {displayLinkUrl && (
           <a
-            href={linkUrl}
+            href={displayLinkUrl}
             style={{
               color: "#9aa2ff",
               fontWeight: 700,
@@ -73,13 +92,13 @@ export function SanityAnnouncementBarClient({
               whiteSpace: "nowrap",
             }}
           >
-            {linkLabel || "En savoir plus →"}
+            {displayLinkLabel}
           </a>
         )}
       </div>
       <button
         type="button"
-        aria-label="Fermer l'annonce"
+        aria-label={isEn ? "Close announcement" : "Fermer l'annonce"}
         onClick={() => setDismissed(true)}
         style={{
           appearance: "none",

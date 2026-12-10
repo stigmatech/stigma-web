@@ -37,3 +37,66 @@
   --c15t-radius-lg: 16px;
   --c15t-shadow-lg: 0 22px 60px rgba(2, 3, 5, 0.18), 0 4px 16px rgba(2, 3, 5, 0.08);
 }
+
+/* Native FR / EN Language Switcher inside .nav__top */
+.nav__top .stigma-lang-switch {
+  margin-left: auto;
+  margin-right: 16px;
+  order: 1;
+}
+
+.nav__top .nav__toggle {
+  order: 2;
+}
+
+.stigma-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: #f3f5fa;
+  border: 1px solid rgba(12, 27, 42, 0.12);
+  font-family: var(--font-body, "PP Frama Text", sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.stigma-lang-switch__btn {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #475569;
+  text-decoration: none;
+  line-height: 1;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.stigma-lang-switch__btn:hover {
+  color: #0004f6;
+}
+
+.stigma-lang-switch__btn.is-active {
+  background: #0004f6;
+  color: #ffffff;
+}
+
+.stigma-lang-switch__sep {
+  color: rgba(12, 27, 42, 0.25);
+  font-weight: 400;
+  font-size: 0.7rem;
+}
+
+.stigma-lang-fallback {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 95;
+}
+
+@media (max-width: 540px) {
+  .nav__top .stigma-lang-switch {
+    margin-right: 10px;
+  }
+}

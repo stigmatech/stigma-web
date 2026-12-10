@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useConsents } from "@c15t/nextjs";
+import { usePathname } from "next/navigation";
+import { useConsents, useInit, useSetLanguage } from "@c15t/nextjs";
 import {
   StreamedConsentSurface,
   useBannerCopy,
@@ -11,6 +12,7 @@ import {
   useHeadlessConsentUI,
   useScrollLock,
 } from "@c15t/nextjs/headless";
+import { getLangFromPathname } from "@/lib/i18n-routes";
 import "./ConsentControls.css";
 
 const LEGACY_KEYS = [
@@ -20,6 +22,10 @@ const LEGACY_KEYS = [
 ];
 
 function ConsentUISurface() {
+  const pathname = usePathname();
+  const lang = getLangFromPathname(pathname);
+  const isEn = lang === "en";
+
   const {
     banner,
     dialog,
@@ -34,6 +40,8 @@ function ConsentUISurface() {
   const labels = useConsentLabels();
   const dir = useConsentTextDirection();
   const consents = useConsents();
+  const setLanguage = useSetLanguage();
+  const initConsent = useInit();
 
   const [measurement, setMeasurement] = useState(false);
   const [marketing, setMarketing] = useState(false);
@@ -42,9 +50,18 @@ function ConsentUISurface() {
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const lastLangRef = useRef(lang);
 
   useFocusTrap(dialog.isVisible, dialogRef);
   useScrollLock(dialog.isVisible);
+
+  useEffect(() => {
+    if (lastLangRef.current !== lang) {
+      lastLangRef.current = lang;
+      setLanguage(lang);
+      void initConsent();
+    }
+  }, [lang, setLanguage, initConsent]);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -120,9 +137,17 @@ function ConsentUISurface() {
     try {
       await performBannerAction(action);
       if (action === "accept") {
-        showToast("Tous les témoins ont été acceptés.");
+        showToast(
+          isEn
+            ? "All cookies have been accepted."
+            : "Tous les témoins ont été acceptés."
+        );
       } else if (action === "reject") {
-        showToast("Seuls les témoins essentiels sont actifs.");
+        showToast(
+          isEn
+            ? "Only essential cookies are active."
+            : "Seuls les témoins essentiels sont actifs."
+        );
       }
     } finally {
       setSaving(false);
@@ -140,7 +165,11 @@ function ConsentUISurface() {
         },
         "dialog"
       );
-      showToast("Vos préférences de confidentialité ont été enregistrées.");
+      showToast(
+        isEn
+          ? "Your privacy preferences have been saved."
+          : "Vos préférences de confidentialité ont été enregistrées."
+      );
     } finally {
       setSaving(false);
     }
@@ -152,8 +181,12 @@ function ConsentUISurface() {
       await performDialogAction(mode);
       showToast(
         mode === "accept"
-          ? "Tous les témoins ont été acceptés."
-          : "Seuls les témoins essentiels sont actifs."
+          ? isEn
+            ? "All cookies have been accepted."
+            : "Tous les témoins ont été acceptés."
+          : isEn
+            ? "Only essential cookies are active."
+            : "Seuls les témoins essentiels sont actifs."
       );
     } finally {
       setSaving(false);
@@ -186,7 +219,9 @@ function ConsentUISurface() {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
-                Vie privée · Loi 25 · LPRPDE · RGPD
+                {isEn
+                  ? "Privacy · Law 25 · PIPEDA · GDPR"
+                  : "Vie privée · Loi 25 · LPRPDE · RGPD"}
               </span>
             </div>
 
@@ -194,7 +229,10 @@ function ConsentUISurface() {
               id="stigma-consent-banner-title"
               className="stigma-consent__title"
             >
-              {title || "Témoins et respect de votre vie privée"}
+              {title ||
+                (isEn
+                  ? "Cookies & your privacy"
+                  : "Témoins et respect de votre vie privée")}
             </h2>
 
             <p
@@ -202,12 +240,18 @@ function ConsentUISurface() {
               className="stigma-consent__copy"
             >
               {description ||
-                "Conformément à la Loi 25, à la LPRPDE et au RGPD, nous utilisons des témoins essentiels au fonctionnement du site et, avec votre consentement explicite, des témoins de mesure d’audience et de marketing."}
+                (isEn
+                  ? "In accordance with Quebec Law 25, PIPEDA, and GDPR, we use essential cookies to operate this site and, only with your explicit consent, optional analytics and marketing cookies."
+                  : "Conformément à la Loi 25, à la LPRPDE et au RGPD, nous utilisons des témoins essentiels au fonctionnement du site et, avec votre consentement explicite, des témoins de mesure d’audience et de marketing.")}
             </p>
 
             <div className="stigma-consent__links">
-              <a href="/temoins">Politique de témoins</a>
-              <a href="/confidentialite">Politique de confidentialité</a>
+              <a href={isEn ? "/en/cookies" : "/temoins"}>
+                {isEn ? "Cookie Policy" : "Politique de témoins"}
+              </a>
+              <a href={isEn ? "/en/privacy" : "/confidentialite"}>
+                {isEn ? "Privacy Policy" : "Politique de confidentialité"}
+              </a>
             </div>
 
             <div className="stigma-consent__actions">
@@ -268,13 +312,17 @@ function ConsentUISurface() {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
-                Préférences · Loi 25
+                {isEn ? "Preferences · Law 25" : "Préférences · Loi 25"}
               </span>
               <button
                 type="button"
                 className="stigma-consent__close"
                 onClick={closeUI}
-                aria-label="Fermer les préférences de témoins"
+                aria-label={
+                  isEn
+                    ? "Close cookie preferences"
+                    : "Fermer les préférences de témoins"
+                }
               >
                 <svg
                   width="15"
@@ -297,34 +345,39 @@ function ConsentUISurface() {
               id="stigma-consent-dialog-title"
               className="stigma-consent__title"
             >
-              Préférences de confidentialité
+              {isEn ? "Privacy preferences" : "Préférences de confidentialité"}
             </h2>
 
             <p className="stigma-consent__copy">
-              Gérez vos choix de témoins à tout moment. Vos préférences sont
-              enregistrées de façon sécurisée et peuvent être modifiées depuis
-              le pied de page.
+              {isEn
+                ? "Manage your cookie choices at any time. Your preferences are saved securely and can be updated from the footer."
+                : "Gérez vos choix de témoins à tout moment. Vos préférences sont enregistrées de façon sécurisée et peuvent être modifiées depuis le pied de page."}
             </p>
 
             <div className="stigma-consent__panel">
               <div className="stigma-consent__row">
                 <div className="stigma-consent__row-info">
                   <span className="stigma-consent__row-title">
-                    Témoins essentiels
+                    {isEn ? "Essential cookies" : "Témoins essentiels"}
                     <span className="stigma-consent__pill-req">
-                      Toujours actifs
+                      {isEn ? "Always active" : "Toujours actifs"}
                     </span>
                   </span>
                   <span className="stigma-consent__row-desc">
-                    Sécurité de session, protection anti-bot Cloudflare Turnstile
-                    et mémorisation de vos préférences.
+                    {isEn
+                      ? "Session security, Cloudflare Turnstile anti-bot protection, and remembering your privacy choices."
+                      : "Sécurité de session, protection anti-bot Cloudflare Turnstile et mémorisation de vos préférences."}
                   </span>
                 </div>
                 <button
                   type="button"
                   role="switch"
                   aria-checked="true"
-                  aria-label="Témoins essentiels (toujours actifs)"
+                  aria-label={
+                    isEn
+                      ? "Essential cookies (always active)"
+                      : "Témoins essentiels (toujours actifs)"
+                  }
                   disabled
                   className="stigma-consent__switch"
                 >
@@ -335,18 +388,25 @@ function ConsentUISurface() {
               <div className="stigma-consent__row">
                 <div className="stigma-consent__row-info">
                   <span className="stigma-consent__row-title">
-                    Mesure d&apos;audience (Analytique)
+                    {isEn
+                      ? "Analytics & measurement"
+                      : "Mesure d'audience (Analytique)"}
                   </span>
                   <span className="stigma-consent__row-desc">
-                    Statistiques anonymisées permettant d&apos;évaluer la
-                    fréquentation et d&apos;améliorer la fluidité du site.
+                    {isEn
+                      ? "Anonymized statistics to measure traffic and improve site performance."
+                      : "Statistiques anonymisées permettant d'évaluer la fréquentation et d'améliorer la fluidité du site."}
                   </span>
                 </div>
                 <button
                   type="button"
                   role="switch"
                   aria-checked={measurement}
-                  aria-label="Activer ou désactiver la mesure d'audience"
+                  aria-label={
+                    isEn
+                      ? "Toggle analytics cookies"
+                      : "Activer ou désactiver la mesure d'audience"
+                  }
                   className="stigma-consent__switch"
                   onClick={() => setMeasurement((v) => !v)}
                 >
@@ -360,15 +420,20 @@ function ConsentUISurface() {
                     Marketing &amp; B2B
                   </span>
                   <span className="stigma-consent__row-desc">
-                    Mesure la portée de nos publications professionnelles et
-                    campagnes d&apos;information B2B.
+                    {isEn
+                      ? "Measures the reach of our professional insights and B2B campaigns."
+                      : "Mesure la portée de nos publications professionnelles et campagnes d'information B2B."}
                   </span>
                 </div>
                 <button
                   type="button"
                   role="switch"
                   aria-checked={marketing}
-                  aria-label="Activer ou désactiver les témoins marketing"
+                  aria-label={
+                    isEn
+                      ? "Toggle marketing cookies"
+                      : "Activer ou désactiver les témoins marketing"
+                  }
                   className="stigma-consent__switch"
                   onClick={() => setMarketing((v) => !v)}
                 >
@@ -384,7 +449,7 @@ function ConsentUISurface() {
                 className="stigma-consent__btn stigma-consent__btn--primary"
                 onClick={() => void handleSaveCustom()}
               >
-                Enregistrer mes choix
+                {isEn ? "Save preferences" : "Enregistrer mes choix"}
               </button>
               <button
                 type="button"
@@ -392,7 +457,7 @@ function ConsentUISurface() {
                 className="stigma-consent__btn stigma-consent__btn--secondary"
                 onClick={() => void handleDialogPreset("accept")}
               >
-                Tout accepter
+                {isEn ? "Accept all" : "Tout accepter"}
               </button>
               <button
                 type="button"
@@ -400,7 +465,7 @@ function ConsentUISurface() {
                 className="stigma-consent__btn stigma-consent__btn--secondary"
                 onClick={() => void handleDialogPreset("reject")}
               >
-                Tout refuser
+                {isEn ? "Reject all" : "Tout refuser"}
               </button>
             </div>
           </div>

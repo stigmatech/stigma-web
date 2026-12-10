@@ -5,9 +5,10 @@ import type { BlogPostSummary } from "@/sanity/lib/queries";
 
 interface BlogIndexClientProps {
   posts: BlogPostSummary[];
+  lang?: "fr" | "en";
 }
 
-const FILTER_OPTIONS = [
+const FILTER_OPTIONS_FR = [
   { key: "all", label: "Tous" },
   { key: "cro", label: "Performance TI" },
   { key: "seo", label: "Visibilité IA & Données" },
@@ -16,9 +17,18 @@ const FILTER_OPTIONS = [
   { key: "webflow", label: "Agents IA & Automatisation" },
 ] as const;
 
-function formatDateFr(isoDate: string): string {
+const FILTER_OPTIONS_EN = [
+  { key: "all", label: "All" },
+  { key: "cro", label: "IT Performance" },
+  { key: "seo", label: "AI Visibility & Data" },
+  { key: "strategy", label: "Governance & Law 25" },
+  { key: "web design", label: "Cloud Infrastructure" },
+  { key: "webflow", label: "AI Agents & Automation" },
+] as const;
+
+function formatDateByLang(isoDate: string, lang: "fr" | "en"): string {
   try {
-    return new Intl.DateTimeFormat("fr-CA", {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-CA" : "fr-CA", {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -28,7 +38,12 @@ function formatDateFr(isoDate: string): string {
   }
 }
 
-export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
+export default function BlogIndexClient({
+  posts,
+  lang = "fr",
+}: BlogIndexClientProps) {
+  const isEn = lang === "en";
+  const filterOptions = isEn ? FILTER_OPTIONS_EN : FILTER_OPTIONS_FR;
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
   const featuredPost = useMemo(
@@ -46,7 +61,9 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
       {featuredPost && (
         <section className="featured">
           <div className="container">
-            <h2 className="featured__label">Article à la une</h2>
+            <h2 className="featured__label">
+              {isEn ? "Featured article" : "Article à la une"}
+            </h2>
             <article className="featured__card">
               <a
                 className={`featured__img-link${
@@ -74,7 +91,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
                     {featuredPost.categoryTitle}
                   </span>
                   <span className="featured__date">
-                    {formatDateFr(featuredPost.publishedAt)}
+                    {formatDateByLang(featuredPost.publishedAt, lang)}
                     {featuredPost.readTime ? ` · ${featuredPost.readTime}` : ""}
                   </span>
                 </div>
@@ -117,7 +134,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
                     </div>
                     <div className="btn-bubble-arrow__content">
                       <span className="btn-bubble-arrow__content-text">
-                        Lire l’article
+                        {isEn ? "Read article" : "Lire l’article"}
                       </span>
                     </div>
                     <div
@@ -160,13 +177,17 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
       <section className="section recent">
         <div className="container">
           <div className="recent__head">
-            <h2 className="recent__title">Dernières publications</h2>
+            <h2 className="recent__title">
+              {isEn ? "Latest publications" : "Dernières publications"}
+            </h2>
             <div
               className="recent__filters"
               role="group"
-              aria-label="Filtrer les articles par thématique"
+              aria-label={
+                isEn ? "Filter articles by topic" : "Filtrer les articles par thématique"
+              }
             >
-              {FILTER_OPTIONS.map((opt) => {
+              {filterOptions.map((opt) => {
                 const count =
                   opt.key === "all"
                     ? posts.length
@@ -190,7 +211,9 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
 
           {filteredPosts.length === 0 ? (
             <p className="recent__empty">
-              Aucun article publié dans cette catégorie pour le moment.
+              {isEn
+                ? "No articles published in this category yet."
+                : "Aucun article publié dans cette catégorie pour le moment."}
             </p>
           ) : (
             <ul className="recent__grid">
@@ -220,7 +243,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
                         {post.categoryTitle}
                       </span>
                       <span className="post-card__date">
-                        {formatDateFr(post.publishedAt)}
+                        {formatDateByLang(post.publishedAt, lang)}
                       </span>
                     </div>
                     <h3 className="post-card__title">{post.title}</h3>

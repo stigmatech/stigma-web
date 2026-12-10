@@ -79,7 +79,62 @@ const FALLBACK_CASE_STUDIES: CaseStudyItem[] = [
   },
 ];
 
-const CASE_STUDIES_QUERY = `*[_type == "caseStudy"] | order(featured desc, publishedAt desc) {
+const FALLBACK_CASE_STUDIES_EN: CaseStudyItem[] = [
+  {
+    _id: "case-study-loi25-finance-en",
+    title:
+      "Law 25 Compliance & Zero-Trust Cybersecurity in 90 Days for a Financial Firm",
+    slug: "law-25-zero-trust-financial-smb",
+    clientName: "Financial Services Firm — Greater Montreal (65 employees)",
+    industry: "Financial Services & FinTech",
+    featured: true,
+    coverUrl: "/assets/img/covers/case-loi25-finance-qc.jpg",
+    summary:
+      "Raised compliance score from 31/100 to 92/100 in 90 days through Stigma's audit, full Intune encryption, CAI incident register, and 24/7 SentinelOne SOC.",
+    metrics: [
+      { value: "31 → 92", label: "Law 25 Score (/100)" },
+      { value: "90 days", label: "Full deployment" },
+      { value: "100%", label: "Encrypted devices & MFA" },
+    ],
+    challenge:
+      "Prior to cyber insurance renewal, the firm lacked a complete personal data inventory, an official incident register, and uniform endpoint encryption across hybrid laptops.",
+    solution:
+      "Stigma Technologies executed a 100-point audit, formalized Privacy Officer governance, deployed Microsoft Intune + BitLocker, enforced Entra ID MFA, rolled out 24/7 SentinelOne EDR/XDR, and trained 100% of staff.",
+    results:
+      "Cyber insurance renewed with zero surcharge, board-ready compliance documentation delivered, and an 85% reduction in phishing incidents.",
+    quote:
+      "Stigma turned a complex regulatory mandate into a clear competitive advantage with our institutional clients.",
+    quoteAuthor: "Director of Operations, Financial Firm (Montreal)",
+  },
+  {
+    _id: "case-study-veeam-manufacturier-en",
+    title:
+      "Immutable Veeam Backups & Business Continuity for a Multi-Site Manufacturer",
+    slug: "immutable-veeam-backups-manufacturer",
+    clientName: "Quebec Manufacturing Group — 3 Plants (140 employees)",
+    industry: "Manufacturing & Retail",
+    featured: true,
+    coverUrl: "/assets/img/covers/case-veeam-manufacturier-qc.jpg",
+    summary:
+      "Eliminated production downtime risk with Canadian-hosted immutable 3-2-1-1-0 backups and automated weekly recovery verification.",
+    metrics: [
+      { value: "< 15 min", label: "Measured Recovery Time (RTO)" },
+      { value: "100%", label: "Canadian data residency" },
+      { value: "0 hrs", label: "Unplanned downtime / 12 mos" },
+    ],
+    challenge:
+      "Unisolated local backups exposed the production ERP to total encryption during a ransomware event, with no documented recovery testing.",
+    solution:
+      "Deployed an immutable Veeam (WORM) architecture replicated across two Canadian data centers, paired with 24/7 monitoring and monthly recovery drills.",
+    results:
+      "Sub-15-minute verified recovery, executive monthly SLA reports, and full compliance with insurer underwriting requirements.",
+    quote:
+      "For the first time, we have documented proof every month that our plants can recover in minutes.",
+    quoteAuthor: "VP of Finance, Manufacturing Group (Montérégie)",
+  },
+];
+
+const CASE_STUDIES_QUERY = `*[_type == "caseStudy" && coalesce(language, "fr") == $lang] | order(featured desc, publishedAt desc) {
   _id,
   title,
   "slug": slug.current,
@@ -97,20 +152,24 @@ const CASE_STUDIES_QUERY = `*[_type == "caseStudy"] | order(featured desc, publi
   quoteAuthor
 }`;
 
-export async function getAllCaseStudies(): Promise<CaseStudyItem[]> {
+export async function getAllCaseStudies(
+  lang: "fr" | "en" = "fr"
+): Promise<CaseStudyItem[]> {
+  const fallback = lang === "en" ? FALLBACK_CASE_STUDIES_EN : FALLBACK_CASE_STUDIES;
+
   if (!isSanityConfigured || !client) {
-    return FALLBACK_CASE_STUDIES;
+    return fallback;
   }
 
   try {
     const raw = await client.fetch<Array<Record<string, unknown>>>(
       CASE_STUDIES_QUERY,
-      {},
+      { lang },
       { next: { revalidate: 60 } }
     );
 
     if (!Array.isArray(raw) || raw.length === 0) {
-      return FALLBACK_CASE_STUDIES;
+      return fallback;
     }
 
     const slugCovers: Record<string, string> = {
@@ -165,13 +224,14 @@ export async function getAllCaseStudies(): Promise<CaseStudyItem[]> {
       };
     });
   } catch {
-    return FALLBACK_CASE_STUDIES;
+    return fallback;
   }
 }
 
 export async function getCaseStudyBySlug(
-  slug: string
+  slug: string,
+  lang: "fr" | "en" = "fr"
 ): Promise<CaseStudyItem | null> {
-  const all = await getAllCaseStudies();
+  const all = await getAllCaseStudies(lang);
   return all.find((item) => item.slug === slug) ?? null;
 }

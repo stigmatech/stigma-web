@@ -44,7 +44,40 @@ const FALLBACK_TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
-const TESTIMONIALS_QUERY = `*[_type == "testimonial"] | order(featured desc, _createdAt desc)[0...6] {
+const FALLBACK_TESTIMONIALS_EN: TestimonialItem[] = [
+  {
+    _id: "fallback-testimonial-en-1",
+    quote:
+      "What sets Stigma apart is their proactivity and rigor. Our IT runs without interruption, our Law 25 compliance was handled seamlessly, and we know our data is protected 24/7 by true experts.",
+    authorName: "Marc-André Tremblay",
+    authorRole: "Director of Operations",
+    company: "Manufacturing Sector, Quebec",
+    serviceTag: "24/7 Managed IT Services",
+    featured: true,
+  },
+  {
+    _id: "fallback-testimonial-en-2",
+    quote:
+      "Stigma's FDE approach is radically different: no theoretical slide deck sitting on a shelf. Within 30 days, our AI agent was processing purchase orders and Scale AI funding covered 70% of the project.",
+    authorName: "Martin Bélanger",
+    authorRole: "VP of Operations",
+    company: "B2B Distribution & Logistics, Montreal South Shore",
+    serviceTag: "AI Agents & Grants",
+    featured: true,
+  },
+  {
+    _id: "fallback-testimonial-en-3",
+    quote:
+      "Finally, cybersecurity specialists who understand the business realities of local SMBs. Their helpdesk is ultra-responsive and their strategic guidance gives us a real edge against cyber threats.",
+    authorName: "Guillaume Roy",
+    authorRole: "Managing Partner",
+    company: "Advisory & Professional Services, Montreal",
+    serviceTag: "Zero-Trust Cybersecurity",
+    featured: true,
+  },
+];
+
+const TESTIMONIALS_QUERY = `*[_type == "testimonial" && coalesce(language, "fr") == $lang] | order(featured desc, _createdAt desc)[0...6] {
   _id,
   quote,
   authorName,
@@ -54,28 +87,33 @@ const TESTIMONIALS_QUERY = `*[_type == "testimonial"] | order(featured desc, _cr
   featured
 }`;
 
-export async function getAllTestimonials(): Promise<TestimonialItem[]> {
+export async function getAllTestimonials(
+  lang: "fr" | "en" = "fr"
+): Promise<TestimonialItem[]> {
+  const fallback =
+    lang === "en" ? FALLBACK_TESTIMONIALS_EN : FALLBACK_TESTIMONIALS;
+
   if (!isSanityConfigured || !client) {
-    return FALLBACK_TESTIMONIALS;
+    return fallback;
   }
 
   try {
     const raw = await client.fetch<TestimonialItem[]>(
       TESTIMONIALS_QUERY,
-      {},
+      { lang },
       { next: { revalidate: 60 } }
     );
 
     if (!Array.isArray(raw) || raw.length === 0) {
-      return FALLBACK_TESTIMONIALS;
+      return fallback;
     }
 
     const valid = raw.filter(
       (item) => item?.quote && item?.authorName && item?.company
     );
 
-    return valid.length > 0 ? valid : FALLBACK_TESTIMONIALS;
+    return valid.length > 0 ? valid : fallback;
   } catch {
-    return FALLBACK_TESTIMONIALS;
+    return fallback;
   }
 }

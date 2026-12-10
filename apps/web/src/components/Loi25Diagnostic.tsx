@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import CloudflareTurnstile from "./CloudflareTurnstile";
+import { PILLARS_EN, QUESTIONS_EN } from "./loi25-data-en";
 import "./Loi25Diagnostic.css";
 
 type AnswerValue = "yes" | "partial" | "no";
@@ -204,53 +205,83 @@ const SCORE_POINTS: Record<AnswerValue, number> = {
   no: 0,
 };
 
-function getMaturityProfile(score: number) {
+function getMaturityProfile(score: number, isEn: boolean) {
   if (score < 40) {
     return {
       level: "critical" as const,
-      badge: "Risque élevé · Action prioritaire",
-      title: "Votre organisation présente des écarts majeurs face à la Loi 25.",
-      summary:
-        "Plusieurs obligations légales déjà en vigueur au Québec ne sont pas encore documentées ou sécurisées techniquement. En cas d'incident ou de vérification de la CAI, l'entreprise s'expose à des risques financiers et réputationnels importants.",
+      badge: isEn
+        ? "High Risk · Priority Action"
+        : "Risque élevé · Action prioritaire",
+      title: isEn
+        ? "Your organization has major gaps under Quebec Law 25."
+        : "Votre organisation présente des écarts majeurs face à la Loi 25.",
+      summary: isEn
+        ? "Several statutory obligations already in force in Quebec are not yet documented or technically secured. In the event of an incident or CAI inspection, your business faces significant financial and reputational exposure."
+        : "Plusieurs obligations légales déjà en vigueur au Québec ne sont pas encore documentées ou sécurisées techniquement. En cas d'incident ou de vérification de la CAI, l'entreprise s'expose à des risques financiers et réputationnels importants.",
       color: "#ef4444",
     };
   }
   if (score < 70) {
     return {
       level: "warning" as const,
-      badge: "Conformité partielle · À consolider",
-      title: "Des bases existent, mais des angles morts restent exposés.",
-      summary:
-        "Certains contrôles sont en place, mais des éléments clés (registre, EFVP, chiffrement ou gouvernance) demeurent incomplets. Un plan structuré sur 90 jours vous permettra d'atteindre un niveau pleinement auditable.",
+      badge: isEn
+        ? "Partial Compliance · Needs Consolidation"
+        : "Conformité partielle · À consolider",
+      title: isEn
+        ? "Foundations are in place, but blind spots remain exposed."
+        : "Des bases existent, mais des angles morts restent exposés.",
+      summary: isEn
+        ? "Some controls are active, yet key items (incident register, PIA/EFVP, encryption, or governance) remain incomplete. A structured 90-day roadmap will bring you to an audit-ready posture."
+        : "Certains contrôles sont en place, mais des éléments clés (registre, EFVP, chiffrement ou gouvernance) demeurent incomplets. Un plan structuré sur 90 jours vous permettra d'atteindre un niveau pleinement auditable.",
       color: "#f59e0b",
     };
   }
   if (score < 90) {
     return {
       level: "good" as const,
-      badge: "Bonne maîtrise · Derniers ajustements",
-      title: "Votre posture Loi 25 est solide et bien engagée.",
-      summary:
-        "Votre organisation couvre l'essentiel des exigences réglementaires et techniques. Il ne reste que quelques mesures ciblées à formaliser ou automatiser pour démontrer une conformité exemplaire.",
+      badge: isEn
+        ? "Strong Control · Final Adjustments"
+        : "Bonne maîtrise · Derniers ajustements",
+      title: isEn
+        ? "Your Law 25 posture is solid and well underway."
+        : "Votre posture Loi 25 est solide et bien engagée.",
+      summary: isEn
+        ? "Your organization covers the majority of regulatory and technical requirements. Only a few targeted measures remain to formalize or automate for exemplary compliance."
+        : "Votre organisation couvre l'essentiel des exigences réglementaires et techniques. Il ne reste que quelques mesures ciblées à formaliser ou automatiser pour démontrer une conformité exemplaire.",
       color: "#38bdf8",
     };
   }
   return {
     level: "excellent" as const,
-    badge: "Conformité exemplaire · Maintien continu",
-    title: "Excellente maturité face aux exigences de la Loi 25.",
-    summary:
-      "Vos contrôles de gouvernance, de sécurité TI et de gestion des incidents sont exemplaires. Assurez simplement une révision annuelle, la mise à jour des EFVP pour vos projets IA et la formation continue des nouveaux employés.",
+    badge: isEn
+      ? "Exemplary Compliance · Ongoing Maintenance"
+      : "Conformité exemplaire · Maintien continu",
+    title: isEn
+      ? "Excellent maturity against Quebec Law 25 requirements."
+      : "Excellente maturité face aux exigences de la Loi 25.",
+    summary: isEn
+      ? "Your governance, IT security, and incident management controls are exemplary. Maintain an annual review, update PIAs for AI projects, and keep training new hires."
+      : "Vos contrôles de gouvernance, de sécurité TI et de gestion des incidents sont exemplaires. Assurez simplement une révision annuelle, la mise à jour des EFVP pour vos projets IA et la formation continue des nouveaux employés.",
     color: "#9bff60",
   };
 }
 
-function formatRemainingTime(remainingQuestions: number): string {
-  if (remainingQuestions === 0) return "Prêt à calculer !";
+function formatRemainingTime(
+  remainingQuestions: number,
+  isEn: boolean
+): string {
+  if (remainingQuestions === 0) {
+    return isEn ? "Ready to calculate!" : "Prêt à calculer !";
+  }
   const seconds = remainingQuestions * 11;
-  if (seconds < 60) return `~${Math.max(15, Math.ceil(seconds / 15) * 15)} s restantes`;
+  if (seconds < 60) {
+    const s = Math.max(15, Math.ceil(seconds / 15) * 15);
+    return isEn ? `~${s} s remaining` : `~${s} s restantes`;
+  }
   const mins = Math.ceil(seconds / 60);
-  return `~${mins} min restante${mins > 1 ? "s" : ""}`;
+  return isEn
+    ? `~${mins} min remaining`
+    : `~${mins} min restante${mins > 1 ? "s" : ""}`;
 }
 
 /** 4-Axis SVG Radar Chart (Gouvernance, Consentement, Sécurité TI, Incidents) */
@@ -365,7 +396,15 @@ function RadarChart({
   );
 }
 
-export default function Loi25Diagnostic() {
+export default function Loi25Diagnostic({
+  lang = "fr",
+}: {
+  lang?: "fr" | "en";
+}) {
+  const isEn = lang === "en";
+  const pillars = isEn ? PILLARS_EN : PILLARS;
+  const questions = isEn ? QUESTIONS_EN : QUESTIONS;
+
   const topRef = useRef<HTMLDivElement>(null);
   const [hydrated, setHydrated] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
@@ -378,7 +417,9 @@ export default function Loi25Diagnostic() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [companySize, setCompanySize] = useState("11 à 50 employés");
+  const [companySize, setCompanySize] = useState(
+    isEn ? "11 to 50 employees" : "11 à 50 employés"
+  );
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -437,31 +478,33 @@ export default function Loi25Diagnostic() {
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const currentPillar = PILLARS[stepIndex]!;
+  const currentPillar = pillars[stepIndex]!;
   const currentQuestions = useMemo(
-    () => QUESTIONS.filter((q) => q.pillarId === currentPillar.id),
-    [currentPillar.id]
+    () => questions.filter((q) => q.pillarId === currentPillar.id),
+    [questions, currentPillar.id]
   );
 
   const totalAnswered = Object.keys(answers).length;
-  const remainingQuestions = QUESTIONS.length - totalAnswered;
-  const progressPct = Math.round((totalAnswered / QUESTIONS.length) * 100);
+  const remainingQuestions = questions.length - totalAnswered;
+  const progressPct = Math.round((totalAnswered / questions.length) * 100);
   const stepComplete = currentQuestions.every((q) => Boolean(answers[q.id]));
 
   const incompletePillars = useMemo(
     () =>
-      PILLARS.map((pillar, idx) => {
-        const missing = QUESTIONS.filter(
-          (q) => q.pillarId === pillar.id && !answers[q.id]
-        ).length;
-        return { pillar, idx, missing };
-      }).filter((item) => item.missing > 0),
-    [answers]
+      pillars
+        .map((pillar, idx) => {
+          const missing = questions.filter(
+            (q) => q.pillarId === pillar.id && !answers[q.id]
+          ).length;
+          return { pillar, idx, missing };
+        })
+        .filter((item) => item.missing > 0),
+    [pillars, questions, answers]
   );
 
   const results = useMemo(() => {
-    const pillarScores = PILLARS.map((pillar) => {
-      const qs = QUESTIONS.filter((q) => q.pillarId === pillar.id);
+    const pillarScores = pillars.map((pillar) => {
+      const qs = questions.filter((q) => q.pillarId === pillar.id);
       const earned = qs.reduce(
         (sum, q) => sum + (answers[q.id] ? SCORE_POINTS[answers[q.id]!] : 0),
         0
@@ -471,14 +514,14 @@ export default function Loi25Diagnostic() {
     });
 
     const totalEarned = pillarScores.reduce((sum, p) => sum + p.earned, 0);
-    const overallScore = Math.round((totalEarned / QUESTIONS.length) * 100);
+    const overallScore = Math.round((totalEarned / questions.length) * 100);
 
-    const gaps = QUESTIONS.filter(
-      (q) => answers[q.id] === "no" || answers[q.id] === "partial"
-    ).sort((a, b) => {
-      if (answers[a.id] === answers[b.id]) return 0;
-      return answers[a.id] === "no" ? -1 : 1;
-    });
+    const gaps = questions
+      .filter((q) => answers[q.id] === "no" || answers[q.id] === "partial")
+      .sort((a, b) => {
+        if (answers[a.id] === answers[b.id]) return 0;
+        return answers[a.id] === "no" ? -1 : 1;
+      });
 
     const criticalCount = gaps.filter((g) => answers[g.id] === "no").length;
     const partialCount = gaps.filter((g) => answers[g.id] === "partial").length;
@@ -489,9 +532,9 @@ export default function Loi25Diagnostic() {
       gaps,
       criticalCount,
       partialCount,
-      profile: getMaturityProfile(overallScore),
+      profile: getMaturityProfile(overallScore, isEn),
     };
-  }, [answers]);
+  }, [pillars, questions, answers, isEn]);
 
   const filteredGaps = useMemo(() => {
     if (gapFilter === "all") return results.gaps;
@@ -503,7 +546,7 @@ export default function Loi25Diagnostic() {
   };
 
   const handleNext = () => {
-    if (stepIndex < PILLARS.length - 1) {
+    if (stepIndex < pillars.length - 1) {
       setStepIndex((i) => i + 1);
       scrollToTop();
     } else {
@@ -534,26 +577,47 @@ export default function Loi25Diagnostic() {
   };
 
   const handleCopySummary = async () => {
-    const lines = [
-      `DIAGNOSTIC LOI 25 (QUÉBEC) — STIGMA TECHNOLOGIES`,
-      `Date : ${new Date().toLocaleDateString("fr-CA")}`,
-      `Score global : ${results.overallScore}/100 (${results.profile.badge})`,
-      ``,
-      `Détail par pilier :`,
-      ...results.pillarScores.map(
-        (p) => `- ${p.pillar.shortTitle} : ${p.pct} %`
-      ),
-      ``,
-      results.gaps.length > 0
-        ? `Priorités identifiées (${results.gaps.length}) :`
-        : `Aucun écart critique détecté.`,
-      ...results.gaps.slice(0, 6).map(
-        (g, i) =>
-          `${i + 1}. [${answers[g.id] === "no" ? "PRIORITÉ HAUTE" : "À CONSOLIDER"}] ${g.actionTip}`
-      ),
-      ``,
-      `Réalisé sur https://stigmatech.ca/diagnostic-loi-25`,
-    ];
+    const lines = isEn
+      ? [
+          `QUEBEC LAW 25 DIAGNOSTIC — STIGMA TECHNOLOGIES`,
+          `Date: ${new Date().toLocaleDateString("en-CA")}`,
+          `Overall Score: ${results.overallScore}/100 (${results.profile.badge})`,
+          ``,
+          `Breakdown by pillar:`,
+          ...results.pillarScores.map(
+            (p) => `- ${p.pillar.shortTitle}: ${p.pct}%`
+          ),
+          ``,
+          results.gaps.length > 0
+            ? `Identified priorities (${results.gaps.length}):`
+            : `No critical gaps detected.`,
+          ...results.gaps.slice(0, 6).map(
+            (g, i) =>
+              `${i + 1}. [${answers[g.id] === "no" ? "HIGH PRIORITY" : "TO CONSOLIDATE"}] ${g.actionTip}`
+          ),
+          ``,
+          `Completed at https://stigmatech.ca/en/law-25-diagnostic`,
+        ]
+      : [
+          `DIAGNOSTIC LOI 25 (QUÉBEC) — STIGMA TECHNOLOGIES`,
+          `Date : ${new Date().toLocaleDateString("fr-CA")}`,
+          `Score global : ${results.overallScore}/100 (${results.profile.badge})`,
+          ``,
+          `Détail par pilier :`,
+          ...results.pillarScores.map(
+            (p) => `- ${p.pillar.shortTitle} : ${p.pct} %`
+          ),
+          ``,
+          results.gaps.length > 0
+            ? `Priorités identifiées (${results.gaps.length}) :`
+            : `Aucun écart critique détecté.`,
+          ...results.gaps.slice(0, 6).map(
+            (g, i) =>
+              `${i + 1}. [${answers[g.id] === "no" ? "PRIORITÉ HAUTE" : "À CONSOLIDER"}] ${g.actionTip}`
+          ),
+          ``,
+          `Réalisé sur https://stigmatech.ca/diagnostic-loi-25`,
+        ];
 
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -575,7 +639,9 @@ export default function Loi25Diagnostic() {
     ) {
       setLeadStatus({
         kind: "err",
-        text: "Veuillez renseigner votre nom complet, une adresse courriel professionnelle valide et le nom de votre entreprise.",
+        text: isEn
+          ? "Please provide your full name, a valid work email address, and your company name."
+          : "Veuillez renseigner votre nom complet, une adresse courriel professionnelle valide et le nom de votre entreprise.",
       });
       return;
     }
@@ -612,12 +678,24 @@ export default function Loi25Diagnostic() {
           industry: "Autre secteur",
           timing:
             results.overallScore < 50
-              ? "Dès que possible / Urgent"
-              : "D'ici 1 à 3 mois",
-          source: "Diagnostic Gratuit Loi 25 (stigmatech.ca/diagnostic-loi-25)",
-          dealTitle: `${company.trim()} — Diagnostic Loi 25 (${results.overallScore}/100)`,
-          nextStep: `Envoyer feuille de route Loi 25 (Score ${results.overallScore}/100 · ${results.gaps.length} écart${results.gaps.length > 1 ? "s" : ""}) sous 24h`,
-          goals: `Diagnostic Gratuit Loi 25 (Québec) — Score global : ${results.overallScore}/100 (${results.profile.badge}). Piliers : ${pillarSummary}. Écarts prioritaires : ${topGaps || "Aucun écart critique"}.`,
+              ? isEn
+                ? "ASAP / Urgent"
+                : "Dès que possible / Urgent"
+              : isEn
+                ? "Within 1 to 3 months"
+                : "D'ici 1 à 3 mois",
+          source: isEn
+            ? "Free Law 25 Diagnostic (stigmatech.ca/en/law-25-diagnostic)"
+            : "Diagnostic Gratuit Loi 25 (stigmatech.ca/diagnostic-loi-25)",
+          dealTitle: isEn
+            ? `${company.trim()} — Law 25 Diagnostic (${results.overallScore}/100)`
+            : `${company.trim()} — Diagnostic Loi 25 (${results.overallScore}/100)`,
+          nextStep: isEn
+            ? `Send Law 25 roadmap (Score ${results.overallScore}/100 · ${results.gaps.length} gap${results.gaps.length > 1 ? "s" : ""}) within 24h`
+            : `Envoyer feuille de route Loi 25 (Score ${results.overallScore}/100 · ${results.gaps.length} écart${results.gaps.length > 1 ? "s" : ""}) sous 24h`,
+          goals: isEn
+            ? `Free Law 25 Diagnostic (Quebec) — Overall Score: ${results.overallScore}/100 (${results.profile.badge}). Pillars: ${pillarSummary}. Priority gaps: ${topGaps || "No critical gaps"}.`
+            : `Diagnostic Gratuit Loi 25 (Québec) — Score global : ${results.overallScore}/100 (${results.profile.badge}). Piliers : ${pillarSummary}. Écarts prioritaires : ${topGaps || "Aucun écart critique"}.`,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -626,13 +704,18 @@ export default function Loi25Diagnostic() {
       };
       if (!res.ok || !data.ok) {
         throw new Error(
-          data.error || "Impossible de transmettre votre demande pour le moment."
+          data.error ||
+            (isEn
+              ? "Unable to submit your request right now."
+              : "Impossible de transmettre votre demande pour le moment.")
         );
       }
 
       setLeadStatus({
         kind: "ok",
-        text: "Merci ! Votre diagnostic Loi 25 a été transmis à nos spécialistes à Montréal. Vous recevrez votre feuille de route personnalisée sous 24 heures ouvrables.",
+        text: isEn
+          ? "Thank you! Your Law 25 diagnostic has been sent to our Montreal specialists. You will receive your tailored roadmap within 1 business day."
+          : "Merci ! Votre diagnostic Loi 25 a été transmis à nos spécialistes à Montréal. Vous recevrez votre feuille de route personnalisée sous 24 heures ouvrables.",
       });
       setTurnstileResetKey((k) => k + 1);
     } catch (err) {
@@ -642,7 +725,9 @@ export default function Loi25Diagnostic() {
         text:
           err instanceof Error
             ? err.message
-            : "Une erreur est survenue. Veuillez réessayer ou nous appeler au +1 (844) 978-4462.",
+            : isEn
+              ? "An error occurred. Please try again or call us at +1 (844) 978-4462."
+              : "Une erreur est survenue. Veuillez réessayer ou nous appeler au +1 (844) 978-4462.",
       });
     } finally {
       setSubmitting(false);
@@ -657,19 +742,27 @@ export default function Loi25Diagnostic() {
     <section
       id="diagnostic-loi-25"
       className="l25"
-      aria-label="Outil de diagnostic gratuit Loi 25"
+      aria-label={
+        isEn
+          ? "Free Law 25 diagnostic tool"
+          : "Outil de diagnostic gratuit Loi 25"
+      }
     >
       <div className="container l25__shell" ref={topRef}>
         {!showResults ? (
           <>
-            {/* Navigation des 4 piliers */}
+            {/* Navigation of 4 pillars */}
             <div
               className="l25__stepper"
               role="tablist"
-              aria-label="Piliers du diagnostic Loi 25"
+              aria-label={
+                isEn
+                  ? "Law 25 diagnostic pillars"
+                  : "Piliers du diagnostic Loi 25"
+              }
             >
-              {PILLARS.map((pillar, idx) => {
-                const pQs = QUESTIONS.filter((q) => q.pillarId === pillar.id);
+              {pillars.map((pillar, idx) => {
+                const pQs = questions.filter((q) => q.pillarId === pillar.id);
                 const pAnswered = pQs.filter((q) => Boolean(answers[q.id])).length;
                 const isDone = pAnswered === pQs.length;
                 return (
@@ -684,7 +777,7 @@ export default function Loi25Diagnostic() {
                     onClick={() => setStepIndex(idx)}
                   >
                     <span className="l25__step-num">
-                      <span>Pilier 0{idx + 1}</span>
+                      <span>{isEn ? `Pillar 0${idx + 1}` : `Pilier 0${idx + 1}`}</span>
                       <span>
                         {isDone ? (
                           <span className="l25__step-done-check">✓ 4/4</span>
@@ -699,19 +792,21 @@ export default function Loi25Diagnostic() {
               })}
             </div>
 
-            {/* Barre de progression globale (sticky sur mobile) */}
+            {/* Global progress bar */}
             <div className="l25__progress-wrap">
               <div className="l25__progress-meta">
                 <span>
-                  Progression :{" "}
+                  {isEn ? "Progress: " : "Progression : "}
                   <strong>
-                    {totalAnswered} / {QUESTIONS.length}
+                    {totalAnswered} / {questions.length}
                   </strong>{" "}
-                  critères évalués ({progressPct} %)
+                  {isEn
+                    ? `criteria assessed (${progressPct}%)`
+                    : `critères évalués (${progressPct} %)`}
                 </span>
                 <span className="l25__progress-right">
                   <span className="l25__time-pill">
-                    {formatRemainingTime(remainingQuestions)}
+                    {formatRemainingTime(remainingQuestions, isEn)}
                   </span>
                   {totalAnswered > 0 && (
                     <button
@@ -719,7 +814,7 @@ export default function Loi25Diagnostic() {
                       className="l25__reset-link"
                       onClick={handleReset}
                     >
-                      Réinitialiser
+                      {isEn ? "Reset" : "Réinitialiser"}
                     </button>
                   )}
                 </span>
@@ -732,19 +827,21 @@ export default function Loi25Diagnostic() {
               </div>
             </div>
 
-            {/* Carte du pilier courant */}
+            {/* Current pillar card */}
             <div className="l25__card" key={currentPillar.id}>
               <div className="l25__pillar-head">
                 <div>
                   <span className="l25__pillar-kicker">
-                    Étape {stepIndex + 1} sur {PILLARS.length} · Loi 25 (Québec)
+                    {isEn
+                      ? `Step ${stepIndex + 1} of ${pillars.length} · Law 25 (Quebec)`
+                      : `Étape ${stepIndex + 1} sur ${pillars.length} · Loi 25 (Québec)`}
                   </span>
                   <h2 className="l25__pillar-title">{currentPillar.title}</h2>
                   <p className="l25__pillar-desc">{currentPillar.description}</p>
                 </div>
                 {totalAnswered > 0 && (
                   <span className="l25__autosave">
-                    ✓ Sauvegarde automatique
+                    {isEn ? "✓ Auto-saved" : "✓ Sauvegarde automatique"}
                   </span>
                 )}
               </div>
@@ -775,7 +872,7 @@ export default function Loi25Diagnostic() {
                           data-selected={val === "yes" ? "yes" : undefined}
                           onClick={() => handleSelect(q.id, "yes")}
                         >
-                          ✓ Oui, en place
+                          {isEn ? "✓ Yes, in place" : "✓ Oui, en place"}
                         </button>
                         <button
                           type="button"
@@ -785,7 +882,7 @@ export default function Loi25Diagnostic() {
                           data-selected={val === "partial" ? "partial" : undefined}
                           onClick={() => handleSelect(q.id, "partial")}
                         >
-                          ◐ Partiellement
+                          {isEn ? "◐ Partially" : "◐ Partiellement"}
                         </button>
                         <button
                           type="button"
@@ -795,7 +892,7 @@ export default function Loi25Diagnostic() {
                           data-selected={val === "no" ? "no" : undefined}
                           onClick={() => handleSelect(q.id, "no")}
                         >
-                          ✕ Non / À faire
+                          {isEn ? "✕ No / To do" : "✕ Non / À faire"}
                         </button>
                       </div>
 
@@ -811,7 +908,11 @@ export default function Loi25Diagnostic() {
                             {val === "no" ? "⚠" : "💡"}
                           </span>
                           <span>
-                            <strong>Recommandation immédiate :</strong>{" "}
+                            <strong>
+                              {isEn
+                                ? "Immediate recommendation:"
+                                : "Recommandation immédiate :"}
+                            </strong>{" "}
                             {q.actionTip}
                           </span>
                         </div>
@@ -829,37 +930,44 @@ export default function Loi25Diagnostic() {
                   disabled={stepIndex === 0}
                   style={stepIndex === 0 ? { visibility: "hidden" } : undefined}
                 >
-                  ← Pilier précédent
+                  {isEn ? "← Previous pillar" : "← Pilier précédent"}
                 </button>
 
                 <button
                   type="button"
                   className="l25__btn l25__btn--primary"
                   disabled={
-                    stepIndex === PILLARS.length - 1
-                      ? totalAnswered < QUESTIONS.length
+                    stepIndex === pillars.length - 1
+                      ? totalAnswered < questions.length
                       : !stepComplete
                   }
                   onClick={handleNext}
                 >
-                  {stepIndex === PILLARS.length - 1
-                    ? "Calculer mon score Loi 25 →"
-                    : "Pilier suivant →"}
+                  {stepIndex === pillars.length - 1
+                    ? isEn
+                      ? "Calculate my Law 25 score →"
+                      : "Calculer mon score Loi 25 →"
+                    : isEn
+                      ? "Next pillar →"
+                      : "Pilier suivant →"}
                 </button>
               </div>
 
               {!stepComplete && (
                 <p className="l25__hint">
-                  Répondez aux 4 critères ci-dessus pour passer à l&apos;étape
-                  suivante.
+                  {isEn
+                    ? "Answer all 4 criteria above to move to the next step."
+                    : "Répondez aux 4 critères ci-dessus pour passer à l'étape suivante."}
                 </p>
               )}
               {stepComplete &&
-                stepIndex === PILLARS.length - 1 &&
+                stepIndex === pillars.length - 1 &&
                 incompletePillars.length > 0 && (
                   <div className="l25__hint">
                     <span>
-                      Il reste {remainingQuestions} question(s) à compléter :
+                      {isEn
+                        ? `${remainingQuestions} question(s) remaining:`
+                        : `Il reste ${remainingQuestions} question(s) à compléter :`}
                     </span>
                     {incompletePillars.map(({ pillar, idx, missing }) => (
                       <button
@@ -871,8 +979,9 @@ export default function Loi25Diagnostic() {
                           scrollToTop();
                         }}
                       >
-                        Pilier 0{idx + 1} ({missing} manquante
-                        {missing > 1 ? "s" : ""}) →
+                        {isEn
+                          ? `Pillar 0${idx + 1} (${missing} missing) →`
+                          : `Pilier 0${idx + 1} (${missing} manquante${missing > 1 ? "s" : ""}) →`}
                       </button>
                     ))}
                   </div>
@@ -880,16 +989,22 @@ export default function Loi25Diagnostic() {
             </div>
           </>
         ) : (
-          /* RÉSULTATS COMPLETS */
+          /* FULL RESULTS */
           <div className="l25__results">
-            {/* En-tête d'impression PDF uniquement */}
             <div className="l25__print-head">
               <img src="/assets/img/logo.svg" alt="Stigma Technologies" />
               <div className="l25__print-meta">
-                <strong>Rapport d&apos;auto-évaluation Loi 25 (Québec)</strong>
+                <strong>
+                  {isEn
+                    ? "Law 25 Self-Assessment Report (Quebec)"
+                    : "Rapport d'auto-évaluation Loi 25 (Québec)"}
+                </strong>
                 <div>
-                  Généré le {new Date().toLocaleDateString("fr-CA")} ·
-                  stigmatech.ca/diagnostic-loi-25
+                  {isEn ? "Generated on" : "Généré le"}{" "}
+                  {new Date().toLocaleDateString(isEn ? "en-CA" : "fr-CA")} ·{" "}
+                  {isEn
+                    ? "stigmatech.ca/en/law-25-diagnostic"
+                    : "stigmatech.ca/diagnostic-loi-25"}
                 </div>
               </div>
             </div>
@@ -919,7 +1034,9 @@ export default function Loi25Diagnostic() {
                 </svg>
                 <div className="l25__gauge-val">
                   <span className="l25__gauge-num">{results.overallScore}</span>
-                  <span className="l25__gauge-max">sur 100</span>
+                  <span className="l25__gauge-max">
+                    {isEn ? "out of 100" : "sur 100"}
+                  </span>
                 </div>
               </div>
 
@@ -937,7 +1054,7 @@ export default function Loi25Diagnostic() {
                     className="l25__score-btn l25__score-btn--accent"
                     onClick={() => window.print()}
                   >
-                    Exporter en PDF / Imprimer
+                    {isEn ? "Export PDF / Print" : "Exporter en PDF / Imprimer"}
                   </button>
                   <button
                     type="button"
@@ -945,8 +1062,12 @@ export default function Loi25Diagnostic() {
                     onClick={handleCopySummary}
                   >
                     {copied
-                      ? "✓ Résumé copié !"
-                      : "Copier le résumé exécutif"}
+                      ? isEn
+                        ? "✓ Summary copied!"
+                        : "✓ Résumé copié !"
+                      : isEn
+                        ? "Copy executive summary"
+                        : "Copier le résumé exécutif"}
                   </button>
                   <button
                     type="button"
@@ -956,26 +1077,31 @@ export default function Loi25Diagnostic() {
                       scrollToTop();
                     }}
                   >
-                    Modifier mes réponses
+                    {isEn ? "Edit my answers" : "Modifier mes réponses"}
                   </button>
                   <button
                     type="button"
                     className="l25__score-btn"
                     onClick={handleReset}
                   >
-                    Recommencer
+                    {isEn ? "Start over" : "Recommencer"}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Radar 4 axes + Comparatif sectoriel Québec */}
+            {/* 4-Axis Radar + Quebec Benchmark */}
             <div className="l25__analytics-grid">
               <div className="l25__panel">
-                <h3>Équilibre de vos 4 piliers Loi 25</h3>
+                <h3>
+                  {isEn
+                    ? "Balance across your 4 Law 25 pillars"
+                    : "Équilibre de vos 4 piliers Loi 25"}
+                </h3>
                 <p className="l25__panel-sub">
-                  Visualisation de vos zones fortes et de vos angles morts par
-                  rapport à la cible recommandée (80 %).
+                  {isEn
+                    ? "Visualizing your strengths and blind spots against the recommended 80% target."
+                    : "Visualisation de vos zones fortes et de vos angles morts par rapport à la cible recommandée (80 %)."}
                 </p>
                 <RadarChart
                   scores={results.pillarScores.map((p) => ({
@@ -986,15 +1112,20 @@ export default function Loi25Diagnostic() {
               </div>
 
               <div className="l25__panel">
-                <h3>Positionnement au Québec</h3>
+                <h3>
+                  {isEn ? "Quebec Benchmark" : "Positionnement au Québec"}
+                </h3>
                 <p className="l25__panel-sub">
-                  Comparaison de votre score avec les repères observés auprès
-                  des PME québécoises et des assureurs cyber.
+                  {isEn
+                    ? "Comparing your score against benchmarks observed across Quebec SMBs and cyber insurers."
+                    : "Comparaison de votre score avec les repères observés auprès des PME québécoises et des assureurs cyber."}
                 </p>
                 <div className="l25__bench-list">
                   <div>
                     <div className="l25__bench-row-top">
-                      <span>Votre organisation</span>
+                      <span>
+                        {isEn ? "Your organization" : "Votre organisation"}
+                      </span>
                       <strong style={{ color: "#0004f6" }}>
                         {results.overallScore} / 100
                       </strong>
@@ -1011,7 +1142,11 @@ export default function Loi25Diagnostic() {
                   </div>
                   <div>
                     <div className="l25__bench-row-top">
-                      <span>Moyenne PME au Québec (audit initial)</span>
+                      <span>
+                        {isEn
+                          ? "Quebec SMB average (initial audit)"
+                          : "Moyenne PME au Québec (audit initial)"}
+                      </span>
                       <span>58 / 100</span>
                     </div>
                     <div className="l25__bench-track">
@@ -1023,7 +1158,11 @@ export default function Loi25Diagnostic() {
                   </div>
                   <div>
                     <div className="l25__bench-row-top">
-                      <span>Seuil recommandé (CAI &amp; assureurs cyber)</span>
+                      <span>
+                        {isEn
+                          ? "Recommended threshold (CAI & cyber insurers)"
+                          : "Seuil recommandé (CAI & assureurs cyber)"}
+                      </span>
                       <strong style={{ color: "#059669" }}>80 / 100</strong>
                     </div>
                     <div className="l25__bench-track">
@@ -1036,13 +1175,17 @@ export default function Loi25Diagnostic() {
                 </div>
                 <p className="l25__bench-note">
                   {results.overallScore >= 80
-                    ? "Vous dépassez le seuil habituellement exigé par les assureurs cyber et les grands donneurs d'ordres au Québec."
-                    : `Il vous manque ${80 - results.overallScore} points pour atteindre le seuil de conformité recommandé (80/100) afin de sécuriser vos assurances cyber et vos appels d'offres.`}
+                    ? isEn
+                      ? "You exceed the threshold typically required by cyber insurers and enterprise buyers in Quebec."
+                      : "Vous dépassez le seuil habituellement exigé par les assureurs cyber et les grands donneurs d'ordres au Québec."
+                    : isEn
+                      ? `You are ${80 - results.overallScore} points away from the recommended 80/100 compliance threshold for cyber insurance and enterprise RFPs.`
+                      : `Il vous manque ${80 - results.overallScore} points pour atteindre le seuil de conformité recommandé (80/100) afin de sécuriser vos assurances cyber et vos appels d'offres.`}
                 </p>
               </div>
             </div>
 
-            {/* Détail par pilier */}
+            {/* Breakdown by pillar */}
             <div className="l25__pillars-grid">
               {results.pillarScores.map(({ pillar, pct }) => {
                 const barColor =
@@ -1051,7 +1194,9 @@ export default function Loi25Diagnostic() {
                   <div key={pillar.id} className="l25__pillar-res">
                     <div className="l25__pillar-res-top">
                       <h3>{pillar.shortTitle}</h3>
-                      <strong style={{ color: barColor }}>{pct} %</strong>
+                      <strong style={{ color: barColor }}>
+                        {isEn ? `${pct}%` : `${pct} %`}
+                      </strong>
                     </div>
                     <div className="l25__bar">
                       <div
@@ -1067,29 +1212,43 @@ export default function Loi25Diagnostic() {
                       }}
                     >
                       {pct >= 75
-                        ? "Bon niveau de contrôle sur ce pilier."
+                        ? isEn
+                          ? "Strong control level on this pillar."
+                          : "Bon niveau de contrôle sur ce pilier."
                         : pct >= 50
-                          ? "Contrôles partiels — formalisation requise."
-                          : "Zone prioritaire — exposition élevée en cas de contrôle CAI."}
+                          ? isEn
+                            ? "Partial controls — formalization required."
+                            : "Contrôles partiels — formalisation requise."
+                          : isEn
+                            ? "Priority area — high exposure in a CAI audit."
+                            : "Zone prioritaire — exposition élevée en cas de contrôle CAI."}
                     </p>
                   </div>
                 );
               })}
             </div>
 
-            {/* Plan d'action priorisé avec filtres */}
+            {/* Prioritized action plan */}
             <div className="l25__gaps">
               <div className="l25__gaps-head">
                 <div>
                   <h3>
                     {results.gaps.length > 0
-                      ? `Votre plan d'action priorisé (${results.gaps.length} point${results.gaps.length > 1 ? "s" : ""} à corriger)`
-                      : "Aucun écart critique détecté !"}
+                      ? isEn
+                        ? `Your prioritized action plan (${results.gaps.length} item${results.gaps.length > 1 ? "s" : ""} to fix)`
+                        : `Votre plan d'action priorisé (${results.gaps.length} point${results.gaps.length > 1 ? "s" : ""} à corriger)`
+                      : isEn
+                        ? "No critical gaps detected!"
+                        : "Aucun écart critique détecté !"}
                   </h3>
                   <p className="l25__gaps-sub">
                     {results.gaps.length > 0
-                      ? "Classement par ordre d'urgence selon les priorités d'inspection de la Commission d'accès à l'information (CAI)."
-                      : "Toutes vos réponses indiquent une conformité complète. Maintenez une veille annuelle et une EFVP lors de chaque nouveau projet TI ou IA."}
+                      ? isEn
+                        ? "Ranked by urgency based on Commission d'accès à l'information (CAI) inspection priorities."
+                        : "Classement par ordre d'urgence selon les priorités d'inspection de la Commission d'accès à l'information (CAI)."
+                      : isEn
+                        ? "All your answers indicate full compliance. Maintain an annual review and conduct a PIA for every new IT or AI project."
+                        : "Toutes vos réponses indiquent une conformité complète. Maintenez une veille annuelle et une EFVP lors de chaque nouveau projet TI ou IA."}
                   </p>
                 </div>
 
@@ -1097,7 +1256,9 @@ export default function Loi25Diagnostic() {
                   <div
                     className="l25__filters"
                     role="tablist"
-                    aria-label="Filtrer le plan d'action"
+                    aria-label={
+                      isEn ? "Filter action plan" : "Filtrer le plan d'action"
+                    }
                   >
                     <button
                       type="button"
@@ -1107,7 +1268,7 @@ export default function Loi25Diagnostic() {
                       data-active={gapFilter === "all"}
                       onClick={() => setGapFilter("all")}
                     >
-                      Tous ({results.gaps.length})
+                      {isEn ? "All" : "Tous"} ({results.gaps.length})
                     </button>
                     {results.criticalCount > 0 && (
                       <button
@@ -1118,7 +1279,8 @@ export default function Loi25Diagnostic() {
                         data-active={gapFilter === "no"}
                         onClick={() => setGapFilter("no")}
                       >
-                        Priorité haute ({results.criticalCount})
+                        {isEn ? "High priority" : "Priorité haute"} (
+                        {results.criticalCount})
                       </button>
                     )}
                     {results.partialCount > 0 && (
@@ -1130,7 +1292,8 @@ export default function Loi25Diagnostic() {
                         data-active={gapFilter === "partial"}
                         onClick={() => setGapFilter("partial")}
                       >
-                        À consolider ({results.partialCount})
+                        {isEn ? "To consolidate" : "À consolider"} (
+                        {results.partialCount})
                       </button>
                     )}
                   </div>
@@ -1152,7 +1315,13 @@ export default function Loi25Diagnostic() {
                             isNo ? "l25__gap-tag--no" : "l25__gap-tag--partial"
                           }`}
                         >
-                          {isNo ? "Priorité haute" : "À consolider"}
+                          {isNo
+                            ? isEn
+                              ? "High priority"
+                              : "Priorité haute"
+                            : isEn
+                              ? "To consolidate"
+                              : "À consolider"}
                         </span>
                         <div>
                           <strong>{g.text}</strong>
@@ -1165,26 +1334,42 @@ export default function Loi25Diagnostic() {
               )}
             </div>
 
-            {/* Demande de rapport détaillé connectée à CustomerMates CRM */}
+            {/* Detailed roadmap request */}
             <div className="l25__lead">
               <span className="l25__lead-pill">
-                ✓ Inclus automatiquement : Score {results.overallScore}/100 ·{" "}
-                {results.gaps.length} écart{results.gaps.length > 1 ? "s" : ""}{" "}
-                transmis à notre équipe
+                {isEn
+                  ? `✓ Automatically included: Score ${results.overallScore}/100 · ${results.gaps.length} gap${results.gaps.length > 1 ? "s" : ""} sent to our team`
+                  : `✓ Inclus automatiquement : Score ${results.overallScore}/100 · ${results.gaps.length} écart${results.gaps.length > 1 ? "s" : ""} transmis à notre équipe`}
               </span>
               <h3>
-                Recevoir votre feuille de route Loi 25 sur 90 jours (Gratuit)
+                {isEn
+                  ? "Receive your 90-day Law 25 roadmap (Free)"
+                  : "Recevoir votre feuille de route Loi 25 sur 90 jours (Gratuit)"}
               </h3>
               <p className="l25__lead-desc">
-                Un spécialiste Loi 25 et cybersécurité de{" "}
-                <strong>Stigma Technologies</strong> à Montréal analysera vos
-                résultats et vous transmettra un plan de remédiation chiffré,
-                incluant votre admissibilité aux subventions disponibles.
+                {isEn ? (
+                  <>
+                    A Law 25 and cybersecurity specialist from{" "}
+                    <strong>Stigma Technologies</strong> in Montreal will review
+                    your results and send you a budgeted remediation plan,
+                    including grant eligibility.
+                  </>
+                ) : (
+                  <>
+                    Un spécialiste Loi 25 et cybersécurité de{" "}
+                    <strong>Stigma Technologies</strong> à Montréal analysera
+                    vos résultats et vous transmettra un plan de remédiation
+                    chiffré, incluant votre admissibilité aux subventions
+                    disponibles.
+                  </>
+                )}
               </p>
 
               <form onSubmit={handleLeadSubmit} noValidate>
                 <div className="l25__hp" aria-hidden="true">
-                  <label htmlFor="l25-website">Site web</label>
+                  <label htmlFor="l25-website">
+                    {isEn ? "Website" : "Site web"}
+                  </label>
                   <input
                     id="l25-website"
                     name="website"
@@ -1197,19 +1382,23 @@ export default function Loi25Diagnostic() {
                 </div>
                 <div className="l25__form-grid">
                   <div className="l25__field">
-                    <label htmlFor="l25-name">Nom complet *</label>
+                    <label htmlFor="l25-name">
+                      {isEn ? "Full name *" : "Nom complet *"}
+                    </label>
                     <input
                       id="l25-name"
                       type="text"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="ex. : Marie-Ève Tremblay"
+                      placeholder={
+                        isEn ? "e.g. Sarah Tremblay" : "ex. : Marie-Ève Tremblay"
+                      }
                     />
                   </div>
                   <div className="l25__field">
                     <label htmlFor="l25-email">
-                      Courriel professionnel *
+                      {isEn ? "Work email *" : "Courriel professionnel *"}
                     </label>
                     <input
                       id="l25-email"
@@ -1217,22 +1406,34 @@ export default function Loi25Diagnostic() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="ex. : metremblay@entreprise.ca"
+                      placeholder={
+                        isEn
+                          ? "e.g. stremblay@company.ca"
+                          : "ex. : metremblay@entreprise.ca"
+                      }
                     />
                   </div>
                   <div className="l25__field">
-                    <label htmlFor="l25-company">Entreprise *</label>
+                    <label htmlFor="l25-company">
+                      {isEn ? "Company *" : "Entreprise *"}
+                    </label>
                     <input
                       id="l25-company"
                       type="text"
                       required
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="ex. : Groupe Industriel QC"
+                      placeholder={
+                        isEn
+                          ? "e.g. Quebec Industrial Group"
+                          : "ex. : Groupe Industriel QC"
+                      }
                     />
                   </div>
                   <div className="l25__field">
-                    <label htmlFor="l25-phone">Téléphone (optionnel)</label>
+                    <label htmlFor="l25-phone">
+                      {isEn ? "Phone (optional)" : "Téléphone (optionnel)"}
+                    </label>
                     <input
                       id="l25-phone"
                       type="tel"
@@ -1243,18 +1444,32 @@ export default function Loi25Diagnostic() {
                   </div>
                   <div className="l25__field l25__field--full">
                     <label htmlFor="l25-size">
-                      Taille de l&apos;organisation
+                      {isEn
+                        ? "Organization size"
+                        : "Taille de l'organisation"}
                     </label>
                     <select
                       id="l25-size"
                       value={companySize}
                       onChange={(e) => setCompanySize(e.target.value)}
                     >
-                      <option>1 à 10 employés</option>
-                      <option>11 à 50 employés</option>
-                      <option>51 à 200 employés</option>
-                      <option>201 à 500 employés</option>
-                      <option>Plus de 500 employés</option>
+                      {isEn ? (
+                        <>
+                          <option>1 to 10 employees</option>
+                          <option>11 to 50 employees</option>
+                          <option>51 to 200 employees</option>
+                          <option>201 to 500 employees</option>
+                          <option>500+ employees</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>1 à 10 employés</option>
+                          <option>11 à 50 employés</option>
+                          <option>51 à 200 employés</option>
+                          <option>201 à 500 employés</option>
+                          <option>Plus de 500 employés</option>
+                        </>
+                      )}
                     </select>
                   </div>
                 </div>
@@ -1271,19 +1486,38 @@ export default function Loi25Diagnostic() {
                     disabled={submitting}
                   >
                     {submitting
-                      ? "Envoi en cours..."
-                      : "Recevoir mon rapport & plan d'action gratuit →"}
+                      ? isEn
+                        ? "Sending..."
+                        : "Envoi en cours..."
+                      : isEn
+                        ? "Get my free report & action plan →"
+                        : "Recevoir mon rapport & plan d'action gratuit →"}
                   </button>
-                  <a href="/rendez-vous" className="l25__btn l25__btn--ghost">
-                    Ou réserver 30 min avec un expert →
+                  <a
+                    href={isEn ? "/en/schedule" : "/rendez-vous"}
+                    className="l25__btn l25__btn--ghost"
+                  >
+                    {isEn
+                      ? "Or book 30 min with an expert →"
+                      : "Ou réserver 30 min avec un expert →"}
                   </a>
                 </div>
 
                 <p className="l25__privacy-note">
-                  Vos renseignements sont utilisés uniquement pour vous
-                  transmettre votre plan d&apos;action Loi 25 et ne sont jamais
-                  revendus. Consultez notre{" "}
-                  <a href="/confidentialite">politique de confidentialité</a>.
+                  {isEn ? (
+                    <>
+                      Your information is used solely to deliver your Law 25
+                      action plan and is never sold. Read our{" "}
+                      <a href="/en/privacy">privacy policy</a>.
+                    </>
+                  ) : (
+                    <>
+                      Vos renseignements sont utilisés uniquement pour vous
+                      transmettre votre plan d&apos;action Loi 25 et ne sont
+                      jamais revendus. Consultez notre{" "}
+                      <a href="/confidentialite">politique de confidentialité</a>.
+                    </>
+                  )}
                 </p>
 
                 {leadStatus && (

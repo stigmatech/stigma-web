@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState, type FormEvent } from "react";
 import CloudflareTurnstile from "./CloudflareTurnstile";
 import "./FdeRoiCalculator.css";
 
-const DEPARTMENTS = [
+const DEPARTMENTS_FR = [
   {
     name: "Finance & Comptabilité",
     tip: "Exemple typique : extraction automatique de factures PDF vers Acomba / Avantage / QuickBooks et rapprochements bancaires accélérés.",
@@ -23,17 +23,50 @@ const DEPARTMENTS = [
   },
 ] as const;
 
-const PRESETS = [
+const DEPARTMENTS_EN = [
+  {
+    name: "Finance & Accounting",
+    tip: "Typical example: automated PDF invoice extraction into QuickBooks / Acomba / ERP and accelerated bank reconciliations.",
+  },
+  {
+    name: "Procurement & Purchasing",
+    tip: "Typical example: automated purchase order validation, supplier quote comparison, and pricing variance alerts.",
+  },
+  {
+    name: "Sales, CRM & Customer Service",
+    tip: "Typical example: instant inbound email qualification, CRM enrichment, and quote drafts ready for approval.",
+  },
+  {
+    name: "Compliance, HR & Operations",
+    tip: "Typical example: intelligent employee/Law 25 file classification, automated deadline tracking, and anomaly detection.",
+  },
+] as const;
+
+const PRESETS_FR = [
   { id: "pme15", label: "PME 15 pers.", employees: 4, hours: 5, rate: 44 },
   { id: "pme50", label: "PME 50 pers.", employees: 10, hours: 6, rate: 50 },
   { id: "eti150", label: "ETI 150 pers.", employees: 22, hours: 7, rate: 56 },
 ] as const;
 
-export default function FdeRoiCalculator() {
+const PRESETS_EN = [
+  { id: "pme15", label: "SMB 15 staff", employees: 4, hours: 5, rate: 44 },
+  { id: "pme50", label: "SMB 50 staff", employees: 10, hours: 6, rate: 50 },
+  { id: "eti150", label: "Mid-size 150+", employees: 22, hours: 7, rate: 56 },
+] as const;
+
+export default function FdeRoiCalculator({
+  lang = "fr",
+}: {
+  lang?: "fr" | "en";
+}) {
+  const isEn = lang === "en";
+  const departments = isEn ? DEPARTMENTS_EN : DEPARTMENTS_FR;
+  const presets = isEn ? PRESETS_EN : PRESETS_FR;
+
   const [employees, setEmployees] = useState(6);
   const [hoursPerWeek, setHoursPerWeek] = useState(5);
   const [hourlyRate, setHourlyRate] = useState(48);
-  const [department, setDepartment] = useState<string>(DEPARTMENTS[0].name);
+  const [deptIndex, setDeptIndex] = useState(0);
   const [activePreset, setActivePreset] = useState<string | null>(null);
 
   const [fullName, setFullName] = useState("");
@@ -52,8 +85,8 @@ export default function FdeRoiCalculator() {
     text: string;
   } | null>(null);
 
-  const activeDeptInfo =
-    DEPARTMENTS.find((d) => d.name === department) ?? DEPARTMENTS[0];
+  const activeDeptInfo = departments[deptIndex] ?? departments[0];
+  const department = activeDeptInfo.name;
 
   const calc = useMemo(() => {
     const automationRate = 0.65;
@@ -67,7 +100,13 @@ export default function FdeRoiCalculator() {
     return { weeklySaved, monthlySaved, annualSavings, paybackWeeks };
   }, [employees, hoursPerWeek, hourlyRate]);
 
-  const applyPreset = (preset: (typeof PRESETS)[number]) => {
+  const applyPreset = (preset: {
+    id: string;
+    label: string;
+    employees: number;
+    hours: number;
+    rate: number;
+  }) => {
     setEmployees(preset.employees);
     setHoursPerWeek(preset.hours);
     setHourlyRate(preset.rate);
@@ -85,7 +124,9 @@ export default function FdeRoiCalculator() {
     ) {
       setStatus({
         kind: "err",
-        text: "Veuillez indiquer votre nom complet, un courriel professionnel valide et votre entreprise.",
+        text: isEn
+          ? "Please enter your full name, a valid work email, and your company name."
+          : "Veuillez indiquer votre nom complet, un courriel professionnel valide et votre entreprise.",
       });
       return;
     }
@@ -93,7 +134,9 @@ export default function FdeRoiCalculator() {
     setSubmitting(true);
     setStatus(null);
 
-    const formattedSavings = calc.annualSavings.toLocaleString("fr-CA");
+    const formattedSavings = calc.annualSavings.toLocaleString(
+      isEn ? "en-CA" : "fr-CA"
+    );
 
     try {
       const res = await fetch("/api/contact", {
@@ -116,10 +159,18 @@ export default function FdeRoiCalculator() {
                 : "201 à 500 employés",
           industry: "Autre secteur",
           timing: "Dès que possible / Urgent",
-          source: "Page Ingénierie IA Embarquée FDE (stigmatech.ca/services/fde)",
-          dealTitle: `${company.trim()} — Audit Gratuit FDE (${formattedSavings} $/an)`,
-          nextStep: `Planifier l'audit opérationnel gratuit FDE (Département : ${department}) sous 24h`,
-          goals: `Demande d'Audit Opérationnel Gratuit FDE. Département prioritaire : ${department}. Estimation simulateur : ${employees} employés × ${hoursPerWeek} h/sem. à ${hourlyRate} $/h → ~${calc.monthlySaved} h/mois et ~${formattedSavings} $/an d'économies potentielles (amortissement estimé : ${calc.paybackWeeks} semaines).`,
+          source: isEn
+            ? "Embedded AI Engineering (FDE) Page (stigmatech.ca/en/services/fde)"
+            : "Page Ingénierie IA Embarquée FDE (stigmatech.ca/services/fde)",
+          dealTitle: isEn
+            ? `${company.trim()} — Free FDE Audit ($${formattedSavings}/yr)`
+            : `${company.trim()} — Audit Gratuit FDE (${formattedSavings} $/an)`,
+          nextStep: isEn
+            ? `Schedule free FDE operational audit (Department: ${department}) within 24h`
+            : `Planifier l'audit opérationnel gratuit FDE (Département : ${department}) sous 24h`,
+          goals: isEn
+            ? `Free FDE Operational Audit Request. Priority department: ${department}. Simulator estimate: ${employees} employees × ${hoursPerWeek} hrs/wk at $${hourlyRate}/hr → ~${calc.monthlySaved} hrs/mo and ~$${formattedSavings}/yr potential savings (est. payback: ${calc.paybackWeeks} weeks).`
+            : `Demande d'Audit Opérationnel Gratuit FDE. Département prioritaire : ${department}. Estimation simulateur : ${employees} employés × ${hoursPerWeek} h/sem. à ${hourlyRate} $/h → ~${calc.monthlySaved} h/mois et ~${formattedSavings} $/an d'économies potentielles (amortissement estimé : ${calc.paybackWeeks} semaines).`,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -128,13 +179,18 @@ export default function FdeRoiCalculator() {
       };
       if (!res.ok || !data.ok) {
         throw new Error(
-          data.error || "Impossible d'envoyer votre demande pour le moment."
+          data.error ||
+            (isEn
+              ? "Unable to submit your request right now."
+              : "Impossible d'envoyer votre demande pour le moment.")
         );
       }
 
       setStatus({
         kind: "ok",
-        text: "Demande reçue ! Un ingénieur FDE senior de Stigma Technologies vous contactera sous 24h ouvrables pour planifier votre audit opérationnel gratuit.",
+        text: isEn
+          ? "Request received! A senior Stigma Technologies FDE engineer will contact you within 1 business day to schedule your free operational audit."
+          : "Demande reçue ! Un ingénieur FDE senior de Stigma Technologies vous contactera sous 24h ouvrables pour planifier votre audit opérationnel gratuit.",
       });
       setTurnstileResetKey((k) => k + 1);
     } catch (err) {
@@ -144,7 +200,9 @@ export default function FdeRoiCalculator() {
         text:
           err instanceof Error
             ? err.message
-            : "Une erreur est survenue. Appelez-nous au +1 (844) 978-4462.",
+            : isEn
+              ? "An error occurred. Please call us at +1 (844) 978-4462."
+              : "Une erreur est survenue. Appelez-nous au +1 (844) 978-4462.",
       });
     } finally {
       setSubmitting(false);
@@ -155,25 +213,36 @@ export default function FdeRoiCalculator() {
     <section
       id="calculateur-roi-fde"
       className="fde-roi"
-      aria-label="Calculateur de potentiel d'automatisation FDE"
+      aria-label={
+        isEn
+          ? "FDE automation potential calculator"
+          : "Calculateur de potentiel d'automatisation FDE"
+      }
     >
       <div className="container">
         <div className="fde-roi__head">
           <div className="fde-roi__head-copy">
             <span className="label">
-              Simulateur de potentiel d&apos;automatisation
+              {isEn
+                ? "Automation potential simulator"
+                : "Simulateur de potentiel d'automatisation"}
             </span>
             <h2 className="fde-roi__heading">
-              Estimez les heures et les dollars récupérables en 30 jours
+              {isEn
+                ? "Estimate hours and dollars reclaimed in 30 days"
+                : "Estimez les heures et les dollars récupérables en 30 jours"}
             </h2>
             <p className="fde-roi__sub">
-              Ajustez les paramètres ou sélectionnez un profil type pour mesurer
-              l&apos;impact d&apos;un ingénieur FDE déployant des automatisations
-              IA économiques (hypothèse prudente de 65 % d&apos;automatisation).
+              {isEn
+                ? "Adjust the sliders or pick a sample profile to measure the impact of an FDE engineer deploying cost-effective AI automations (conservative 65% automation assumption)."
+                : "Ajustez les paramètres ou sélectionnez un profil type pour mesurer l'impact d'un ingénieur FDE déployant des automatisations IA économiques (hypothèse prudente de 65 % d'automatisation)."}
             </p>
           </div>
-          <div className="fde-roi__presets" aria-label="Profils types PME">
-            {PRESETS.map((preset) => (
+          <div
+            className="fde-roi__presets"
+            aria-label={isEn ? "Sample SMB profiles" : "Profils types PME"}
+          >
+            {presets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
@@ -192,9 +261,13 @@ export default function FdeRoiCalculator() {
             <div className="fde-roi__slider-group">
               <div className="fde-roi__slider-top">
                 <label htmlFor="fde-emp">
-                  Employés effectuant des tâches manuelles répétitives
+                  {isEn
+                    ? "Employees performing repetitive manual tasks"
+                    : "Employés effectuant des tâches manuelles répétitives"}
                 </label>
-                <span className="fde-roi__slider-val">{employees} employés</span>
+                <span className="fde-roi__slider-val">
+                  {employees} {isEn ? "employees" : "employés"}
+                </span>
               </div>
               <input
                 id="fde-emp"
@@ -209,18 +282,20 @@ export default function FdeRoiCalculator() {
                 className="fde-roi__range"
               />
               <div className="fde-roi__bounds">
-                <span>1 employé</span>
-                <span>40 employés</span>
+                <span>{isEn ? "1 employee" : "1 employé"}</span>
+                <span>{isEn ? "40 employees" : "40 employés"}</span>
               </div>
             </div>
 
             <div className="fde-roi__slider-group">
               <div className="fde-roi__slider-top">
                 <label htmlFor="fde-hrs">
-                  Heures manuelles par employé / semaine (saisie, tri, suivi)
+                  {isEn
+                    ? "Manual hours per employee / week (data entry, sorting, follow-up)"
+                    : "Heures manuelles par employé / semaine (saisie, tri, suivi)"}
                 </label>
                 <span className="fde-roi__slider-val">
-                  {hoursPerWeek} h / sem.
+                  {hoursPerWeek} {isEn ? "hrs / wk" : "h / sem."}
                 </span>
               </div>
               <input
@@ -236,15 +311,21 @@ export default function FdeRoiCalculator() {
                 className="fde-roi__range"
               />
               <div className="fde-roi__bounds">
-                <span>1 h / sem.</span>
-                <span>20 h / sem.</span>
+                <span>{isEn ? "1 hr / wk" : "1 h / sem."}</span>
+                <span>{isEn ? "20 hrs / wk" : "20 h / sem."}</span>
               </div>
             </div>
 
             <div className="fde-roi__slider-group">
               <div className="fde-roi__slider-top">
-                <label htmlFor="fde-rate">Coût horaire moyen chargé (CAD)</label>
-                <span className="fde-roi__slider-val">{hourlyRate} $ / h</span>
+                <label htmlFor="fde-rate">
+                  {isEn
+                    ? "Average loaded hourly cost (CAD)"
+                    : "Coût horaire moyen chargé (CAD)"}
+                </label>
+                <span className="fde-roi__slider-val">
+                  {isEn ? `$${hourlyRate} / hr` : `${hourlyRate} $ / h`}
+                </span>
               </div>
               <input
                 id="fde-rate"
@@ -260,8 +341,8 @@ export default function FdeRoiCalculator() {
                 className="fde-roi__range"
               />
               <div className="fde-roi__bounds">
-                <span>30 $ / h</span>
-                <span>95 $ / h</span>
+                <span>{isEn ? "$30 / hr" : "30 $ / h"}</span>
+                <span>{isEn ? "$95 / hr" : "95 $ / h"}</span>
               </div>
             </div>
 
@@ -269,16 +350,18 @@ export default function FdeRoiCalculator() {
               <label
                 style={{ fontSize: "0.92rem", fontWeight: 700, color: "#0c1b2a" }}
               >
-                Département prioritaire à auditer gratuitement
+                {isEn
+                  ? "Priority department for free audit"
+                  : "Département prioritaire à auditer gratuitement"}
               </label>
               <div className="fde-roi__dept-grid">
-                {DEPARTMENTS.map((dept) => (
+                {departments.map((dept, idx) => (
                   <button
                     key={dept.name}
                     type="button"
                     className="fde-roi__dept-btn"
-                    data-active={department === dept.name}
-                    onClick={() => setDepartment(dept.name)}
+                    data-active={deptIndex === idx}
+                    onClick={() => setDeptIndex(idx)}
                   >
                     {dept.name}
                   </button>
@@ -291,31 +374,50 @@ export default function FdeRoiCalculator() {
           <div className="fde-roi__result">
             <div>
               <span className="fde-roi__kicker">
-                Potentiel d&apos;économies estimé · {department}
+                {isEn
+                  ? `Estimated annual savings · ${department}`
+                  : `Potentiel d'économies estimé · ${department}`}
               </span>
               <p className="fde-roi__big">
-                {calc.annualSavings.toLocaleString("fr-CA")} $ / an
+                {isEn
+                  ? `$${calc.annualSavings.toLocaleString("en-CA")} / yr`
+                  : `${calc.annualSavings.toLocaleString("fr-CA")} $ / an`}
               </p>
               <p className="fde-roi__big-label">
-                en capacité productive libérée sans embauche (vs 150–200 k$/an
-                pour un recrutement interne)
+                {isEn
+                  ? "in productive capacity unlocked without hiring (vs $150–200k/yr for an in-house hire)"
+                  : "en capacité productive libérée sans embauche (vs 150–200 k$/an pour un recrutement interne)"}
               </p>
             </div>
 
             <div className="fde-roi__stats">
               <div className="fde-roi__stat">
-                <strong>~{calc.monthlySaved} h / mois</strong>
-                <span>Temps manuel récupéré ({calc.weeklySaved} h/sem.)</span>
+                <strong>
+                  ~{calc.monthlySaved} {isEn ? "hrs / mo" : "h / mois"}
+                </strong>
+                <span>
+                  {isEn
+                    ? `Manual time saved (${calc.weeklySaved} hrs/wk)`
+                    : `Temps manuel récupéré (${calc.weeklySaved} h/sem.)`}
+                </span>
               </div>
               <div className="fde-roi__stat">
-                <strong>~{calc.paybackWeeks} semaines</strong>
-                <span>Amortissement moyen constaté</span>
+                <strong>
+                  ~{calc.paybackWeeks} {isEn ? "weeks" : "semaines"}
+                </strong>
+                <span>
+                  {isEn
+                    ? "Average observed payback"
+                    : "Amortissement moyen constaté"}
+                </span>
               </div>
             </div>
 
             <form className="fde-roi__form" onSubmit={handleSubmit} noValidate>
               <span className="fde-roi__kicker">
-                Réserver mon Audit Opérationnel 100 % Gratuit (Sans engagement)
+                {isEn
+                  ? "Book my 100% Free Operational Audit (No obligation)"
+                  : "Réserver mon Audit Opérationnel 100 % Gratuit (Sans engagement)"}
               </span>
               <input
                 type="text"
@@ -332,16 +434,16 @@ export default function FdeRoiCalculator() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Nom complet *"
-                  aria-label="Nom complet"
+                  placeholder={isEn ? "Full name *" : "Nom complet *"}
+                  aria-label={isEn ? "Full name" : "Nom complet"}
                 />
                 <input
                   type="text"
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Entreprise *"
-                  aria-label="Entreprise"
+                  placeholder={isEn ? "Company *" : "Entreprise *"}
+                  aria-label={isEn ? "Company" : "Entreprise"}
                 />
               </div>
               <input
@@ -349,8 +451,8 @@ export default function FdeRoiCalculator() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Courriel professionnel *"
-                aria-label="Courriel professionnel"
+                placeholder={isEn ? "Work email *" : "Courriel professionnel *"}
+                aria-label={isEn ? "Work email" : "Courriel professionnel"}
               />
               <CloudflareTurnstile
                 theme="dark"
@@ -364,13 +466,21 @@ export default function FdeRoiCalculator() {
                 disabled={submitting}
               >
                 {submitting
-                  ? "Transmission en cours..."
-                  : "Recevoir mon audit gratuit & calcul de ROI →"}
+                  ? isEn
+                    ? "Sending..."
+                    : "Transmission en cours..."
+                  : isEn
+                    ? "Get my free audit & ROI breakdown →"
+                    : "Recevoir mon audit gratuit & calcul de ROI →"}
               </button>
               <p className="fde-roi__alt-link">
-                Vous préférez un créneau direct ?{" "}
-                <a href="/rendez-vous">
-                  Réserver 15 min avec un ingénieur FDE →
+                {isEn
+                  ? "Prefer a direct time slot? "
+                  : "Vous préférez un créneau direct ? "}
+                <a href={isEn ? "/en/schedule" : "/rendez-vous"}>
+                  {isEn
+                    ? "Book 15 min with an FDE engineer →"
+                    : "Réserver 15 min avec un ingénieur FDE →"}
                 </a>
               </p>
               {status && (

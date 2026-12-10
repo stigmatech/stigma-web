@@ -12,6 +12,21 @@ export const postType = defineType({
   ],
   fields: [
     defineField({
+      name: "language",
+      title: "Langue",
+      type: "string",
+      group: "editorial",
+      initialValue: "fr",
+      options: {
+        list: [
+          { title: "Français (FR)", value: "fr" },
+          { title: "English (EN)", value: "en" },
+        ],
+        layout: "radio",
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "title",
       title: "Titre de l’article",
       type: "string",

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { FR_TO_EN_EXACT } from "@/lib/i18n-routes";
 import { getAllBlogPosts } from "@/sanity/lib/fetchPosts";
 import { getAllCaseStudies } from "@/sanity/lib/fetchCaseStudies";
 
@@ -11,7 +12,7 @@ const CORE_ROUTES: Array<{
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 }> = [
-  { path: "", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/a-propos", changeFrequency: "monthly", priority: 0.85 },
   { path: "/methode", changeFrequency: "monthly", priority: 0.85 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.9 },
@@ -56,49 +57,79 @@ const RESOURCE_ROUTES = [
   "/ressources/preparation-donnees-ia",
 ];
 
+function pushBilingualPair(
+  entries: MetadataRoute.Sitemap,
+  frPath: string,
+  now: Date,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  priority: number
+) {
+  const enPath = FR_TO_EN_EXACT[frPath];
+  const frUrl = frPath === "/" ? SITE_URL : `${SITE_URL}${frPath}`;
+
+  if (enPath) {
+    const enUrl = `${SITE_URL}${enPath}`;
+    const languages = {
+      "fr-CA": frUrl,
+      "en-CA": enUrl,
+    };
+    entries.push({
+      url: frUrl,
+      lastModified: now,
+      changeFrequency,
+      priority,
+      alternates: { languages },
+    });
+    entries.push({
+      url: enUrl,
+      lastModified: now,
+      changeFrequency,
+      priority: Math.max(0.3, Number((priority - 0.05).toFixed(2))),
+      alternates: { languages },
+    });
+  } else {
+    entries.push({
+      url: frUrl,
+      lastModified: now,
+      changeFrequency,
+      priority,
+    });
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const route of CORE_ROUTES) {
-    entries.push({
-      url: `${SITE_URL}${route.path}`,
-      lastModified: now,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    });
+    pushBilingualPair(
+      entries,
+      route.path,
+      now,
+      route.changeFrequency,
+      route.priority
+    );
   }
 
   for (const path of SERVICE_ROUTES) {
-    entries.push({
-      url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    });
+    pushBilingualPair(entries, path, now, "monthly", 0.85);
   }
 
   for (const path of INDUSTRY_ROUTES) {
-    entries.push({
-      url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
+    pushBilingualPair(entries, path, now, "monthly", 0.8);
   }
 
   for (const path of RESOURCE_ROUTES) {
-    entries.push({
-      url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    });
+    pushBilingualPair(entries, path, now, "monthly", 0.7);
   }
 
-  // Études de cas dynamiques provenant de Sanity CMS (ou repli)
-  const caseStudies = await getAllCaseStudies();
-  for (const study of caseStudies) {
+  // Dynamic FR & EN Case Studies from Sanity (or fallback)
+  const [caseStudiesFr, caseStudiesEn] = await Promise.all([
+    getAllCaseStudies("fr"),
+    getAllCaseStudies("en"),
+  ]);
+
+  for (const study of caseStudiesFr) {
     const publishedDate = study.publishedAt ? new Date(study.publishedAt) : now;
     entries.push({
       url: `${SITE_URL}/etudes-de-cas/${study.slug}`,
@@ -108,15 +139,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Articles dynamiques provenant de Sanity CMS (ou repli)
-  const { posts } = await getAllBlogPosts();
-  for (const post of posts) {
+  for (const study of caseStudiesEn) {
+    const publishedDate = study.publishedAt ? new Date(study.publishedAt) : now;
+    entries.push({
+      url: `${SITE_URL}/en/case-studies/${study.slug}`,
+      lastModified: Number.isNaN(publishedDate.getTime()) ? now : publishedDate,
+      changeFrequency: "monthly",
+      priority: study.featured ? 0.8 : 0.7,
+    });
+  }
+
+  // Dynamic FR & EN Blog Posts from Sanity (or fallback)
+  const [{ posts: postsFr }, { posts: postsEn }] = await Promise.all([
+    getAllBlogPosts("fr"),
+    getAllBlogPosts("en"),
+  ]);
+
+  for (const post of postsFr) {
     const publishedDate = post.publishedAt ? new Date(post.publishedAt) : now;
     entries.push({
       url: `${SITE_URL}${post.href}`,
       lastModified: Number.isNaN(publishedDate.getTime()) ? now : publishedDate,
       changeFrequency: "weekly",
       priority: post.featured ? 0.85 : 0.75,
+    });
+  }
+
+  for (const post of postsEn) {
+    const publishedDate = post.publishedAt ? new Date(post.publishedAt) : now;
+    entries.push({
+      url: `${SITE_URL}${post.href}`,
+      lastModified: Number.isNaN(publishedDate.getTime()) ? now : publishedDate,
+      changeFrequency: "weekly",
+      priority: post.featured ? 0.8 : 0.7,
     });
   }
 

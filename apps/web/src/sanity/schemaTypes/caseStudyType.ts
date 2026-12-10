@@ -6,6 +6,20 @@ export const caseStudyType = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "language",
+      title: "Langue",
+      type: "string",
+      initialValue: "fr",
+      options: {
+        list: [
+          { title: "Français (FR)", value: "fr" },
+          { title: "English (EN)", value: "en" },
+        ],
+        layout: "radio",
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "title",
       title: "Titre de l’étude de cas",
       type: "string",
