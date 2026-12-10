@@ -7,6 +7,7 @@ export default defineConsentConfig({
     "https://stigma-stigmatech.inth.app/",
   options: {
     i18n: consentI18n,
+    consentCategories: ["necessary", "measurement", "marketing"],
     legalLinks: {
       privacyPolicy: {
         href: "/confidentialite",
