@@ -153,8 +153,10 @@ const content = `
       <div class="contact__layout">
         <div class="contact__intro">
           <div class="hero__badge">
-            <a class="badge-link" href="/methode" aria-label="Découvrir le modèle Managed Intelligence Provider (MIP)">
-              <img class="badge" src="/assets/img/badge-enterprise-blue.svg" alt="Stigma Technologies — Managed Intelligence Provider" width="225" height="33">
+            <a class="contact__brand-pill" href="/methode" aria-label="Découvrir le modèle Managed Intelligence Provider (MIP)">
+              <img src="/assets/img/mark-white.svg" alt="" width="16" height="16">
+              <span>Managed Intelligence</span>
+              <span class="contact__brand-tag">MIP · QC</span>
             </a>
           </div>
           <span class="contact__pill">
@@ -188,7 +190,7 @@ const content = `
         <div class="contact__panel">
           <iframe
             class="contact__iframe"
-            src="https://cal.com/stigmatech/30min?embed=true&amp;layout=month_view&amp;theme=dark"
+            src="https://cal.com/stigmatech/30min?embed=true&amp;layout=month_view&amp;theme=light"
             title="Planifier une consultation de 30 minutes avec Stigma Technologies"
             loading="lazy"
             allow="camera; microphone; fullscreen"
