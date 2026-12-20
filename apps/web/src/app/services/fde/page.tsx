@@ -30,6 +30,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
+      inLanguage: "fr-CA",
       name: "Ingénierie IA Embarquée (Forward-Deployed Engineering · FDE) & Audit Opérationnel Gratuit",
       provider: {
         "@type": "Organization",
@@ -43,6 +44,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
+      inLanguage: "fr-CA",
       mainEntity: [
         {
           "@type": "Question",
@@ -88,6 +90,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      inLanguage: "fr-CA",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -415,7 +418,7 @@ const mainTopHtml = `
             <b>-15<small> h/s</small></b>
           </div>
           <div class="engine-metric" style="--delay:-1.4s">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00e5ff" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#9aa2ff" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             <span>Ventes &amp; Soumissions</span>
             <div class="engine-meter" aria-hidden="true"><i style="width:76%"></i></div>
             <b>-10<small> h/s</small></b>
@@ -427,7 +430,7 @@ const mainTopHtml = `
             <b>40<small> %</small></b>
           </div>
           <div class="engine-metric" style="--delay:-4.2s">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00e5ff" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#9aa2ff" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             <span>Achats &amp; Conformité</span>
             <div class="engine-meter" aria-hidden="true"><i style="width:72%"></i></div>
             <b>100<small> %</small></b>
