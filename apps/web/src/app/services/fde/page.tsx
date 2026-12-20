@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import Script from "next/script";
 import FdeRoiCalculator from "@/components/FdeRoiCalculator";
 
@@ -698,6 +699,7 @@ export default function Page() {
           style={{ display: "contents" }}
           dangerouslySetInnerHTML={{ __html: mainBottomHtml }}
         />
+        <GrantCapsule lang="fr" variant="ai" />
       </main>
 
       <div

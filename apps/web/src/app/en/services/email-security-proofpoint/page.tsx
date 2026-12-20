@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import { HeaderEn, FooterEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
@@ -130,6 +131,7 @@ export default function EmailSecurityProofpointEnPage() {
         style={{ display: "contents" }}
         dangerouslySetInnerHTML={{ __html: mainContent }}
       />
+      <GrantCapsule lang="en" variant="cyber" />
       <FooterEn />
     </>
   );

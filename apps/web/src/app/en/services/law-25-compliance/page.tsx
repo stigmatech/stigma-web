@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import { HeaderEn, FooterEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
@@ -148,6 +149,7 @@ export default function Law25ComplianceEnPage() {
         style={{ display: "contents" }}
         dangerouslySetInnerHTML={{ __html: mainContent }}
       />
+      <GrantCapsule lang="en" variant="compliance" />
       <FooterEn />
     </>
   );

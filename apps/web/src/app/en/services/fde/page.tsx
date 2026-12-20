@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import { HeaderEn, FooterEn } from "@/components/SiteChromeEn";
 import FdeRoiCalculator from "@/components/FdeRoiCalculator";
 
@@ -505,6 +506,7 @@ export default function FdeEnPage() {
         />
       </main>
 
+      <GrantCapsule lang="en" variant="ai" />
       <FooterEn />
     </>
   );

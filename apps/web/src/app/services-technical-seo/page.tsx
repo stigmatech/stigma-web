@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -222,7 +223,9 @@ export default function Page() {
       />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
         <link rel="stylesheet" href="/assets/css/technical-seo.css" />
-      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: (content.split("<footer class=\"site-footer\">")[0] ?? "") }} />
+      <GrantCapsule lang="fr" variant="cyber" />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: "<footer class=\"site-footer\">" + (content.split("<footer class=\"site-footer\">")[1] ?? "") }} />
       <Script src="/assets/js/main.js" strategy="afterInteractive" />
     </>
   );

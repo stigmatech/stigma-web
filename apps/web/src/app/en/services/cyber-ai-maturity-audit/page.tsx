@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import { HeaderEn, FooterEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
@@ -116,6 +117,7 @@ export default function CyberAiMaturityAuditEnPage() {
         style={{ display: "contents" }}
         dangerouslySetInnerHTML={{ __html: mainContent }}
       />
+      <GrantCapsule lang="en" variant="audit" />
       <FooterEn />
     </>
   );

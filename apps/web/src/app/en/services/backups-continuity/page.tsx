@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GrantCapsule from "@/components/GrantCapsule";
 import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
@@ -140,6 +141,7 @@ export default function BackupsContinuityEnPage() {
         style={{ display: "contents" }}
         dangerouslySetInnerHTML={{ __html: mainContent }}
       />
+      <GrantCapsule lang="en" variant="cloud" />
       <FooterEn />
     </>
   );
