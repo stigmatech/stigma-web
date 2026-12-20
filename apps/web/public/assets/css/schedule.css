@@ -1,15 +1,15 @@
-/* Page Rendez-vous (/rendez-vous) — Stigma Technologies */
+/* Page Rendez-vous (/rendez-vous & /en/schedule) — Stigma global design tokens */
 .contact {
-  color: #f6f6fa;
+  color: #edeef2;
   isolation: isolate;
-  padding: clamp(118px, 9.5vw, 154px) var(--pad-x) var(--sp-5);
+  padding: clamp(128px, 10vw, 168px) var(--pad-x) var(--sp-6);
   position: relative;
 }
 
 .contact__art {
   z-index: 0;
   background:
-    #020305 radial-gradient(65% 85% at 72% 38%, rgba(0, 4, 246, 0.34), rgba(8, 18, 190, 0.14) 48%, transparent 78%),
+    #020305 radial-gradient(60% 80% at 72% 38%, rgba(0, 4, 246, 0.34), rgba(8, 18, 190, 0.14) 48%, transparent 78%),
     url(../img/tex-hero.png) 50% / cover no-repeat;
   position: absolute;
   inset: 0;
@@ -19,7 +19,7 @@
 .contact__art::after {
   content: "";
   z-index: 1;
-  background: rgba(2, 3, 5, 0.56);
+  background: rgba(2, 3, 5, 0.58);
   position: absolute;
   inset: 0;
 }
@@ -27,19 +27,19 @@
 .contact__layout {
   z-index: 1;
   backdrop-filter: blur(16px);
-  background: rgba(10, 12, 27, 0.66);
-  border: 1px solid rgba(215, 220, 255, 0.22);
-  border-radius: 24px;
+  background: rgba(2, 3, 5, 0.72);
+  border: 1px solid rgba(154, 162, 255, 0.2);
+  border-radius: var(--radius);
   grid-template-rows: auto 1fr;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
   gap: 0 clamp(28px, 3.2vw, 52px);
-  max-width: 1530px;
+  max-width: 1480px;
   margin: auto;
-  padding: clamp(26px, 3.4vw, 52px);
+  padding: clamp(28px, 3.6vw, 52px);
   display: grid;
   position: relative;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.48);
 }
 
 .contact__intro {
@@ -54,38 +54,42 @@
 .contact__pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   margin-top: 22px;
-  padding: 6px 13px;
+  padding: 7px 15px;
   border-radius: 999px;
-  background: rgba(0, 4, 246, 0.24);
-  border: 1px solid rgba(154, 162, 255, 0.36);
-  color: #dbeafe;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  background: rgba(154, 162, 255, 0.12);
+  border: 1px solid rgba(154, 162, 255, 0.32);
+  color: #e6e9ff;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .contact__pill-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
 }
 
 .contact__title {
+  font-family: var(--font-title);
+  font-weight: 500;
   letter-spacing: -0.04em;
   text-wrap: balance;
-  max-width: 13ch;
+  max-width: 14ch;
   margin: 18px 0 18px;
-  font-size: clamp(36px, 4vw, 60px);
-  line-height: 1.04;
-  color: #ffffff;
+  font-size: clamp(36px, 4.1vw, 60px);
+  line-height: 1.05;
+  color: var(--white);
 }
 
 .contact__sub {
-  color: #d1d5e6;
+  font-family: var(--font-body);
+  color: rgba(237, 238, 242, 0.78);
   max-width: 47ch;
   font-size: clamp(15px, 1.18vw, 18px);
   line-height: 1.58;
@@ -95,30 +99,35 @@
 .contact__agenda {
   list-style: none;
   padding: 0;
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .contact__agenda li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: #e2e8f0;
+  gap: 11px;
+  font-size: 0.93rem;
+  line-height: 1.48;
+  color: rgba(237, 238, 242, 0.88);
+}
+
+.contact__agenda strong {
+  color: var(--white);
+  font-weight: 600;
 }
 
 .contact__agenda-check {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   margin-top: 1px;
   border-radius: 6px;
-  background: rgba(0, 4, 246, 0.38);
+  background: var(--blue);
   border: 1px solid rgba(154, 162, 255, 0.45);
-  color: #ffffff;
+  color: var(--white);
   display: grid;
   place-items: center;
   font-size: 0.72rem;
@@ -126,21 +135,26 @@
 }
 
 .contact__alternative {
-  margin-top: 22px;
-  font-size: 14px;
-  color: #b5bacb;
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: rgba(237, 238, 242, 0.65);
 }
 
 .contact__alternative a {
-  color: #c0c7ff;
+  color: #9aa2ff;
   text-underline-offset: 4px;
   white-space: nowrap;
   text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.contact__alternative a:hover {
+  color: var(--white);
 }
 
 .contact a:focus-visible {
   outline-offset: 4px;
-  outline: 2px solid #b7bfff;
+  outline: 2px solid #9aa2ff;
 }
 
 .contact__proof {
@@ -149,28 +163,32 @@
 }
 
 .contact__caption {
-  color: #b5bacb;
-  font-size: 13px;
+  font-family: var(--font-title);
+  color: rgba(237, 238, 242, 0.6);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   margin: 0;
 }
 
 .contact__logos {
-  margin: 12px 0 24px;
+  margin: 14px 0 26px;
   position: relative;
 }
 
 .contact__quote {
-  border-top: 1px solid rgba(220, 225, 255, 0.2);
+  border-top: 1px solid rgba(154, 162, 255, 0.2);
   max-width: 48ch;
   padding-top: 22px;
   margin: 0;
 }
 
 .contact__quote blockquote {
-  color: #e2e4ee;
-  font-size: 16px;
+  color: rgba(237, 238, 242, 0.88);
+  font-size: 1rem;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.58;
   margin: 0;
 }
 
@@ -178,14 +196,15 @@
   flex-direction: column;
   gap: 3px;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 0.84rem;
   display: flex;
-  color: #cbd5e1;
+  color: rgba(237, 238, 242, 0.65);
 }
 
 .contact__quote strong {
-  font-weight: 700;
-  color: #ffffff;
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--white);
 }
 
 body:has(.contact) .badge-pin {
@@ -193,14 +212,15 @@ body:has(.contact) .badge-pin {
 }
 
 .contact__panel {
-  background: #0c0e1c;
-  border: 1px solid rgba(215, 220, 255, 0.22);
-  border-radius: 16px;
+  background: #020305;
+  border: 1px solid rgba(154, 162, 255, 0.22);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
   grid-area: 1 / 2 / 3;
   min-width: 0;
   height: auto;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
 }
 
 .contact__iframe {
@@ -212,19 +232,24 @@ body:has(.contact) .badge-pin {
 }
 
 .contact__fallback {
-  margin: 18px auto 0;
-  max-width: 1530px;
+  margin: 20px auto 0;
+  max-width: 1480px;
   text-align: center;
-  font-size: 13.5px;
-  color: #b5bacb;
+  font-size: 0.85rem;
+  color: rgba(237, 238, 242, 0.68);
   position: relative;
   z-index: 1;
 }
 
 .contact__fallback a {
-  color: #c0c7ff;
+  color: #9aa2ff;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.contact__fallback a:hover {
+  color: var(--white);
 }
 
 .schedule-logos {
@@ -235,21 +260,22 @@ body:has(.contact) .badge-pin {
 
 .schedule-logos img {
   width: 100%;
-  height: 70px;
+  height: 68px;
   box-sizing: border-box;
   object-fit: contain;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(215, 220, 255, 0.14);
-  border-radius: 12px;
-  padding: 15px;
+  border: 1px solid rgba(154, 162, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 14px;
   filter: brightness(0) invert(1);
-  opacity: 0.9;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .schedule-logos img:hover {
   opacity: 1;
   border-color: rgba(154, 162, 255, 0.45);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 @media (width <= 991px) {
@@ -289,17 +315,17 @@ body:has(.contact) .badge-pin {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .schedule-logos img {
-    height: 64px;
-    padding: 13px;
+    height: 62px;
+    padding: 12px;
   }
 }
 
 @media (width <= 540px) {
   .contact {
-    padding: 104px 12px 28px;
+    padding: 108px 12px 32px;
   }
   .contact__layout {
-    border-radius: 18px;
+    border-radius: var(--radius);
     gap: 24px;
     padding: 22px 16px;
   }
@@ -315,7 +341,7 @@ body:has(.contact) .badge-pin {
     font-size: 15px;
   }
   .contact__panel {
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
   }
   .contact__iframe {
     height: 560px;
