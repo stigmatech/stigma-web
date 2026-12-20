@@ -20,9 +20,9 @@
   border-top: 3px solid var(--blue);
   border-radius: var(--radius);
   grid-template-rows: auto 1fr;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
   align-items: start;
-  gap: 0 clamp(28px, 3.6vw, 56px);
+  gap: 0 clamp(28px, 3.2vw, 48px);
   max-width: 1440px;
   margin: auto;
   padding: clamp(28px, 3.6vw, 52px);
@@ -246,8 +246,8 @@ body:has(.contact) .badge-pin {
 
 .contact__iframe {
   width: 100%;
-  height: 670px;
-  min-height: 650px;
+  height: 780px;
+  min-height: 760px;
   border: 0;
   display: block;
   background: var(--white);
@@ -286,18 +286,18 @@ body:has(.contact) .badge-pin {
   height: 66px;
   box-sizing: border-box;
   object-fit: contain;
-  background: var(--bg);
-  border: 1px solid rgba(32, 29, 29, 0.1);
+  background: var(--white);
+  border: 1px solid rgba(32, 29, 29, 0.12);
   border-radius: var(--radius-sm);
-  padding: 14px;
-  filter: brightness(0);
-  opacity: 0.78;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  padding: 13px;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .schedule-logos img:hover {
   opacity: 1;
   border-color: rgba(0, 4, 246, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 4, 246, 0.08);
 }
 
 @media (width <= 991px) {
