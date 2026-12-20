@@ -26,7 +26,8 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value:
+              'camera=(), microphone=(self "https://app.voicestack.pro"), geolocation=()',
           },
         ],
       },

@@ -6,6 +6,7 @@ import { resolveConsent } from "@c15t/nextjs/server";
 import ConsentControls from "@/components/ConsentControls";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import SanityAnnouncementBar from "@/components/SanityAnnouncementBar";
+import VoiceStackWidget from "@/components/VoiceStackWidget";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stigmatech.ca";
@@ -122,6 +123,7 @@ export default async function RootLayout({
           <SanityAnnouncementBar />
           <ConsentControls />
         </ConsentRoot>
+        <VoiceStackWidget />
       </body>
     </html>
   );
