@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy & Preferences | Stigma Technologies",
+  title: "Cookie Policy | Stigma Technologies",
   description:
-    "Manage your cookie and privacy consent preferences on stigmatech.ca in compliance with Quebec Law 25.",
+    "Learn how Stigma Technologies uses cookies on its website in compliance with privacy standards and Quebec's Law 25.",
   alternates: {
     canonical: "https://stigmatech.ca/en/cookies",
     languages: {
@@ -12,59 +12,113 @@ export const metadata: Metadata = {
       "en-CA": "https://stigmatech.ca/en/cookies",
     },
   },
+  openGraph: {
+    title: "Cookie Policy | Stigma Technologies",
+    description:
+      "Learn how Stigma Technologies uses cookies on its website in compliance with privacy standards and Quebec's Law 25.",
+    url: "https://stigmatech.ca/en/cookies",
+    locale: "en_CA",
+    type: "website",
+  },
 };
 
 export default function CookiesEnPage() {
   return (
     <>
       <link rel="stylesheet" href="/assets/css/legal.css" />
-      <HeaderEn />
+      <HeaderEn activePath="/en/cookies" />
 
-      <main id="main" className="legal-page">
-        <div className="container legal-page__inner">
-          <span className="label">Transparency &amp; Consent · Law 25</span>
-          <h1>Cookie Policy</h1>
-          <p className="legal-page__updated">
-            Last updated: December 2026 · Stigma Technologies Inc.
-          </p>
+      <main id="main">
+        <header className="legalhead">
+          <div className="container">
+            <span className="label">Legal &amp; Cookies</span>
+            <h1 className="legalhead__title">Cookie Policy</h1>
+            <p className="legalhead__updated">Last updated: November 18, 2026</p>
+          </div>
+        </header>
 
-          <section>
-            <h2>1. What Cookies We Use</h2>
-            <p>
-              Under Quebec Law 25 (Privacy by Default, Sec. 9.1), non-essential
-              cookies and tracking technologies remain disabled unless you
-              explicitly opt in.
-            </p>
-            <ul>
-              <li>
-                <strong>Essential cookies (Always active):</strong> Required for
-                session security, Cloudflare Turnstile anti-spam verification,
-                and saving your consent choice.
-              </li>
-            </ul>
-          </section>
+        <section className="section legal">
+          <div className="container">
+            <div className="prose">
+              <p>
+                This policy explains how{" "}
+                <strong>Stigma Technologies Inc.</strong> uses cookies and
+                similar technologies on its website{" "}
+                <strong>stigmatech.ca</strong>, in compliance with{" "}
+                <strong>Quebec&apos;s Law 25</strong>.
+              </p>
 
-          <section>
-            <h2>2. Manage or Withdraw Consent Anytime</h2>
-            <p>
-              You can review or update your cookie preferences at any time using
-              the button below or via the &ldquo;Cookie preferences&rdquo; link
-              in the footer.
-            </p>
-            <p style={{ marginTop: "1rem" }}>
-              <button
-                type="button"
-                className="btn btn--blue"
-                data-open-consent
-              >
-                <span className="btn__label">Open cookie preferences</span>
-              </button>
-            </p>
-          </section>
-        </div>
+              <h2>What Is a Browser Cookie?</h2>
+              <p>
+                A cookie is a small text file stored on your device while you
+                browse. Some cookies are strictly necessary for the technical
+                operation of the website, while others help measure audience
+                traffic or improve your browsing experience.
+              </p>
+
+              <h2>Our Commitments Under Law 25</h2>
+              <p>
+                In Quebec, Law 25 requires non-essential cookies to be disabled
+                by default:
+              </p>
+              <ul>
+                <li>
+                  <strong>Strictly necessary cookies:</strong> Essential for
+                  remembering your steps in the contact form or ensuring session
+                  security. They do not require prior consent because the site
+                  could not function without them.
+                </li>
+                <li>
+                  <strong>Audience measurement cookies (Google Analytics):</strong>{" "}
+                  Only activated{" "}
+                  <strong>
+                    if you click &ldquo;Accept all&rdquo; or enable them in your
+                    preferences
+                  </strong>
+                  .
+                </li>
+                <li>
+                  <strong>Advertising cookies (LinkedIn):</strong> Disabled by
+                  default, and enabled only with your explicit consent.
+                </li>
+              </ul>
+
+              <h2>Update Your Preferences at Any Time</h2>
+              <p>
+                You can review your choices at any time by clicking the button
+                below or the &ldquo;Cookie preferences&rdquo; link in the footer
+                of every page on the site:
+              </p>
+              <p>
+                <button
+                  type="button"
+                  className="btn btn--blue btn--sm"
+                  data-open-consent
+                >
+                  Update my cookie preferences
+                </button>
+              </p>
+
+              <h2>Questions or Contact</h2>
+              <p>
+                For any questions regarding this policy or your personal data,
+                contact our Privacy Officer at{" "}
+                <a href="mailto:confidentialite@stigmatech.ca">
+                  confidentialite@stigmatech.ca
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <FooterEn />
+      <FooterEn
+        closerTitle="Accelerate your IT and protect your data today."
+        closerCopy="Talk to our certified experts in Montreal. We will assess your technology maturity and guide you toward the right solutions and available government grants."
+        closerCtaLabel="Book an appointment"
+        closerCtaHref="/en/contact"
+      />
     </>
   );
 }

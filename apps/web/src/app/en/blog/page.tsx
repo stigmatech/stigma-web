@@ -6,9 +6,9 @@ import { getAllBlogPosts } from "@/sanity/lib/fetchPosts";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "IT, Cybersecurity, Law 25 & AI Blog | Stigma Technologies",
+  title: "IT Strategy & Blog | Stigma Technologies",
   description:
-    "Operational playbooks, Law 25 compliance guides, AI agent architecture, and Scale AI / ESSOR grant insights for Quebec and Canadian SMBs.",
+    "Analysis, practical guides, and insights on managed IT services, Zero-Trust cybersecurity, Quebec Law 25 compliance, and AI agent deployment.",
   alternates: {
     canonical: "https://stigmatech.ca/en/blog",
     languages: {
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Blog | Stigma Technologies",
+    title: "IT Strategy & Blog | Stigma Technologies",
     description:
-      "Practical insights on Managed IT, Zero-Trust security, Law 25, and applied AI.",
+      "Analysis, practical guides, and insights on managed IT services, Zero-Trust cybersecurity, Quebec Law 25 compliance, and AI agent deployment.",
     url: "https://stigmatech.ca/en/blog",
     locale: "en_CA",
     type: "website",
@@ -36,18 +36,20 @@ export default async function BlogEnPage() {
       <HeaderEn activePath="/en/blog" />
 
       <main id="main">
-        <section className="blog-hero">
-          <div className="container blog-hero__inner">
-            <span className="label">Stigma Journal</span>
-            <h1>
-              IT, Cybersecurity &amp; Applied AI <span>Insights</span>.
+        <header className="bloghead">
+          <div className="hero__grain" aria-hidden="true" />
+          <div className="container bloghead__inner">
+            <span className="label">IT Strategy &amp; Blog</span>
+            <h1 className="bloghead__title">
+              Insights, Cybersecurity &amp; AI Agents<span>.</span>
             </h1>
-            <p className="blog-hero__sub">
-              Field notes, Law 25 checklists, and architecture playbooks from
-              our Montreal Managed Intelligence engineers.
+            <p className="bloghead__sub">
+              Practical guides, cloud architecture field notes, Law 25
+              compliance, and concrete strategies to accelerate your operations
+              in Quebec.
             </p>
           </div>
-        </section>
+        </header>
 
         <BlogIndexClient posts={posts} lang="en" />
       </main>

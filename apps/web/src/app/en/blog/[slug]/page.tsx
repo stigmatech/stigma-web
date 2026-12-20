@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PortableText } from "@portabletext/react";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import type { PortableTextBlock } from "sanity";
 import {
   ArticleShareButtons,
   ArticleToc,
 } from "@/app/blog/[slug]/ArticleShareAndTocClient";
 import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
+import { urlFor } from "@/sanity/lib/client";
 import {
   formatDateByLang,
   getAllBlogPosts,
@@ -15,63 +17,327 @@ import {
 
 export const revalidate = 60;
 
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function extractBlockText(block: unknown): string {
+  if (!block || typeof block !== "object" || !("children" in block)) return "";
+  const children = (block as { children?: unknown }).children;
+  if (!Array.isArray(children)) return "";
+  return children
+    .map((child: unknown) =>
+      typeof child === "object" && child !== null && "text" in child
+        ? String((child as { text?: string }).text || "")
+        : ""
+    )
+    .join("");
+}
+
+function extractToc(body?: PortableTextBlock[]) {
+  if (!Array.isArray(body)) return [];
+  return body
+    .filter(
+      (b) =>
+        b._type === "block" && (b.style === "h2" || b.style === "h3")
+    )
+    .map((b) => {
+      const text = extractBlockText(b).trim();
+      return {
+        id: slugifyHeading(text),
+        text,
+        depth: b.style === "h3" ? "3" : "2",
+      };
+    })
+    .filter((item) => item.text.length > 0);
+}
+
+const portableTextComponents: PortableTextComponents = {
+  block: {
+    h2: ({ children, value }) => {
+      const id = slugifyHeading(extractBlockText(value));
+      return <h2 id={id}>{children}</h2>;
+    },
+    h3: ({ children, value }) => {
+      const id = slugifyHeading(extractBlockText(value));
+      return <h3 id={id}>{children}</h3>;
+    },
+    blockquote: ({ children }) => <blockquote>{children}</blockquote>,
+  },
+  types: {
+    image: ({ value }) => {
+      const imageUrl = urlFor(value)?.width(1400).auto("format").url();
+      if (!imageUrl) return null;
+      return (
+        <figure className="fig">
+          <img
+            src={imageUrl}
+            alt={value?.alt || ""}
+            loading="lazy"
+            style={{ width: "100%", height: "auto", borderRadius: 10 }}
+          />
+          {value?.caption && <figcaption>{value.caption}</figcaption>}
+        </figure>
+      );
+    },
+    callout: ({
+      value,
+    }: {
+      value?: { tone?: string; title?: string; text?: string };
+    }) => {
+      if (!value?.title && !value?.text) return null;
+      const tone =
+        value.tone === "tip" || value.tone === "warning" ? value.tone : "info";
+      return (
+        <aside className={`post-callout post-callout--${tone}`}>
+          {value.title && (
+            <p className="post-callout__title">{value.title}</p>
+          )}
+          {value.text && <p className="post-callout__text">{value.text}</p>}
+        </aside>
+      );
+    },
+    dataTable: ({
+      value,
+    }: {
+      value?: {
+        caption?: string;
+        headers?: string[];
+        rows?: Array<{ _key?: string; cells?: string[] }>;
+      };
+    }) => {
+      if (!Array.isArray(value?.headers) || value.headers.length === 0)
+        return null;
+      const rows = Array.isArray(value.rows) ? value.rows : [];
+      return (
+        <div className="post-table-wrap">
+          <table className="post-table">
+            {value.caption && <caption>{value.caption}</caption>}
+            <thead>
+              <tr>
+                {value.headers.map((header, idx) => (
+                  <th key={`${header}-${idx}`} scope="col">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIdx) => (
+                <tr key={row._key || `row-${rowIdx}`}>
+                  {(row.cells || []).map((cell, cellIdx) => (
+                    <td key={`cell-${rowIdx}-${cellIdx}`}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    },
+    statHighlight: ({
+      value,
+    }: {
+      value?: {
+        items?: Array<{ _key?: string; value?: string; label?: string }>;
+      };
+    }) => {
+      const items = Array.isArray(value?.items) ? value.items : [];
+      if (items.length === 0) return null;
+      return (
+        <div className="post-stats">
+          {items.map((item, idx) => (
+            <div key={item._key || `stat-${idx}`} className="post-stats__card">
+              <span className="post-stats__value">{item.value}</span>
+              <span className="post-stats__label">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      );
+    },
+  },
+  marks: {
+    link: ({ children, value }) => {
+      const href = value?.href || "#";
+      const isExternal = href.startsWith("http");
+      return (
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
 export async function generateStaticParams() {
   const { posts } = await getAllBlogPosts("en");
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug, "en");
-  if (!post) return {};
+  if (!post) {
+    return { title: "Article not found | Stigma Technologies" };
+  }
+
+  const canonical = `https://stigmatech.ca/en/blog/${post.slug}`;
 
   return {
-    title: post.seoTitle || `${post.title} | Stigma Technologies Blog`,
+    title: post.seoTitle || `${post.title} | Stigma Technologies`,
     description: post.seoDescription || post.excerpt,
     alternates: {
-      canonical: `https://stigmatech.ca/en/blog/${slug}`,
+      canonical,
+      languages: {
+        "fr-CA": `https://stigmatech.ca/blog/${post.slug}`,
+        "en-CA": canonical,
+      },
     },
     openGraph: {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.excerpt,
-      url: `https://stigmatech.ca/en/blog/${slug}`,
+      url: canonical,
       locale: "en_CA",
       type: "article",
+      publishedTime: post.publishedAt,
       images: post.coverUrl ? [{ url: post.coverUrl }] : undefined,
     },
   };
 }
 
-export default async function BlogPostEnPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogPostEnPage({ params }: PageProps) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug, "en");
-  if (!post) notFound();
 
-  const related = await getRelatedBlogPosts(slug, "en");
-  const canonicalUrl = `https://stigmatech.ca/en/blog/${post.slug}`;
+  if (!post) {
+    notFound();
+  }
 
-  const tocItems = [
-    ...(post.keyTakeaways?.length
-      ? [{ id: "key-takeaways", text: "Key Takeaways", depth: "h2" }]
-      : []),
-    { id: "overview", text: "Executive Overview", depth: "h2" },
-    ...(post.faq?.length
-      ? [{ id: "faq", text: "Frequently Asked Questions", depth: "h2" }]
-      : []),
+  const relatedPosts = await getRelatedBlogPosts(slug, "en");
+  const showToc = post.showToc !== false;
+  const toc = showToc ? extractToc(post.body) : [];
+  const articleUrl = `https://stigmatech.ca/en/blog/${post.slug}`;
+
+  const defaultQuickLinks = [
+    ...(toc[0] ? [{ label: "Read the essentials", href: `#${toc[0].id}` }] : []),
+    { label: "Schedule a consultation (30 min)", href: "/en/schedule" },
+    { label: "Free Law 25 Diagnostic", href: "/en/law-25-diagnostic" },
   ];
+  const quickLinks =
+    Array.isArray(post.quickLinks) && post.quickLinks.length > 0
+      ? post.quickLinks
+      : defaultQuickLinks;
+
+  const takeaways = Array.isArray(post.keyTakeaways)
+    ? post.keyTakeaways.filter((item) => Boolean(item && item.trim()))
+    : [];
+
+  const faqItems = Array.isArray(post.faq)
+    ? post.faq.filter((item) => item?.question && item?.answer)
+    : [];
+
+  const ctaConfig = {
+    kicker: post.cta?.kicker || "Stigma Technologies Advisory · Montreal",
+    title: post.cta?.title || "Ready to move from theory to execution?",
+    description:
+      post.cta?.description ||
+      "Spend 30 minutes with a senior advisor in Montreal to assess your IT priorities, Law 25 compliance, or eligibility for AI grants (Scale AI, ESSOR).",
+    primaryLabel: post.cta?.primaryLabel || "Book a meeting (30 min)",
+    primaryHref: post.cta?.primaryHref || "/en/schedule",
+    secondaryLabel:
+      post.cta?.secondaryLabel ||
+      "Explore the Free FDE Operational Audit →",
+    secondaryHref: post.cta?.secondaryHref || "/en/services/fde",
+  };
+
+  const jsonLdGraph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.publishedAt,
+      image: post.coverUrl,
+      author: {
+        "@type": "Person",
+        name: post.authorName || "Stigma Technologies Team",
+        jobTitle: post.authorRole || "Managed Intelligence Provider",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Stigma Technologies",
+        url: "https://stigmatech.ca",
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://stigmatech.ca/en",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blog",
+          item: "https://stigmatech.ca/en/blog",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: articleUrl,
+        },
+      ],
+    },
+  ];
+
+  if (faqItems.length > 0) {
+    jsonLdGraph.push({
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": jsonLdGraph,
+  };
 
   return (
     <>
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/blog.css" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <HeaderEn activePath="/en/blog" />
 
       <main id="main">
@@ -91,6 +357,13 @@ export default async function BlogPostEnPage({
               </p>
               <h1 className="posthead__title">{post.title}</h1>
               <p className="posthead__summary">{post.excerpt}</p>
+              <nav className="posthead__links" aria-label="Article shortcuts">
+                {quickLinks.map((link, idx) => (
+                  <a key={`${link.href}-${idx}`} href={link.href}>
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </nav>
             </div>
             <div
               className={
@@ -123,127 +396,195 @@ export default async function BlogPostEnPage({
                 <span>{post.readTime}</span>
               </div>
             )}
+            <div className="post__meta-row post__meta-row--author">
+              <span className="post__meta-label">Author</span>
+              <div className="post__author">
+                {post.authorImageUrl ? (
+                  <img
+                    className="post__author-img"
+                    src={post.authorImageUrl}
+                    alt={post.authorName || "Stigma Technologies"}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                  />
+                ) : (
+                  <img
+                    className="post__author-img"
+                    src="/assets/img/mark-white.svg"
+                    alt="Stigma Technologies"
+                    width={40}
+                    height={40}
+                    style={{ padding: "8px" }}
+                  />
+                )}
+                <div className="post__author-text">
+                  <span>{post.authorName || "Stigma Technologies Team"}</span>
+                  <span className="post__author-role">
+                    {post.authorRole || "Managed Intelligence Provider"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
             <ArticleShareButtons
-              url={canonicalUrl}
+              url={articleUrl}
               title={post.title}
               lang="en"
             />
-            {post.showToc !== false && (
-              <ArticleToc items={tocItems} lang="en" />
-            )}
+            <ArticleToc items={toc} lang="en" />
           </aside>
 
           <article className="post__body">
-            {post.keyTakeaways && post.keyTakeaways.length > 0 && (
-              <section id="key-takeaways" className="post__takeaways">
-                <h2>Key Takeaways</h2>
-                <ul>
-                  {post.keyTakeaways.map((item, idx) => (
-                    <li key={idx}>{item}</li>
+            {/* Collapsible table of contents on mobile */}
+            {toc.length > 0 && (
+              <details className="toc-panel">
+                <summary>In this article</summary>
+                <nav
+                  className="toc-list"
+                  aria-label="Mobile table of contents"
+                >
+                  {toc.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className="toc-link"
+                      data-toc-depth={item.depth}
+                    >
+                      <span>{item.text}</span>
+                    </a>
                   ))}
-                </ul>
-              </section>
+                </nav>
+              </details>
             )}
 
-            <section id="overview">
-              <h2>Executive Overview</h2>
-              {Array.isArray(post.body) && post.body.length > 0 ? (
-                <PortableText value={post.body} />
-              ) : (
-                <>
-                  <p>{post.excerpt}</p>
-                  <p>
-                    At Stigma Technologies, we help Quebec and Canadian
-                    organizations move from fragmented IT tools to a unified
-                    Managed Intelligence architecture combining 24/7 support,
-                    Zero-Trust cybersecurity, Law 25 governance, and 30-day
-                    applied AI workflows.
-                  </p>
-                </>
+            <div className="prose">
+              {takeaways.length > 0 && (
+                <aside
+                  className="post-takeaways"
+                  aria-label="Key Takeaways"
+                >
+                  <span className="post-takeaways__label">Key Takeaways</span>
+                  <ul className="post-takeaways__list">
+                    {takeaways.map((point, idx) => (
+                      <li key={`takeaway-${idx}`}>{point}</li>
+                    ))}
+                  </ul>
+                </aside>
               )}
-            </section>
 
-            {post.faq && post.faq.length > 0 && (
-              <section id="faq" style={{ marginTop: "2.5rem" }}>
-                <h2>Frequently Asked Questions</h2>
-                <div className="faq__list">
-                  {post.faq.map((f, idx) => (
-                    <details key={idx} className="faq__item" open={idx === 0}>
-                      <summary>{f.question}</summary>
-                      <p>{f.answer}</p>
+              {post.body && post.body.length > 0 ? (
+                <PortableText
+                  value={post.body}
+                  components={portableTextComponents}
+                />
+              ) : (
+                <p>{post.excerpt}</p>
+              )}
+            </div>
+
+            {faqItems.length > 0 && (
+              <section
+                className="post-faq"
+                aria-label="Frequently Asked Questions"
+              >
+                <span className="post-faq__label">
+                  Frequently Asked Questions
+                </span>
+                <h2 className="post-faq__title">
+                  Quick answers on this topic
+                </h2>
+                <div className="post-faq__list">
+                  {faqItems.map((item, idx) => (
+                    <details
+                      key={`faq-${idx}`}
+                      className="post-faq__item"
+                      open={idx === 0}
+                    >
+                      <summary>{item.question}</summary>
+                      <p className="post-faq__answer">{item.answer}</p>
                     </details>
                   ))}
                 </div>
               </section>
             )}
 
-            <section className="post__cta" style={{ marginTop: "2.5rem" }}>
-              <span className="label">
-                {post.cta?.kicker || "Next Step"}
-              </span>
-              <h3>
-                {post.cta?.title || "Book a 30-minute architecture & ROI review"}
-              </h3>
-              <p>
-                {post.cta?.description ||
-                  "Speak directly with a Stigma Technologies senior engineer in Montreal."}
-              </p>
-              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                <a
-                  className="btn btn--blue"
-                  href={post.cta?.primaryHref || "/en/schedule"}
-                >
-                  <span className="btn__label">
-                    {post.cta?.primaryLabel || "Book 30 min"}
+            <div className="post-cta">
+              <span className="post-cta__kicker">{ctaConfig.kicker}</span>
+              <h2>{ctaConfig.title}</h2>
+              <p>{ctaConfig.description}</p>
+              <div className="post-cta__actions">
+                <a className="btn btn--blue" href={ctaConfig.primaryHref}>
+                  <span className="btn__label">{ctaConfig.primaryLabel}</span>
+                  <span className="btn__arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M8 7h9v9" />
+                    </svg>
                   </span>
                 </a>
-                <a
-                  className="btn btn--white"
-                  href={post.cta?.secondaryHref || "/en/law-25-diagnostic"}
-                >
-                  <span className="btn__label">
-                    {post.cta?.secondaryLabel || "Free Law 25 Diagnostic"}
-                  </span>
-                </a>
+                {ctaConfig.secondaryLabel && ctaConfig.secondaryHref && (
+                  <a
+                    className="post-cta__secondary"
+                    href={ctaConfig.secondaryHref}
+                  >
+                    {ctaConfig.secondaryLabel}
+                  </a>
+                )}
               </div>
-            </section>
+            </div>
           </article>
         </div>
 
-        {related.length > 0 && (
-          <section className="section recent">
+        {relatedPosts.length > 0 && (
+          <section className="section">
             <div className="container">
-              <div className="recent__head">
-                <h2 className="recent__title">Related articles</h2>
+              <div className="related__head">
+                <div>
+                  <span className="label related__label">Continue reading</span>
+                  <h2 className="related__title">Recommended articles</h2>
+                </div>
+                <a className="btn btn--ghost btn--sm" href="/en/blog">
+                  All articles →
+                </a>
               </div>
-              <ul className="recent__grid">
-                {related.map((rel) => (
-                  <li key={rel._id} className="filter-list__item">
-                    <a className="post-card" href={rel.href}>
-                      <div className="post-card__media">
-                        <img
-                          className="post-card__img"
-                          src={rel.coverUrl}
-                          alt={rel.coverAlt}
-                          width={1600}
-                          height={1067}
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="post-card__meta">
-                        <span className="post-card__tag">
-                          {rel.categoryTitle}
-                        </span>
-                        <span className="post-card__date">
-                          {formatDateByLang(rel.publishedAt, "en")}
-                        </span>
-                      </div>
-                      <h3 className="post-card__title">{rel.title}</h3>
-                      <p className="post-card__desc">{rel.excerpt}</p>
-                    </a>
-                  </li>
+              <div className="related__grid">
+                {relatedPosts.map((rel) => (
+                  <a key={rel._id} className="post-card" href={rel.href}>
+                    <div
+                      className={`post-card__media${
+                        rel.applyBlueDither ? " stigma-blue-dither" : ""
+                      }`}
+                    >
+                      <img
+                        className="post-card__img"
+                        src={rel.coverUrl}
+                        alt={rel.coverAlt}
+                        width={1600}
+                        height={1067}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="post-card__meta">
+                      <span className="post-card__tag" data-tag={rel.filterKey}>
+                        {rel.categoryTitle}
+                      </span>
+                      <span className="post-card__date">
+                        {formatDateByLang(rel.publishedAt, "en")}
+                      </span>
+                    </div>
+                    <h3 className="post-card__title">{rel.title}</h3>
+                    <p className="post-card__desc">{rel.excerpt}</p>
+                  </a>
                 ))}
-              </ul>
+              </div>
             </div>
           </section>
         )}

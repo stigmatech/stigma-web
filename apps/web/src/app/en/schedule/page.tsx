@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
 
 export const metadata: Metadata = {
-  title: "Book a 30-Minute Consultation | Stigma Technologies",
-  description:
-    "Schedule a 30-minute discovery call directly with a senior IT, Law 25 cybersecurity, or AI engineer at Stigma Technologies in Montreal.",
+  title: "Book a Strategic IT & AI Consultation | Stigma Technologies",
+  description: "Book 30 minutes with a Stigma Technologies senior advisor in Montreal to assess your IT operations, your Law 25 compliance and your Scale AI grants.",
   alternates: {
     canonical: "https://stigmatech.ca/en/schedule",
     languages: {
@@ -13,124 +12,114 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Book a 30-Minute Consultation | Stigma Technologies",
-    description:
-      "Pick a live 30-minute slot with our Montreal IT, cybersecurity, and AI experts.",
+    title: "Book a Strategic IT & AI Consultation | Stigma Technologies",
+    description: "Book 30 minutes with a Stigma Technologies senior advisor in Montreal to assess your IT operations, your Law 25 compliance and your Scale AI grants.",
     url: "https://stigmatech.ca/en/schedule",
     locale: "en_CA",
     type: "website",
   },
 };
 
-export default function ScheduleEnPage() {
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Book a Strategic IT & AI Consultation — Stigma Technologies",
+      "url": "https://stigmatech.ca/en/schedule",
+      "inLanguage": "en-CA",
+      "description": "Book a 30-minute consultation with a Stigma Technologies senior advisor in Montreal."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stigmatech.ca/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Schedule (30 min)",
+          "item": "https://stigmatech.ca/en/schedule"
+        }
+      ]
+    }
+  ]
+};
+
+const content = `
+  <main id="main">
+    <section class="contact">
+      <div class="contact__art" aria-hidden="true"></div>
+      <div class="contact__layout">
+        <div class="contact__intro">
+          <div class="hero__badge">
+            <a class="badge-link" href="/en/method" aria-label="Discover the Managed Intelligence Provider (MIP) model">
+              <img class="badge" src="/assets/img/badge-enterprise-blue.svg" alt="Stigma Technologies — Managed Intelligence Provider" width="225" height="33">
+            </a>
+          </div>
+          <span class="contact__pill">
+            <span class="contact__pill-dot" aria-hidden="true"></span>
+            Video call · 30 min · Free &amp; no obligation
+          </span>
+          <h1 class="contact__title">Book a strategic consultation.</h1>
+          <p class="contact__sub">Speak directly with a Stigma Technologies senior advisor in Montreal:</p>
+          <ul class="contact__agenda">
+            <li><span class="contact__agenda-check" aria-hidden="true">✓</span><span><strong>IT &amp; Law 25 status review</strong>: spot your priority risks and critical gaps.</span></li>
+            <li><span class="contact__agenda-check" aria-hidden="true">✓</span><span><strong>Quick AI wins (FDE)</strong>: identify the processes you can automate in 30 days.</span></li>
+            <li><span class="contact__agenda-check" aria-hidden="true">✓</span><span><strong>Scale AI &amp; ESSOR grants</strong>: estimate your funding of up to 85%.</span></li>
+          </ul>
+          <p class="contact__alternative">Prefer to write, or to take stock on your own? <a href="/en/contact">Quick form <span aria-hidden="true">↗</span></a> · <a href="/en/law-25-diagnostic">Law 25 Diagnostic <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="contact__proof">
+          <p class="contact__caption">Certified technology partners &amp; recognized expertise</p>
+          <div class="contact__logos">
+            <div class="schedule-logos">
+              <img src="/assets/img/partners/Microsoft.png" alt="Microsoft Cloud &amp; Azure" loading="lazy">
+              <img src="/assets/img/partners/sentinelOne.png" alt="SentinelOne EDR/XDR" loading="lazy">
+              <img src="/assets/img/partners/fortinet.svg" alt="Fortinet Cybersecurity" loading="lazy">
+              <img src="/assets/img/partners/openai.svg" alt="OpenAI &amp; AI" loading="lazy">
+            </div>
+          </div>
+          <figure class="contact__quote">
+            <blockquote>“Stigma transformed our IT management: with Stigma Sentinel and their MIP model, our incidents dropped by 80% and our Law 25 compliance went through without any friction.”</blockquote>
+            <figcaption><strong>Marc-André Tremblay</strong><span>VP Operations &amp; Systems</span></figcaption>
+          </figure>
+        </div>
+        <div class="contact__panel">
+          <iframe
+            class="contact__iframe"
+            src="https://cal.com/stigmatech/30min?embed=true&amp;layout=month_view&amp;theme=dark"
+            title="Book a 30-minute consultation with Stigma Technologies"
+            loading="lazy"
+            allow="camera; microphone; fullscreen"
+          ></iframe>
+        </div>
+      </div>
+      <p class="contact__fallback">Calendar not showing? <a href="https://cal.com/stigmatech/30min" target="_blank" rel="noopener noreferrer">Open the calendar in a new tab ↗</a> · <a href="/en/contact">Send a quick message ↗</a> · Direct line: <a href="tel:+18449784462">+1 (844) 978-4462</a></p>
+    </section>
+  </main>
+`;
+
+export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/schedule.css" />
-      <HeaderEn />
-
-      <main id="main">
-        <section className="svc-hero">
-          <div className="svc-hero__tex" aria-hidden="true" />
-          <div className="container svc-hero__inner">
-            <span className="label">30-Minute Discovery Call · Montreal, QC</span>
-            <h1 className="svc-hero__title">
-              Pick your time slot <span>live</span>.
-            </h1>
-            <p className="svc-hero__sub">
-              Thirty focused minutes with a Stigma Technologies senior advisor
-              to review your Managed IT, Law 25 compliance, SentinelOne
-              security, or 30-day FDE AI priorities.
-            </p>
-            <div className="sch-hero__pills">
-              <span className="sch-hero__pill">
-                <span className="sch-hero__dot" aria-hidden="true" />
-                Instant confirmation · Video or phone
-              </span>
-              <span className="sch-hero__pill">No-obligation assessment</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="sch" aria-label="Online calendar booking">
-          <div className="container sch__grid">
-            <aside className="sch__aside">
-              <div className="sch__card">
-                <span className="sch__kicker">What we cover in 30 min</span>
-                <ul className="sch__agenda">
-                  <li>
-                    <strong>01 · Current IT &amp; Risk Snapshot</strong>
-                    <span>
-                      Review of your Microsoft 365, backups, endpoints, and
-                      current pain points.
-                    </span>
-                  </li>
-                  <li>
-                    <strong>02 · Law 25 &amp; Cyber Insurance Check</strong>
-                    <span>
-                      Fast verification of encryption, MFA, incident register,
-                      and insurer expectations.
-                    </span>
-                  </li>
-                  <li>
-                    <strong>03 · AI &amp; Grant Opportunities</strong>
-                    <span>
-                      Identify high-ROI workflows and Scale AI / ESSOR funding
-                      eligibility.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="sch__card">
-                <span className="sch__kicker">Prefer to write or call?</span>
-                <p className="sch__alt-copy">
-                  Our Montreal team answers direct calls 24/7 for urgent IT or
-                  cybersecurity matters.
-                </p>
-                <div className="sch__alt-links">
-                  <a href="tel:+18449784462">+1 (844) 978-4462</a>
-                  <a href="mailto:bonjour@stigmatech.ca">
-                    bonjour@stigmatech.ca
-                  </a>
-                  <a href="/en/contact">Open quick contact form →</a>
-                </div>
-              </div>
-            </aside>
-
-            <div className="sch__frame-wrap">
-              <div className="sch__frame-head">
-                <div>
-                  <h2>Select a date and time</h2>
-                  <p>
-                    Eastern Time (Montreal) · Calendar invite sent automatically
-                  </p>
-                </div>
-                <a
-                  className="sch__ext-link"
-                  href="https://cal.com/stigmatech/30min"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open in a new tab ↗
-                </a>
-              </div>
-              <iframe
-                className="sch__iframe"
-                src="https://cal.com/stigmatech/30min?embed=true&layout=month_view&theme=light"
-                title="Book a 30-minute consultation with Stigma Technologies"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-      </main>
-
+      <HeaderEn activePath="/en/schedule" />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />
       <FooterEn
-        closerTitle="Want to benchmark your Law 25 readiness first?"
-        closerCopy="Complete our 16-point self-assessment in 3 minutes and bring your score to our call."
-        closerCtaLabel="Free Law 25 Diagnostic"
-        closerCtaHref="/en/law-25-diagnostic"
+        closerTitle="Accelerate your IT and protect your data today."
+        closerCopy="Talk to our certified experts in Montreal. We will analyze your technology maturity and guide you to the most advantageous solutions and grants."
+        closerCtaLabel="Get in touch"
+        closerCtaHref="/en/contact"
       />
     </>
   );

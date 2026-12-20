@@ -4,7 +4,7 @@ import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
 export const metadata: Metadata = {
   title: "Privacy Policy (Law 25) | Stigma Technologies",
   description:
-    "Stigma Technologies Inc. privacy policy compliant with Quebec Law 25 and PIPEDA. Contact our Privacy Officer and exercise your rights.",
+    "Personal information protection and privacy policy of Stigma Technologies Inc., compliant with Quebec's Law 25 requirements.",
   alternates: {
     canonical: "https://stigmatech.ca/en/privacy",
     languages: {
@@ -12,81 +12,213 @@ export const metadata: Metadata = {
       "en-CA": "https://stigmatech.ca/en/privacy",
     },
   },
+  openGraph: {
+    title: "Privacy Policy (Law 25) | Stigma Technologies",
+    description:
+      "Personal information protection and privacy policy of Stigma Technologies Inc., compliant with Quebec's Law 25 requirements.",
+    url: "https://stigmatech.ca/en/privacy",
+    locale: "en_CA",
+    type: "website",
+  },
 };
 
 export default function PrivacyEnPage() {
   return (
     <>
       <link rel="stylesheet" href="/assets/css/legal.css" />
-      <HeaderEn />
+      <HeaderEn activePath="/en/privacy" />
 
-      <main id="main" className="legal-page">
-        <div className="container legal-page__inner">
-          <span className="label">Law 25 &amp; PIPEDA Governance</span>
-          <h1>Privacy Policy</h1>
-          <p className="legal-page__updated">
-            Last updated: December 2026 · Stigma Technologies Inc. (Montreal,
-            QC, Canada)
-          </p>
+      <main id="main">
+        <header className="legalhead">
+          <div className="container">
+            <span className="label">Legal &amp; Compliance</span>
+            <h1 className="legalhead__title">Privacy Policy (Law 25)</h1>
+            <p className="legalhead__updated">Last updated: November 18, 2026</p>
+          </div>
+        </header>
 
-          <section>
-            <h2>1. Privacy Officer (Law 25)</h2>
-            <p>
-              In accordance with Quebec&apos;s Act Respecting the Protection of
-              Personal Information in the Private Sector (Law 25), Stigma
-              Technologies Inc. has designated a Privacy Officer responsible for
-              personal data governance:
-            </p>
-            <ul>
-              <li>
-                <strong>Email:</strong>{" "}
+        <section className="section legal">
+          <div className="container">
+            <div className="prose">
+              <p>
+                This Privacy Policy sets out the practices of{" "}
+                <strong>Stigma Technologies Inc.</strong> regarding the
+                collection, use, disclosure, and retention of personal
+                information collected through the website{" "}
+                <strong>stigmatech.ca</strong>, in compliance with{" "}
+                <strong>
+                  Quebec&apos;s Act Respecting the Protection of Personal
+                  Information in the Private Sector (Law 25)
+                </strong>{" "}
+                and applicable federal laws (PIPEDA).
+              </p>
+
+              <h2>1. Privacy Officer</h2>
+              <p>
+                Stigma Technologies Inc. is a company incorporated in Quebec,
+                with its head office in Montreal, QC, Canada. We act as the
+                controller responsible for the personal information we collect.
+              </p>
+              <p>
+                For any questions, access or rectification requests, or
+                complaints regarding your personal data, you may contact our
+                Privacy Officer at:
+              </p>
+              <ul>
+                <li>
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:confidentialite@stigmatech.ca">
+                    confidentialite@stigmatech.ca
+                  </a>
+                </li>
+                <li>
+                  <strong>Phone:</strong> +1 (844) 978-4462
+                </li>
+                <li>
+                  <strong>Address:</strong> Stigma Technologies Inc., Montreal,
+                  QC, Canada
+                </li>
+              </ul>
+
+              <h2>2. Personal Information We Collect</h2>
+              <p>
+                We limit the collection of personal information to what is
+                strictly necessary to respond to your requests for services,
+                assessments, or technical support:
+              </p>
+              <ul>
+                <li>
+                  <strong>Assessment / Contact Form:</strong> Full name, work
+                  email, company name, organization size, industry, website URL,
+                  and a brief description of your IT needs.
+                </li>
+                <li>
+                  <strong>Direct Correspondence:</strong> The content of your
+                  emails or phone conversations when you communicate with our
+                  team.
+                </li>
+                <li>
+                  <strong>Technical Browsing Data:</strong> Anonymized IP
+                  address, browser type, operating system, and pages visited
+                  (through our anonymous audience measurement or Google
+                  Analytics if consented).
+                </li>
+              </ul>
+
+              <h2>3. Purposes for Using Your Information</h2>
+              <p>Your personal information is collected and used to:</p>
+              <ul>
+                <li>
+                  Analyze your needs and provide a tailored IT, cybersecurity,
+                  or AI service proposal;
+                </li>
+                <li>
+                  Assess your eligibility for grant programs (Scale AI, ESSOR,
+                  CDAP);
+                </li>
+                <li>
+                  Manage and fulfill our managed IT service contracts and
+                  service level agreements (SLAs);
+                </li>
+                <li>
+                  Ensure security, resilience, and fraud prevention across our
+                  platforms;
+                </li>
+                <li>
+                  Comply with our legal and regulatory obligations applicable in
+                  Quebec.
+                </li>
+              </ul>
+
+              <h2>4. Consent and Browser Cookies</h2>
+              <p>
+                In compliance with Law 25, non-essential cookies (Google
+                Analytics audience measurement, LinkedIn campaigns) are{" "}
+                <strong>disabled by default</strong>. They are only activated if
+                you explicitly provide your consent through our cookie banner.
+              </p>
+              <p>
+                You may update or withdraw your consent at any time by clicking
+                the <strong>&ldquo;Cookie preferences&rdquo;</strong> link at
+                the bottom of every page on our website.
+              </p>
+
+              <h2>5. Hosting and Data Sovereignty</h2>
+              <p>
+                Stigma Technologies enforces a strict data sovereignty
+                principle. Our hosting environments and immutable backups are
+                located in highly secure data centers in{" "}
+                <strong>Canada</strong> (including Microsoft Azure Canada
+                Central and Canada East regions).
+              </p>
+              <p>
+                When we rely on certified technology sub-processors (Microsoft,
+                SentinelOne, Acronis, Veeam, Proofpoint), we ensure strict
+                contractual confidentiality and data protection agreements are
+                in place.
+              </p>
+
+              <h2>6. Retention Period</h2>
+              <p>
+                We retain your personal information only for the period
+                reasonably necessary to fulfill the purposes for which it was
+                collected, or in accordance with applicable Canadian legal and
+                tax requirements.
+              </p>
+
+              <h2>7. Your Rights Under Law 25</h2>
+              <p>
+                With respect to your personal information, you have the
+                following rights:
+              </p>
+              <ul>
+                <li>
+                  <strong>Right of access:</strong> Obtain confirmation that we
+                  hold personal information about you and receive an
+                  intelligible copy of it;
+                </li>
+                <li>
+                  <strong>Right of rectification:</strong> Request the
+                  correction of any incomplete or inaccurate information;
+                </li>
+                <li>
+                  <strong>Right to erasure:</strong> Request the destruction of
+                  your information when its retention is no longer justified by
+                  law;
+                </li>
+                <li>
+                  <strong>Right to data portability:</strong> Receive the
+                  computerized personal information you provided to us in a
+                  structured, commonly used technological format;
+                </li>
+                <li>
+                  <strong>Right to withdraw consent:</strong> Withdraw your
+                  consent to the use or disclosure of your data at any time.
+                </li>
+              </ul>
+              <p>
+                To exercise any of these rights, write to{" "}
                 <a href="mailto:confidentialite@stigmatech.ca">
                   confidentialite@stigmatech.ca
                 </a>
-              </li>
-              <li>
-                <strong>Phone:</strong> +1 (844) 978-4462
-              </li>
-              <li>
-                <strong>Jurisdiction:</strong> Montreal, Quebec, Canada
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2>2. Information We Collect &amp; Purposes</h2>
-            <p>
-              We collect only the information strictly necessary to respond to
-              your requests (contact forms, 30-minute consultation bookings, Law
-              25 diagnostic reports, or FDE ROI audits): full name, work email,
-              company name, optional phone number, and project context.
-            </p>
-          </section>
-
-          <section>
-            <h2>3. Data Residency, Retention &amp; Security</h2>
-            <p>
-              Your data is never sold or rented. All communications and CRM
-              records are protected with encryption in transit and at rest,
-              multi-factor authentication, and role-based access controls.
-            </p>
-          </section>
-
-          <section>
-            <h2>4. Your Rights (Access, Correction, Portability, Withdrawal)</h2>
-            <p>
-              You may request access to, correction of, portability of, or
-              deletion of your personal information at any time by writing to{" "}
-              <a href="mailto:confidentialite@stigmatech.ca">
-                confidentialite@stigmatech.ca
-              </a>
-              . We respond within 30 calendar days.
-            </p>
-          </section>
-        </div>
+                . If you believe your rights have not been respected, you also
+                have the right to file a complaint with the{" "}
+                <strong>
+                  Commission d&apos;accès à l&apos;information du Québec (CAI)
+                </strong>{" "}
+                (cai.gouv.qc.ca).
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <FooterEn />
+      <FooterEn
+        closerTitle="Accelerate your IT and protect your data today."
+        closerCopy="Talk to our certified experts in Montreal. We will assess your technology maturity and guide you toward the right solutions and available government grants."
+        closerCtaLabel="Book an appointment"
+        closerCtaHref="/en/contact"
+      />
     </>
   );
 }

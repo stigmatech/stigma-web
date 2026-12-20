@@ -20,18 +20,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const study = await getCaseStudyBySlug(slug, "en");
-  if (!study) return {};
+  if (!study) {
+    return {
+      title: "Case study not found | Stigma Technologies",
+    };
+  }
 
   return {
-    title: `${study.title} | Stigma Technologies Case Study`,
+    title: `${study.title} | Stigma Technologies`,
     description: study.summary,
     alternates: {
-      canonical: `https://stigmatech.ca/en/case-studies/${slug}`,
+      canonical: `https://stigmatech.ca/en/case-studies/${study.slug}`,
+      languages: {
+        "fr-CA": `https://stigmatech.ca/etudes-de-cas/${study.slug}`,
+        "en-CA": `https://stigmatech.ca/en/case-studies/${study.slug}`,
+      },
     },
     openGraph: {
-      title: study.title,
+      title: `${study.title} | Stigma Technologies`,
       description: study.summary,
-      url: `https://stigmatech.ca/en/case-studies/${slug}`,
+      url: `https://stigmatech.ca/en/case-studies/${study.slug}`,
       locale: "en_CA",
       type: "article",
       images: study.coverUrl ? [{ url: study.coverUrl }] : undefined,
@@ -45,139 +53,239 @@ export default async function CaseStudyEnDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = await getCaseStudyBySlug(slug, "en");
-  if (!study) notFound();
+  const all = await getAllCaseStudies("en");
+  const idx = all.findIndex((item) => item.slug === slug);
+  const cs = idx !== -1 ? all[idx]! : await getCaseStudyBySlug(slug, "en");
+  if (!cs) notFound();
+
+  const prev =
+    idx !== -1 && all.length > 1
+      ? all[(idx - 1 + all.length) % all.length]
+      : undefined;
+  const next =
+    idx !== -1 && all.length > 1 ? all[(idx + 1) % all.length] : undefined;
 
   return (
     <>
-      <link rel="stylesheet" href="/assets/css/service-support.css" />
       <HeaderEn activePath="/en/case-studies" />
 
       <main id="main">
-        <section className="svc-hero">
-          <div className="svc-hero__tex" aria-hidden="true" />
-          <div className="container svc-hero__inner">
-            <span className="label">
-              Case Study · {study.industry}
-            </span>
-            <h1 className="svc-hero__title">{study.title}</h1>
-            <p className="svc-hero__sub">
-              <strong>{study.clientName}</strong> — {study.summary}
-            </p>
+        <section className="cs-hero">
+          <div className="container cs-hero__grid">
+            <div className="cs-hero__lead">
+              <span className="label">Case Study · {cs.industry}</span>
+              <span className="cs-hero__client">{cs.clientName}</span>
+              <h1 className="cs-hero__title">{cs.title}</h1>
+              <aside className="side-card">
+                <div className="side-card__top">
+                  <h2 className="side-card__heading">Our Role</h2>
+                  <span
+                    className="icon-chip icon-chip--muted"
+                    style={{ width: "44px", height: "44px" }}
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                </div>
+                <p className="side-card__text">{cs.summary}</p>
+              </aside>
+            </div>
+            <figure className="cs-hero__media">
+              <img
+                className="case-visual"
+                src={cs.coverUrl}
+                alt={cs.title}
+                width={1440}
+                height={1008}
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption>
+                {cs.clientName} · {cs.industry}.
+                <span className="cs-credit">
+                  Deployed by Stigma Technologies (Montreal, QC).
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="page-brief">
-          <div className="container">
-            {study.coverUrl && (
-              <div style={{ marginBottom: "2.5rem", borderRadius: "16px", overflow: "hidden" }}>
-                <img
-                  src={study.coverUrl}
-                  alt={study.title}
-                  width={1440}
-                  height={1008}
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                />
+        {cs.challenge && (
+          <section className="challenge">
+            <div className="container challenge__grid">
+              <div>
+                <span className="label">The Challenge</span>
+                <h2 className="challenge__title">
+                  Initial context &amp; operational stakes.
+                </h2>
               </div>
-            )}
+              <div className="challenge__text">
+                <p>{cs.challenge}</p>
+              </div>
+            </div>
+          </section>
+        )}
 
-            {study.metrics.length > 0 && (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-                  gap: "1.25rem",
-                  marginBottom: "2.5rem",
-                }}
-              >
-                {study.metrics.map((m, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      padding: "1.25rem 1.5rem",
-                      borderRadius: "12px",
-                      background: "#f8fafc",
-                      border: "1px solid #e2e8f0",
-                    }}
-                  >
-                    <strong
-                      style={{
-                        display: "block",
-                        fontSize: "1.75rem",
-                        color: "#0004f6",
-                      }}
+        {cs.solution && (
+          <section className="solution section">
+            <div className="container solution__grid">
+              <div className="solution__lead">
+                <span className="label">The Solution</span>
+                <h2 className="solution__title">
+                  The Stigma approach delivered.
+                </h2>
+              </div>
+              <div className="solution__cards">
+                <article className="sol-card">
+                  <div className="sol-card__top">
+                    <h3 className="sol-card__heading">
+                      MIP Architecture &amp; Execution
+                    </h3>
+                    <span
+                      className="icon-chip icon-chip--muted"
+                      style={{ width: "44px", height: "44px" }}
+                      aria-hidden="true"
                     >
-                      {m.value}
-                    </strong>
-                    <span style={{ fontSize: "0.9rem", color: "#475569" }}>
-                      {m.label}
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                      </svg>
                     </span>
                   </div>
-                ))}
+                  <p className="sol-card__text">{cs.solution}</p>
+                </article>
+                {cs.quote && (
+                  <article className="sol-card">
+                    <div className="sol-card__top">
+                      <h3 className="sol-card__heading">Client Testimonial</h3>
+                      <span
+                        className="icon-chip icon-chip--muted"
+                        style={{ width: "44px", height: "44px" }}
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                      </span>
+                    </div>
+                    <p className="sol-card__text">
+                      &ldquo;{cs.quote}&rdquo;
+                      {cs.quoteAuthor ? ` — ${cs.quoteAuthor}` : ""}
+                    </p>
+                  </article>
+                )}
               </div>
-            )}
+            </div>
+          </section>
+        )}
 
-            <div className="evo__grid">
-              {study.challenge && (
-                <article className="evo__card">
-                  <span className="evo__num">01</span>
-                  <h3>The Challenge</h3>
-                  <p>{study.challenge}</p>
+        <section className="outcome">
+          <div className="container">
+            <div className="outcome__head">
+              <span className="label label--on-dark">The Results</span>
+              <h2 className="outcome__title">Measured impact in production.</h2>
+            </div>
+            <div className="outcome__grid">
+              {cs.metrics.map((m, i) => (
+                <article key={i} className="out-card">
+                  <div className="out-card__top">
+                    <h3 className="out-card__heading">{m.value}</h3>
+                    <span
+                      className="icon-chip icon-chip--muted"
+                      style={{ width: "44px", height: "44px" }}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M20 20H4V4" />
+                        <path d="M4 16.5L12 9L15 12L19.5 7.5" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p className="out-card__text">{m.label}</p>
                 </article>
-              )}
-              {study.solution && (
-                <article className="evo__card">
-                  <span className="evo__num">02</span>
-                  <h3>Stigma Solution</h3>
-                  <p>{study.solution}</p>
-                </article>
-              )}
-              {study.results && (
-                <article className="evo__card">
-                  <span className="evo__num">03</span>
-                  <h3>Measured Results</h3>
-                  <p>{study.results}</p>
+              ))}
+              {cs.results && (
+                <article className="out-card">
+                  <div className="out-card__top">
+                    <h3 className="out-card__heading">Operational Summary</h3>
+                    <span
+                      className="icon-chip icon-chip--muted"
+                      style={{ width: "44px", height: "44px" }}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p className="out-card__text">{cs.results}</p>
                 </article>
               )}
             </div>
-
-            {study.quote && (
-              <blockquote
-                style={{
-                  marginTop: "2.5rem",
-                  padding: "2rem",
-                  borderRadius: "16px",
-                  background: "#0c1b2a",
-                  color: "#ffffff",
-                }}
-              >
-                <p style={{ fontSize: "1.2rem", lineHeight: 1.5, margin: 0 }}>
-                  &ldquo;{study.quote}&rdquo;
-                </p>
-                {study.quoteAuthor && (
-                  <footer
-                    style={{
-                      marginTop: "0.85rem",
-                      fontSize: "0.92rem",
-                      color: "#94a3b8",
-                    }}
-                  >
-                    — {study.quoteAuthor}
-                  </footer>
-                )}
-              </blockquote>
-            )}
-
-            <p style={{ marginTop: "2rem" }}>
-              <a
-                href="/en/case-studies"
-                style={{ fontWeight: 700, color: "#0004f6" }}
-              >
-                ← Back to all case studies
-              </a>
-            </p>
           </div>
         </section>
+
+        {all.length > 1 && prev && next && (
+          <nav className="case-pager" aria-label="Case study navigation">
+            <div className="container case-pager__inner">
+              <a
+                className="case-pager__link case-pager__link--prev"
+                href={`/en/case-studies/${prev.slug}`}
+              >
+                <span className="case-pager__eyebrow">
+                  ← Previous case study
+                </span>
+                <span className="case-pager__title">{prev.title}</span>
+              </a>
+              <a
+                className="case-pager__link case-pager__link--next"
+                href={`/en/case-studies/${next.slug}`}
+              >
+                <span className="case-pager__eyebrow">Next case study →</span>
+                <span className="case-pager__title">{next.title}</span>
+              </a>
+            </div>
+          </nav>
+        )}
       </main>
 
       <FooterEn />
