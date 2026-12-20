@@ -569,12 +569,14 @@ export function FooterEn({
                   <a href="/en/services/ai-agents">AI Agents Deployment</a>
                 </li>
                 <li>
-                  <a href="/en/services/scale-ai-essor-grants">
+                  <a href="/en/method">
                     MIP Model (Managed Intelligence)
                   </a>
                 </li>
                 <li>
-                  <a href="/en/resources">Scale AI &amp; ESSOR Grants</a>
+                  <a href="/en/services/scale-ai-essor-grants">
+                    Scale AI &amp; ESSOR Grants
+                  </a>
                 </li>
               </ul>
             </nav>
