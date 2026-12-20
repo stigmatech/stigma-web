@@ -65,10 +65,10 @@ export default async function HomeEnPage() {
                   aria-label="Discover Stigma Technologies' Managed Intelligence Provider (MIP) model"
                 >
                   <img
-                    src="/assets/img/badge-enterprise-blue.svg"
+                    src="/assets/img/badge-enterprise.svg"
                     alt="Stigma Technologies — Managed Intelligence Provider (MIP)"
-                    width="221"
-                    height="29"
+                    width="225"
+                    height="33"
                   />
                 </a>
               </div>

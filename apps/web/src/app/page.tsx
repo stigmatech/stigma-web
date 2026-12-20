@@ -280,10 +280,10 @@ export default async function HomePage() {
                   aria-label="Découvrir le modèle Managed Intelligence Provider (MIP) de Stigma Technologies"
                 >
                   <img
-                    src="/assets/img/badge-enterprise-blue.svg"
+                    src="/assets/img/badge-enterprise.svg"
                     alt="Stigma Technologies — Managed Intelligence Provider (MIP)"
-                    width="221"
-                    height="29"
+                    width="225"
+                    height="33"
                   />
                 </a>
               </div>
