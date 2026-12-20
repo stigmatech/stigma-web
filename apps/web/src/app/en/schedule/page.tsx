@@ -32,6 +32,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      "inLanguage": "en-CA",
       "itemListElement": [
         {
           "@type": "ListItem",
