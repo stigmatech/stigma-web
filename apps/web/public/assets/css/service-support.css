@@ -87,7 +87,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
    Stigma Technologies — Brand coherence for Stigma Assist console (.ds)
    Replaces legacy Webflow dark-grey / purple / muted-green palette
    ========================================================================== */
-.build__stage{border-radius:16px;overflow:hidden;border:1px solid rgba(11,16,38,.08);box-shadow:0 28px 64px -32px rgba(0,4,246,.22);background:#070b1e}
+.build__stage{background:transparent;border:0;box-shadow:none;overflow:visible}
 .ds{
   --wb:var(--blue,#0004f6);
   --p0:#070b1e;
