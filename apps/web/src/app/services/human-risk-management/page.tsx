@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "Réduisez le risque cyber humain grâce au programme automatisé Human Risk Management de Stigma Technologies : score de risque individuel, micro-formations adaptatives, simulations d’hameçonnage, surveillance Dark Web et politiques signées conformes à la Loi 25.",
   alternates: {
     canonical: "https://stigmatech.ca/services/human-risk-management",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/services/human-risk-management",
+      "en-CA": "https://stigmatech.ca/en/services/human-risk-management",
+    },
   },
   openGraph: {
     title:
@@ -669,8 +673,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
