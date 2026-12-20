@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "Écrivez-nous en 45 secondes ou réservez directement une rencontre de 30 minutes avec nos experts TI, cybersécurité Loi 25 et IA à Montréal. Ligne directe : +1 (844) 978-4462.",
   alternates: {
     canonical: "https://stigmatech.ca/contact",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/contact",
+      "en-CA": "https://stigmatech.ca/en/contact",
+    },
   },
   openGraph: {
     title: "Nous joindre | Stigma Technologies",
@@ -305,8 +309,8 @@ export default function GetInTouchPage() {
               <ul>
                 <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
                 <li><a href="/services/agents-ia">Déploiement d&apos;agents IA</a></li>
-                <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-                <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Secteurs d'activité">

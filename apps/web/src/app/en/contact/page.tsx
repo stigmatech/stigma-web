@@ -23,9 +23,35 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      name: "Contact Us — Stigma Technologies",
+      url: "https://stigmatech.ca/en/contact",
+      inLanguage: "en-CA",
+      description:
+        "Contact Stigma Technologies in Montreal via quick message, live 30-minute online booking, or direct 24/7 phone line.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      inLanguage: "en-CA",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://stigmatech.ca/en" },
+        { "@type": "ListItem", position: 2, name: "Contact Us", item: "https://stigmatech.ca/en/contact" },
+      ],
+    },
+  ],
+};
+
 export default function ContactEnPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <HeaderEn activePath="/en/contact" />
 
