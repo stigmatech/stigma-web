@@ -552,7 +552,20 @@ export default async function BlogPostEnPage({ params }: PageProps) {
                   <h2 className="related__title">Recommended articles</h2>
                 </div>
                 <a className="btn btn--ghost btn--sm" href="/en/blog">
-                  All articles →
+                  <span className="btn__label">All articles</span>
+                  <span className="btn__arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M8 7h9v9" />
+                    </svg>
+                  </span>
                 </a>
               </div>
               <div className="related__grid">

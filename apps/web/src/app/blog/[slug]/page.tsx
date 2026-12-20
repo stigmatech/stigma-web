@@ -18,6 +18,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const revalidate = 60;
+
 function slugifyHeading(text: string): string {
   return text
     .toLowerCase()
@@ -191,7 +193,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: post.seoTitle || `${post.title} | Stigma Technologies`,
     description: post.seoDescription || post.excerpt,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: {
+        "fr-CA": canonical,
+        "en-CA": "https://stigmatech.ca/en/blog",
+      },
+    },
     openGraph: {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.excerpt,
@@ -356,8 +364,8 @@ const footerHtml = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -555,7 +563,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               className={
                 post.applyBlueDither ? "stigma-blue-dither" : undefined
               }
-              style={{ borderRadius: "var(--radius)" }}
+              style={{ borderRadius: "var(--radius)", lineHeight: 0 }}
             >
               <img
                 className="posthead__cover"
@@ -730,7 +738,20 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   <h2 className="related__title">Articles recommandés</h2>
                 </div>
                 <a className="btn btn--ghost btn--sm" href="/blog">
-                  Tous les articles →
+                  <span className="btn__label">Tous les articles</span>
+                  <span className="btn__arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M8 7h9v9" />
+                    </svg>
+                  </span>
                 </a>
               </div>
               <div className="related__grid">
