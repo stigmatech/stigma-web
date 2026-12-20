@@ -406,3 +406,149 @@
     display: none;
   }
 }
+
+/* Mini cards (SLA & Scope sections) — same Stigma Assist visual language */
+.sac-mini {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #0c1333 0%, #070b1e 65%, #050816 100%);
+  border: 1px solid rgba(148, 163, 255, 0.2);
+  box-shadow:
+    0 26px 56px -28px rgba(0, 4, 246, 0.34),
+    0 10px 24px -14px rgba(7, 11, 30, 0.55);
+  color: #e8ecff;
+  font-family: var(--font-body, "PP Frama Text", -apple-system, BlinkMacSystemFont, sans-serif);
+  overflow: hidden;
+  text-align: left;
+  width: 100%;
+}
+
+.sac-mini::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 110px;
+  background: radial-gradient(70% 100% at 85% 0%, rgba(155, 255, 96, 0.14), transparent 70%),
+    radial-gradient(60% 100% at 10% 0%, rgba(0, 4, 246, 0.32), transparent 70%);
+  pointer-events: none;
+}
+
+.sac-mini__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(148, 163, 255, 0.14);
+  background: rgba(13, 19, 48, 0.72);
+}
+
+.sac-mini__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sac-mini__tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #070b1e;
+  background: var(--lime, #9bff60);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sac-mini__tag--blue {
+  color: #ffffff;
+  background: var(--blue, #0004f6);
+}
+
+.sac-mini__body {
+  position: relative;
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.sac-mini__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 255, 0.12);
+}
+
+.sac-mini__row-info strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sac-mini__row-info span {
+  display: block;
+  font-size: 0.72rem;
+  color: #95a3d8;
+  margin-top: 2px;
+}
+
+.sac-mini__metric {
+  font-family: var(--font-title, "PP Frama", sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lime, #9bff60);
+  white-space: nowrap;
+}
+
+.sac-mini__metric--blue {
+  color: #b7c2ff;
+}
+
+.sac-mini__toggle {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--blue, #0004f6);
+  border: 1px solid rgba(155, 255, 96, 0.35);
+  flex-shrink: 0;
+}
+
+.sac-mini__toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--lime, #9bff60);
+}
+
+.sac-mini__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 18px;
+  border-top: 1px solid rgba(148, 163, 255, 0.12);
+  background: rgba(0, 4, 246, 0.16);
+  font-size: 0.74rem;
+  color: #c8d2ff;
+}
+
+.sac-mini__foot strong {
+  color: var(--lime, #9bff60);
+  font-weight: 600;
+}
