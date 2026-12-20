@@ -24,22 +24,102 @@ export const metadata: Metadata = {
 
 const breadcrumbLd = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  inLanguage: "en-CA",
-  itemListElement: [
+  "@graph": [
     {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://stigmatech.ca/en",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stigmatech.ca/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Immutable Backups & Business Continuity",
+          "item": "https://stigmatech.ca/en/services/backups-continuity"
+        }
+      ]
     },
     {
-      "@type": "ListItem",
-      position: 2,
-      name: "Immutable Backups & Business Continuity",
-      item: "https://stigmatech.ca/en/services/backups-continuity",
+      "@type": "Service",
+      "name": "Immutable Backups & Business Continuity",
+      "serviceType": "Immutable 3-2-1-1-0 backups and disaster recovery",
+      "inLanguage": "en-CA",
+      "provider": {
+        "@type": "Organization",
+        "name": "Stigma Technologies",
+        "url": "https://stigmatech.ca"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Quebec"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        }
+      ],
+      "url": "https://stigmatech.ca/en/services/backups-continuity",
+      "description": "Immutable 3-2-1-1-0 backup architecture (Veeam & Acronis) hosted in Canada, Microsoft 365 protection, and tested disaster recovery."
     },
-  ],
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en-CA",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an immutable backup and why is it essential against ransomware?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An immutable backup uses logical WORM (Write Once, Read Many) locking that prevents any modification, deletion, or encryption of backup files for a defined retention period—even if administrator credentials are compromised. If ransomware strikes your primary network, your backup copies remain 100% intact and ready to restore without ever paying a ransom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is our backed-up data hosted?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All of your off-site backups and failover environments are hosted exclusively in sovereign data centers located in Canada (Montreal and Toronto), certified SOC 2 Type II and ISO 27001. This Canadian residency ensures full compliance with Quebec Law 25 governance requirements and Canadian industry regulations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between RPO and RTO, and how do you guarantee them?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RPO (Recovery Point Objective) defines the maximum amount of data an organization can afford to lose (for example, 15 minutes or 4 hours of activity), while RTO (Recovery Time Objective) is the maximum time allowed to bring systems back online after an incident. We guarantee both through tailored replication schedules, pre-configured failover infrastructure, and timed monthly restoration tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we really need to back up Microsoft 365 with Veeam or Acronis?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Microsoft operates under a shared responsibility model: Microsoft guarantees the uptime of its cloud infrastructure, but the protection and long-term retention of your data (Exchange emails, SharePoint files, OneDrive, and Teams data) remain your responsibility. An independent, immutable backup protects against accidental deletions, insider threats, and ransomware attacks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do your monthly restoration tests work?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In addition to daily automated block-level integrity checks, our specialists mount your servers and databases in an isolated sandbox network every month. We verify operating system boot, line-of-business application consistency, and actual recovery time, then deliver a documented compliance report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens during a major disaster or cyberattack?+",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As soon as a critical alert is triggered, our response team activates your DRP Runbook. Working alongside our cybersecurity team, we isolate affected systems, boot clean servers from immutable copies in our Canadian failover cloud, restore secure access for your employees, and orchestrate failback once your primary environment is sanitized."
+          }
+        }
+      ]
+    }
+  ]
 };
 
 const mainContent = `
