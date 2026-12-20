@@ -23,11 +23,50 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Free Quebec Law 25 Diagnostic — Stigma Technologies",
+      url: "https://stigmatech.ca/en/law-25-diagnostic",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "en-CA",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "CAD",
+      },
+      provider: {
+        "@type": "Organization",
+        name: "Stigma Technologies",
+        url: "https://stigmatech.ca",
+      },
+      description:
+        "Free interactive self-assessment tool for Quebec Law 25 compliance across 4 pillars and 16 key criteria.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      inLanguage: "en-CA",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://stigmatech.ca/en" },
+        { "@type": "ListItem", position: 2, name: "Law 25 Compliance", item: "https://stigmatech.ca/en/services/law-25-compliance" },
+        { "@type": "ListItem", position: 3, name: "Law 25 Diagnostic", item: "https://stigmatech.ca/en/law-25-diagnostic" },
+      ],
+    },
+  ],
+};
+
 export default function Law25DiagnosticEnPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
-      <HeaderEn />
+      <HeaderEn activePath="/en/law-25-diagnostic" />
 
       <main id="main">
         <section className="svc-hero">

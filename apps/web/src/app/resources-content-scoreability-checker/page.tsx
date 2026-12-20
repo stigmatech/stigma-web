@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://stigmatech.ca/diagnostic-loi-25",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/diagnostic-loi-25",
+      "en-CA": "https://stigmatech.ca/en/law-25-diagnostic",
+    },
   },
 };
 
@@ -221,8 +225,8 @@ const footerHtml = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
