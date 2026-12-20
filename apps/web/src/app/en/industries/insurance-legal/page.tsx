@@ -253,12 +253,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">How do you guarantee compliance with professional secrecy?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Our architectures follow a Zero-Trust model: encryption of data at rest and in transit with keys managed by your organization, strict file segmentation, and binding confidentiality agreements with all our technical personnel.</p>
@@ -266,12 +266,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">What happens if an employee clicks a malicious phishing link?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Our multi-layered security responds instantly: Proofpoint blocks the malicious page through browser isolation. If an active payload attempts to execute, SentinelOne isolates the endpoint from the local network in under 3 seconds to prevent any spread.</p>
@@ -279,12 +279,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Could artificial intelligence tools compromise our client data?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>No, because we never rely on open consumer AI services. We deploy private, containerized models inside your own Azure Canada cloud environment, with a strict policy guaranteeing no client data is ever used to retrain models.</p>
@@ -292,12 +292,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Do you provide support for remote or traveling employees?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Yes. Our solutions protect workstations wherever they are—in court, at the office, or at home—through Zero-Trust VPNs, conditional access controls, and 24/7 technical support to resolve any issue without delay.</p>
@@ -313,6 +313,10 @@ const content = `
 export default function InsuranceLegalEnPage() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Insurance & Legal\", \"item\": \"https://stigmatech.ca/en/industries/insurance-legal\"}]}, {\"@type\": \"Service\", \"name\": \"Insurance & Legal\", \"serviceType\": \"Managed IT, confidentiality, and Human Risk Management for insurance and law firms\", \"inLanguage\": \"en-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Quebec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/en/industries/insurance-legal\", \"description\": \"Sensitive data protection, Human Risk Management (HRM), and Law 25 readiness for insurers, brokerages, and law firms.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"en-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you guarantee compliance with professional secrecy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our architectures follow a Zero-Trust model: encryption of data at rest and in transit with keys managed by your organization, strict file segmentation, and binding confidentiality agreements with all our technical personnel.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if an employee clicks a malicious phishing link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our multi-layered security responds instantly: Proofpoint blocks the malicious page through browser isolation. If an active payload attempts to execute, SentinelOne isolates the endpoint from the local network in under 3 seconds to prevent any spread.\"}}, {\"@type\": \"Question\", \"name\": \"Could artificial intelligence tools compromise our client data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No, because we never rely on open consumer AI services. We deploy private, containerized models inside your own Azure Canada cloud environment, with a strict policy guaranteeing no client data is ever used to retrain models.\"}}, {\"@type\": \"Question\", \"name\": \"Do you provide support for remote or traveling employees?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Our solutions protect workstations wherever they are\u2014in court, at the office, or at home\u2014through Zero-Trust VPNs, conditional access controls, and 24/7 technical support to resolve any issue without delay.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <HeaderEn activePath="/en/industries/insurance-legal" />

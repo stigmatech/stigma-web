@@ -7,12 +7,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Distribution, Chaîne d’approvisionnement & Logistique | Stigma Technologies',
     description: 'Supervision TI 24/7, segmentation réseau OT/IT, continuité d’affaires et agents IA prédictifs pour distributeurs, grossistes et centres logistiques au Québec.',
-    url: 'https://stigmatech.ca/industries-crypto-digital-assets',
+    url: "https://stigmatech.ca/secteurs/distribution-logistique",
     locale: 'fr_CA',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://stigmatech.ca/industries-crypto-digital-assets',
+    canonical: "https://stigmatech.ca/secteurs/distribution-logistique",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/secteurs/distribution-logistique",
+      "en-CA": "https://stigmatech.ca/en/industries/distribution-logistics",
+    },
   },
 };
 
@@ -352,12 +356,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Comment gérez-vous le soutien technique pour les quarts de nuit et fins de semaine ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Notre centre de services opère 24/7/365. En cas de blocage sur un serveur WMS, une imprimante d'étiquettes ou un commutateur réseau au milieu de la nuit, notre équipe d'astreinte intervient immédiatement pour débloquer la production.</p>
@@ -365,12 +369,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Pouvez-vous résoudre les problèmes d'interférences Wi-Fi dans de grands entrepôts ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Oui. Les structures métalliques et les rayonnages denses créent de fortes réflexions d'ondes. Nous réalisons une étude de site prédictive et active pour déployer des antennes directionnelles industrielles adaptées à chaque configuration d'allée.</p>
@@ -378,12 +382,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Comment Scale AI finance-t-il les projets logistiques au Québec ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Scale AI est le pôle canadien mondial d'innovation en IA pour la chaîne d'approvisionnement. Il rembourse jusqu'à 50% des dépenses admissibles pour l'adoption de l'IA (et jusqu'à 85% en combinaison avec les programmes provinciaux ESSOR et PCAN).</p>
@@ -391,12 +395,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Que faire si notre connexion Internet principale est coupée par des travaux de voirie ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Nous configurons systématiquement un double lien WAN (fibre optique + secours cellulaire LTE/5G géré ou liaison satellite d'entreprise). Le basculement s'effectue en une fraction de seconde sans déconnecter vos sessions en cours.</p>
@@ -453,8 +457,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -497,6 +501,10 @@ const content = `
 export default function Page() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://stigmatech.ca/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Distribution & Logistique\", \"item\": \"https://stigmatech.ca/secteurs/distribution-logistique\"}]}, {\"@type\": \"Service\", \"name\": \"Distribution & Logistique\", \"serviceType\": \"R\u00e9seautique r\u00e9siliente, continuit\u00e9 ERP et automatisation IA pour la distribution et logistique\", \"inLanguage\": \"fr-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Qu\u00e9bec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/secteurs/distribution-logistique\", \"description\": \"Connectivit\u00e9 d\u2019entrep\u00f4t haute disponibilit\u00e9, continuit\u00e9 des affaires et agents IA admissibles \u00e0 Scale AI pour distributeurs et transporteurs.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"fr-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment g\u00e9rez-vous le soutien technique pour les quarts de nuit et fins de semaine ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notre centre de services op\u00e8re 24/7/365. En cas de blocage sur un serveur WMS, une imprimante d'\u00e9tiquettes ou un commutateur r\u00e9seau au milieu de la nuit, notre \u00e9quipe d'astreinte intervient imm\u00e9diatement pour d\u00e9bloquer la production.\"}}, {\"@type\": \"Question\", \"name\": \"Pouvez-vous r\u00e9soudre les probl\u00e8mes d'interf\u00e9rences Wi-Fi dans de grands entrep\u00f4ts ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les structures m\u00e9talliques et les rayonnages denses cr\u00e9ent de fortes r\u00e9flexions d'ondes. Nous r\u00e9alisons une \u00e9tude de site pr\u00e9dictive et active pour d\u00e9ployer des antennes directionnelles industrielles adapt\u00e9es \u00e0 chaque configuration d'all\u00e9e.\"}}, {\"@type\": \"Question\", \"name\": \"Comment Scale AI finance-t-il les projets logistiques au Qu\u00e9bec ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Scale AI est le p\u00f4le canadien mondial d'innovation en IA pour la cha\u00eene d'approvisionnement. Il rembourse jusqu'\u00e0 50% des d\u00e9penses admissibles pour l'adoption de l'IA (et jusqu'\u00e0 85% en combinaison avec les programmes provinciaux ESSOR et PCAN).\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si notre connexion Internet principale est coup\u00e9e par des travaux de voirie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nous configurons syst\u00e9matiquement un double lien WAN (fibre optique + secours cellulaire LTE/5G g\u00e9r\u00e9 ou liaison satellite d'entreprise). Le basculement s'effectue en une fraction de seconde sans d\u00e9connecter vos sessions en cours.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />

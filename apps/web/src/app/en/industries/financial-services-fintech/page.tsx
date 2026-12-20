@@ -287,12 +287,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">How does Stigma Technologies ensure Quebec Law 25 compliance?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>We implement a complete framework: rigorous inventory of personal information held, Privacy Impact Assessments (PIAs), automated security incident register, data retention and secure destruction policies, and ongoing support for your Privacy Officer.</p>
@@ -300,12 +300,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Does our financial data remain strictly hosted in Canada?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Absolutely. We configure your cloud environments exclusively in Canadian data centers (Azure Canada Central in Toronto and Azure Canada East in Quebec City). Your data never crosses borders and stays shielded from foreign extraterritorial laws.</p>
@@ -313,12 +313,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Which grants apply to our technology projects?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Quebec financial institutions, accounting firms, and fintechs can access the Scale AI program (funding up to 50% of eligible costs), Investissement Québec’s ESSOR program (digitization and productivity stream), as well as provincial tax credits for advanced technology integration.</p>
@@ -326,12 +326,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">How fast is your response time during an emergency or incident?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Through our Stigma Sentinel platform and Montreal-based IT analyst team, critical alerts are handled in under 15 minutes. In addition, 80% of system anomalies are detected and resolved before they ever impact your staff’s work.</p>
@@ -347,6 +347,10 @@ const content = `
 export default function FinancialServicesFintechEnPage() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Financial Services & FinTech\", \"item\": \"https://stigmatech.ca/en/industries/financial-services-fintech\"}]}, {\"@type\": \"Service\", \"name\": \"Financial Services & FinTech\", \"serviceType\": \"Managed IT, Zero-Trust cybersecurity, and Law 25 compliance for financial firms\", \"inLanguage\": \"en-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Quebec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/en/industries/financial-services-fintech\", \"description\": \"Managed IT, Zero-Trust cybersecurity, and Law 25 / AMF compliance for financial services and FinTech organizations in Quebec.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"en-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How does Stigma Technologies ensure Quebec Law 25 compliance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We implement a complete framework: rigorous inventory of personal information held, Privacy Impact Assessments (PIAs), automated security incident register, data retention and secure destruction policies, and ongoing support for your Privacy Officer.\"}}, {\"@type\": \"Question\", \"name\": \"Does our financial data remain strictly hosted in Canada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Absolutely. We configure your cloud environments exclusively in Canadian data centers (Azure Canada Central in Toronto and Azure Canada East in Quebec City). Your data never crosses borders and stays shielded from foreign extraterritorial laws.\"}}, {\"@type\": \"Question\", \"name\": \"Which grants apply to our technology projects?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quebec financial institutions, accounting firms, and fintechs can access the Scale AI program (funding up to 50% of eligible costs), Investissement Qu\u00e9bec\u2019s ESSOR program (digitization and productivity stream), as well as provincial tax credits for advanced technology integration.\"}}, {\"@type\": \"Question\", \"name\": \"How fast is your response time during an emergency or incident?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Through our Stigma Sentinel platform and Montreal-based IT analyst team, critical alerts are handled in under 15 minutes. In addition, 80% of system anomalies are detected and resolved before they ever impact your staff\u2019s work.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <HeaderEn activePath="/en/industries/financial-services-fintech" />

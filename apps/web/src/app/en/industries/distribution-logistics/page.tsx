@@ -253,12 +253,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">How do you handle technical support for night shifts and weekends?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Our service desk operates 24/7/365. If a WMS server, label printer, or network switch stalls in the middle of the night, our on-call team intervenes immediately to keep production moving.</p>
@@ -266,12 +266,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Can you fix Wi-Fi interference issues in large warehouses?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Yes. Metal structures and dense racking create heavy RF reflections. We conduct predictive and active site surveys to deploy industrial directional antennas tailored to each aisle layout.</p>
@@ -279,12 +279,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">How does Scale AI fund logistics projects in Quebec?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Scale AI is Canada’s global innovation cluster for AI in supply chains. It reimburses up to 50% of eligible expenses for AI adoption—and up to 85% when stacked with provincial ESSOR and CDAP programs.</p>
@@ -292,12 +292,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">What happens if our primary Internet line is cut by roadwork?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>We systematically configure dual-WAN connectivity (fiber optic plus managed LTE/5G cellular or enterprise satellite failover). Failover occurs in a fraction of a second without dropping active sessions.</p>
@@ -313,6 +313,10 @@ const content = `
 export default function DistributionLogisticsEnPage() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Distribution & Logistics\", \"item\": \"https://stigmatech.ca/en/industries/distribution-logistics\"}]}, {\"@type\": \"Service\", \"name\": \"Distribution & Logistics\", \"serviceType\": \"Resilient networking, ERP continuity, and AI automation for distribution and logistics\", \"inLanguage\": \"en-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Quebec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/en/industries/distribution-logistics\", \"description\": \"High-availability warehouse Wi-Fi, ERP continuity, and Scale AI-eligible AI agents for distributors and logistics teams.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"en-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you handle technical support for night shifts and weekends?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our service desk operates 24/7/365. If a WMS server, label printer, or network switch stalls in the middle of the night, our on-call team intervenes immediately to keep production moving.\"}}, {\"@type\": \"Question\", \"name\": \"Can you fix Wi-Fi interference issues in large warehouses?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Metal structures and dense racking create heavy RF reflections. We conduct predictive and active site surveys to deploy industrial directional antennas tailored to each aisle layout.\"}}, {\"@type\": \"Question\", \"name\": \"How does Scale AI fund logistics projects in Quebec?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Scale AI is Canada\u2019s global innovation cluster for AI in supply chains. It reimburses up to 50% of eligible expenses for AI adoption\u2014and up to 85% when stacked with provincial ESSOR and CDAP programs.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if our primary Internet line is cut by roadwork?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We systematically configure dual-WAN connectivity (fiber optic plus managed LTE/5G cellular or enterprise satellite failover). Failover occurs in a fraction of a second without dropping active sessions.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <HeaderEn activePath="/en/industries/distribution-logistics" />

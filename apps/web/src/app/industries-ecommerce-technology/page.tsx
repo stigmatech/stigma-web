@@ -7,12 +7,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Manufacturier avancé, Industrie 4.0 & Commerce | Stigma Technologies',
     description: 'Cybersécurité des systèmes industriels SCADA/IoT, disponibilité critique 99,99%, maintenance prédictive Stigma Sentinel et subventions ESSOR / Scale AI au Québec.',
-    url: 'https://stigmatech.ca/industries-ecommerce-technology',
+    url: "https://stigmatech.ca/secteurs/manufacturier-commerce",
     locale: 'fr_CA',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://stigmatech.ca/industries-ecommerce-technology',
+    canonical: "https://stigmatech.ca/secteurs/manufacturier-commerce",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/secteurs/manufacturier-commerce",
+      "en-CA": "https://stigmatech.ca/en/industries/manufacturing-retail",
+    },
   },
 };
 
@@ -330,12 +334,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Pourquoi est-il dangereux de connecter directement l'usine à l'Internet de bureau ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Les équipements de plancher (automates, capteurs, contrôleurs) n'ont souvent pas de mécanismes de défense avancés. Si un employé du bureau ouvre une pièce jointe infectée, le rançongiciel se propage en quelques secondes sur le réseau interne et paralyse l'ensemble de vos machines-outils.</p>
@@ -343,12 +347,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Comment fonctionne le financement du programme ESSOR d'Investissement Québec ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Le volet productivité et numérisation d'ESSOR accorde des contributions financières non remboursables pouvant couvrir jusqu'à 50% des dépenses admissibles pour des diagnostics numériques, des plans de cybersécurité et l'intégration de technologies avancées.</p>
@@ -356,12 +360,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Pouvez-vous garantir que les mises à jour ne stopperont pas nos opérations ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Oui. Toutes nos opérations de maintenance, de correctifs de sécurité et de redémarrages sont strictement planifiées pendant vos fenêtres de maintenance convenues (ex. : nuit ou fin de semaine), avec des tests de validation pré et post-déploiement systématiques.</p>
@@ -369,12 +373,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Que faire si nos équipements industriels fonctionnent sur d'anciennes versions de Windows ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Lorsqu'un automate ou une machine-outil ne peut pas être mis à niveau, nous isolons ce poste dans une zone réseau dédiée (micro-segmentation stricte) protégée par un pare-feu industriel, sans accès direct à Internet ni aux postes administratifs.</p>
@@ -431,8 +435,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -475,6 +479,10 @@ const content = `
 export default function Page() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://stigmatech.ca/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Manufacturier & Commerce\", \"item\": \"https://stigmatech.ca/secteurs/manufacturier-commerce\"}]}, {\"@type\": \"Service\", \"name\": \"Manufacturier & Commerce\", \"serviceType\": \"Segmentation TI/TO, sauvegardes immuables Veeam et automatisation IA pour le secteur manufacturier\", \"inLanguage\": \"fr-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Qu\u00e9bec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/secteurs/manufacturier-commerce\", \"description\": \"Protection des usines et ERP contre les ran\u00e7ongiciels, sauvegardes immuables au Canada et projets IA financ\u00e9s par ESSOR / Scale AI.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"fr-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Pourquoi est-il dangereux de connecter directement l'usine \u00e0 l'Internet de bureau ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les \u00e9quipements de plancher (automates, capteurs, contr\u00f4leurs) n'ont souvent pas de m\u00e9canismes de d\u00e9fense avanc\u00e9s. Si un employ\u00e9 du bureau ouvre une pi\u00e8ce jointe infect\u00e9e, le ran\u00e7ongiciel se propage en quelques secondes sur le r\u00e9seau interne et paralyse l'ensemble de vos machines-outils.\"}}, {\"@type\": \"Question\", \"name\": \"Comment fonctionne le financement du programme ESSOR d'Investissement Qu\u00e9bec ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le volet productivit\u00e9 et num\u00e9risation d'ESSOR accorde des contributions financi\u00e8res non remboursables pouvant couvrir jusqu'\u00e0 50% des d\u00e9penses admissibles pour des diagnostics num\u00e9riques, des plans de cybers\u00e9curit\u00e9 et l'int\u00e9gration de technologies avanc\u00e9es.\"}}, {\"@type\": \"Question\", \"name\": \"Pouvez-vous garantir que les mises \u00e0 jour ne stopperont pas nos op\u00e9rations ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Toutes nos op\u00e9rations de maintenance, de correctifs de s\u00e9curit\u00e9 et de red\u00e9marrages sont strictement planifi\u00e9es pendant vos fen\u00eatres de maintenance convenues (ex. : nuit ou fin de semaine), avec des tests de validation pr\u00e9 et post-d\u00e9ploiement syst\u00e9matiques.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si nos \u00e9quipements industriels fonctionnent sur d'anciennes versions de Windows ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lorsqu'un automate ou une machine-outil ne peut pas \u00eatre mis \u00e0 niveau, nous isolons ce poste dans une zone r\u00e9seau d\u00e9di\u00e9e (micro-segmentation stricte) prot\u00e9g\u00e9e par un pare-feu industriel, sans acc\u00e8s direct \u00e0 Internet ni aux postes administratifs.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />

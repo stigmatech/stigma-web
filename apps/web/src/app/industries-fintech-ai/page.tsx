@@ -7,12 +7,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Services financiers, FinTech & Comptabilité | Stigma Technologies',
     description: 'Gestion TI proactive, conformité Loi 25 / BSIF, cybersécurité Zero-Trust et automatisation IA pour les institutions financières, fintechs et cabinets comptables au Québec.',
-    url: 'https://stigmatech.ca/industries-fintech-ai',
+    url: "https://stigmatech.ca/secteurs/services-financiers-fintech",
     locale: 'fr_CA',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://stigmatech.ca/industries-fintech-ai',
+    canonical: "https://stigmatech.ca/secteurs/services-financiers-fintech",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/secteurs/services-financiers-fintech",
+      "en-CA": "https://stigmatech.ca/en/industries/financial-services-fintech",
+    },
   },
 };
 
@@ -386,12 +390,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Comment Stigma Technologies assure-t-elle la conformité à la Loi 25 du Québec ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Nous appliquons un cadre complet : inventaire rigoureux des renseignements personnels détenus, évaluation des facteurs relatifs à la vie privée (ÉFVP), registre d'incidents de sécurité automatisé, politiques de conservation et de destruction sécurisée des données, et accompagnement du Responsable de la protection des renseignements personnels (RPRP).</p>
@@ -399,12 +403,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Nos données financières restent-elles strictement hébergées au Canada ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Absolument. Nous configurons vos environnements infonuagiques exclusivement dans les centres de données canadiens (Azure Canada Central à Toronto et Azure Canada East à Québec). Vos données ne traversent aucune frontière et sont protégées contre les lois extraterritoriales étrangères.</p>
@@ -412,12 +416,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Quelles subventions sont applicables pour nos projets technologiques ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Les institutions financières, cabinets comptables et fintechs québécoises peuvent accéder au programme Scale AI (financement jusqu'à 50% des coûts admissibles), au programme ESSOR d'Investissement Québec (volet numérisation et productivité), ainsi qu'aux crédits d'impôt provinciaux pour l'intégration de technologies avancées.</p>
@@ -425,12 +429,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Quelle est votre vitesse d'intervention en cas d'urgence ou d'incident ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Grâce à notre plateforme Stigma Sentinel et notre équipe d'analystes TI basée à Montréal, nos alertes critiques sont prises en charge en moins de 15 minutes. De plus, 80% des anomalies système sont détectées et résolues avant même d'impacter le travail de vos collaborateurs.</p>
@@ -487,8 +491,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -531,6 +535,10 @@ const content = `
 export default function Page() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://stigmatech.ca/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Services financiers & FinTech\", \"item\": \"https://stigmatech.ca/secteurs/services-financiers-fintech\"}]}, {\"@type\": \"Service\", \"name\": \"Services financiers & FinTech\", \"serviceType\": \"Services TI g\u00e9r\u00e9s, cybers\u00e9curit\u00e9 Zero-Trust et conformit\u00e9 Loi 25 pour le secteur financier\", \"inLanguage\": \"fr-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Qu\u00e9bec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/secteurs/services-financiers-fintech\", \"description\": \"Infrastructure TI, cybers\u00e9curit\u00e9 Zero-Trust et conformit\u00e9 Loi 25 / AMF pour cabinets financiers et FinTech au Qu\u00e9bec.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"fr-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment Stigma Technologies assure-t-elle la conformit\u00e9 \u00e0 la Loi 25 du Qu\u00e9bec ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nous appliquons un cadre complet : inventaire rigoureux des renseignements personnels d\u00e9tenus, \u00e9valuation des facteurs relatifs \u00e0 la vie priv\u00e9e (\u00c9FVP), registre d'incidents de s\u00e9curit\u00e9 automatis\u00e9, politiques de conservation et de destruction s\u00e9curis\u00e9e des donn\u00e9es, et accompagnement du Responsable de la protection des renseignements personnels (RPRP).\"}}, {\"@type\": \"Question\", \"name\": \"Nos donn\u00e9es financi\u00e8res restent-elles strictement h\u00e9berg\u00e9es au Canada ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Absolument. Nous configurons vos environnements infonuagiques exclusivement dans les centres de donn\u00e9es canadiens (Azure Canada Central \u00e0 Toronto et Azure Canada East \u00e0 Qu\u00e9bec). Vos donn\u00e9es ne traversent aucune fronti\u00e8re et sont prot\u00e9g\u00e9es contre les lois extraterritoriales \u00e9trang\u00e8res.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles subventions sont applicables pour nos projets technologiques ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les institutions financi\u00e8res, cabinets comptables et fintechs qu\u00e9b\u00e9coises peuvent acc\u00e9der au programme Scale AI (financement jusqu'\u00e0 50% des co\u00fbts admissibles), au programme ESSOR d'Investissement Qu\u00e9bec (volet num\u00e9risation et productivit\u00e9), ainsi qu'aux cr\u00e9dits d'imp\u00f4t provinciaux pour l'int\u00e9gration de technologies avanc\u00e9es.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est votre vitesse d'intervention en cas d'urgence ou d'incident ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gr\u00e2ce \u00e0 notre plateforme Stigma Sentinel et notre \u00e9quipe d'analystes TI bas\u00e9e \u00e0 Montr\u00e9al, nos alertes critiques sont prises en charge en moins de 15 minutes. De plus, 80% des anomalies syst\u00e8me sont d\u00e9tect\u00e9es et r\u00e9solues avant m\u00eame d'impacter le travail de vos collaborateurs.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />

@@ -7,12 +7,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Services professionnels & Cabinets de conseil | Stigma Technologies',
     description: 'Soutien TI réactif 24/7, environnement Microsoft 365 / Azure Canada sécurisé, conformité Loi 25 et agents IA autonomes pour firmes de conseil, génie et architecture à Montréal.',
-    url: 'https://stigmatech.ca/industries-professional-services',
+    url: "https://stigmatech.ca/secteurs/services-professionnels",
     locale: 'fr_CA',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://stigmatech.ca/industries-professional-services',
+    canonical: "https://stigmatech.ca/secteurs/services-professionnels",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/secteurs/services-professionnels",
+      "en-CA": "https://stigmatech.ca/en/industries/professional-services",
+    },
   },
 };
 
@@ -345,12 +349,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Nos consultants utilisent à la fois des Mac et des PC. Pouvez-vous tout gérer ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Oui, absolument. Nous assurons la gestion unifiée des environnements hybrides macOS et Windows grâce à Microsoft Intune et Jamf, avec des standards de sécurité et une expérience utilisateur identiques sur toutes les plateformes.</p>
@@ -358,12 +362,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Comment évitez-vous les fuites d'informations stratégiques de nos clients ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Nous déployons des politiques de prévention des pertes de données (DLP), le chiffrement automatique des pièces jointes confidentielles, et nous restreignons le téléchargement de données sur des appareils personnels non autorisés.</p>
@@ -371,12 +375,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Quel est votre délai pour préparer l'ordinateur d'un nouvel arrivant ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Grâce au provisionnement automatisé dans le cloud, la machine peut être expédiée directement au domicile de l'employé. Dès qu'il allume son ordinateur et saisit ses identifiants, ses logiciels, profils et accès de sécurité s'installent automatiquement en moins de 30 minutes.</p>
@@ -384,12 +388,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Proposez-vous des forfaits fixes tout compris sans frais cachés ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Tout à fait. Notre modèle MIP fonctionne sur un tarif mensuel prévisible par utilisateur, incluant le support illimité, la cybersécurité Zero-Trust, la sauvegarde et la maintenance proactive Stigma Sentinel, sans aucune surprise de facturation.</p>
@@ -446,8 +450,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -490,6 +494,10 @@ const content = `
 export default function Page() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://stigmatech.ca/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Services professionnels\", \"item\": \"https://stigmatech.ca/secteurs/services-professionnels\"}]}, {\"@type\": \"Service\", \"name\": \"Services professionnels\", \"serviceType\": \"TI g\u00e9r\u00e9es hybrides, gouvernance Microsoft 365 et IA priv\u00e9e pour firmes de services professionnels\", \"inLanguage\": \"fr-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Qu\u00e9bec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/secteurs/services-professionnels\", \"description\": \"Solutions TI s\u00e9curis\u00e9es, d\u00e9ploiement Intune z\u00e9ro contact et assistants IA priv\u00e9s pour firmes comptables, ing\u00e9nieurs et cabinets-conseils.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"fr-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Nos consultants utilisent \u00e0 la fois des Mac et des PC. Pouvez-vous tout g\u00e9rer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, absolument. Nous assurons la gestion unifi\u00e9e des environnements hybrides macOS et Windows gr\u00e2ce \u00e0 Microsoft Intune et Jamf, avec des standards de s\u00e9curit\u00e9 et une exp\u00e9rience utilisateur identiques sur toutes les plateformes.\"}}, {\"@type\": \"Question\", \"name\": \"Comment \u00e9vitez-vous les fuites d'informations strat\u00e9giques de nos clients ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nous d\u00e9ployons des politiques de pr\u00e9vention des pertes de donn\u00e9es (DLP), le chiffrement automatique des pi\u00e8ces jointes confidentielles, et nous restreignons le t\u00e9l\u00e9chargement de donn\u00e9es sur des appareils personnels non autoris\u00e9s.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est votre d\u00e9lai pour pr\u00e9parer l'ordinateur d'un nouvel arrivant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gr\u00e2ce au provisionnement automatis\u00e9 dans le cloud, la machine peut \u00eatre exp\u00e9di\u00e9e directement au domicile de l'employ\u00e9. D\u00e8s qu'il allume son ordinateur et saisit ses identifiants, ses logiciels, profils et acc\u00e8s de s\u00e9curit\u00e9 s'installent automatiquement en moins de 30 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Proposez-vous des forfaits fixes tout compris sans frais cach\u00e9s ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tout \u00e0 fait. Notre mod\u00e8le MIP fonctionne sur un tarif mensuel pr\u00e9visible par utilisateur, incluant le support illimit\u00e9, la cybers\u00e9curit\u00e9 Zero-Trust, la sauvegarde et la maintenance proactive Stigma Sentinel, sans aucune surprise de facturation.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-professional-services.css" />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />

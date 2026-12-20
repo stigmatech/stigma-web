@@ -7,12 +7,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Assurances, InsurTech & Cabinets juridiques | Stigma Technologies',
     description: 'Cybersécurité Zero-Trust, conformité Loi 25 / AMF, protection contre les rançongiciels et automatisation IA pour les courtiers d’assurance et cabinets juridiques au Québec.',
-    url: 'https://stigmatech.ca/industries-insurance-insurtech',
+    url: "https://stigmatech.ca/secteurs/assurances-juridique",
     locale: 'fr_CA',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://stigmatech.ca/industries-insurance-insurtech',
+    canonical: "https://stigmatech.ca/secteurs/assurances-juridique",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/secteurs/assurances-juridique",
+      "en-CA": "https://stigmatech.ca/en/industries/insurance-legal",
+    },
   },
 };
 
@@ -352,12 +356,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Comment garantissez-vous le respect du secret professionnel ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Nos architectures reposent sur un modèle Zero-Trust : chiffrement des données au repos et en transit avec des clés gérées par votre organisation, segmentation stricte des dossiers et ententes de confidentialité rigoureuses avec tous nos intervenants techniques.</p>
@@ -365,12 +369,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">Que se passe-t-il si un employé clique sur un lien de phishing piégé ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>Notre sécurité à plusieurs niveaux intervient instantanément : Proofpoint bloque la page malveillante par isolation du navigateur. Si une charge active tente de s'exécuter, SentinelOne isole immédiatement le poste du réseau local en moins de 3 secondes pour empêcher toute propagation.</p>
@@ -378,12 +382,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Les outils d'intelligence artificielle peuvent-ils compromettre nos données ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Non, car nous n'utilisons aucun service d'IA grand public ouvert. Nous déployons des modèles privés et conteneurisés dans votre propre environnement infonuagique Azure Canada, avec une politique stricte garantissant qu'aucune donnée de vos clients n'est utilisée pour ré-entraîner les modèles.</p>
@@ -391,12 +395,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Offrez-vous du soutien pour nos employés en télétravail ou en déplacement ?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Oui. Nos solutions sécurisent les postes de travail où qu'ils se trouvent (au tribunal, au bureau ou à domicile) via des VPN Zero-Trust, des contrôles d'accès conditionnels et un soutien technique disponible 24/7 pour régler tout incident sans délai.</p>
@@ -453,8 +457,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">
@@ -497,6 +501,10 @@ const content = `
 export default function Page() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Accueil\", \"item\": \"https://stigmatech.ca/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Assurances & Juridique\", \"item\": \"https://stigmatech.ca/secteurs/assurances-juridique\"}]}, {\"@type\": \"Service\", \"name\": \"Assurances & Juridique\", \"serviceType\": \"Services TI g\u00e9r\u00e9s, confidentialit\u00e9 et gestion du risque humain pour assurances et cabinets juridiques\", \"inLanguage\": \"fr-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Qu\u00e9bec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/secteurs/assurances-juridique\", \"description\": \"Protection des renseignements sensibles, gestion du risque humain (HRM) et conformit\u00e9 Loi 25 pour assureurs, courtiers et cabinets d\u2019avocats.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"fr-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment garantissez-vous le respect du secret professionnel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nos architectures reposent sur un mod\u00e8le Zero-Trust : chiffrement des donn\u00e9es au repos et en transit avec des cl\u00e9s g\u00e9r\u00e9es par votre organisation, segmentation stricte des dossiers et ententes de confidentialit\u00e9 rigoureuses avec tous nos intervenants techniques.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si un employ\u00e9 clique sur un lien de phishing pi\u00e9g\u00e9 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notre s\u00e9curit\u00e9 \u00e0 plusieurs niveaux intervient instantan\u00e9ment : Proofpoint bloque la page malveillante par isolation du navigateur. Si une charge active tente de s'ex\u00e9cuter, SentinelOne isole imm\u00e9diatement le poste du r\u00e9seau local en moins de 3 secondes pour emp\u00eacher toute propagation.\"}}, {\"@type\": \"Question\", \"name\": \"Les outils d'intelligence artificielle peuvent-ils compromettre nos donn\u00e9es ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non, car nous n'utilisons aucun service d'IA grand public ouvert. Nous d\u00e9ployons des mod\u00e8les priv\u00e9s et conteneuris\u00e9s dans votre propre environnement infonuagique Azure Canada, avec une politique stricte garantissant qu'aucune donn\u00e9e de vos clients n'est utilis\u00e9e pour r\u00e9-entra\u00eener les mod\u00e8les.\"}}, {\"@type\": \"Question\", \"name\": \"Offrez-vous du soutien pour nos employ\u00e9s en t\u00e9l\u00e9travail ou en d\u00e9placement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Nos solutions s\u00e9curisent les postes de travail o\u00f9 qu'ils se trouvent (au tribunal, au bureau ou \u00e0 domicile) via des VPN Zero-Trust, des contr\u00f4les d'acc\u00e8s conditionnels et un soutien technique disponible 24/7 pour r\u00e9gler tout incident sans d\u00e9lai.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: content }} />

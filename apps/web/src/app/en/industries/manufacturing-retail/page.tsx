@@ -231,12 +231,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Why is it dangerous to connect the plant directly to office Internet?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Shop-floor equipment (PLCs, sensors, controllers) often lacks advanced defense mechanisms. If an office employee opens an infected attachment, ransomware spreads across the internal network in seconds and paralyzes your machine tools.</p>
@@ -244,12 +244,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">How does Investissement Québec’s ESSOR funding program work?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>ESSOR’s productivity and digitization stream provides non-repayable financial contributions covering up to 50% of eligible expenses for digital diagnostics, cybersecurity plans, and advanced technology integration.</p>
@@ -257,12 +257,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">Can you guarantee that updates will not halt our operations?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>Yes. All maintenance, security patching, and reboots are strictly scheduled during agreed maintenance windows (e.g., nights or weekends), with systematic pre- and post-deployment validation tests.</p>
@@ -270,12 +270,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">What if our industrial equipment runs on older versions of Windows?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>When a PLC or machine tool cannot be upgraded, we isolate that endpoint in a dedicated network zone (strict micro-segmentation) protected by an industrial firewall, with no direct access to the Internet or administrative workstations.</p>
@@ -291,6 +291,10 @@ const content = `
 export default function ManufacturingRetailEnPage() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Manufacturing & Retail\", \"item\": \"https://stigmatech.ca/en/industries/manufacturing-retail\"}]}, {\"@type\": \"Service\", \"name\": \"Manufacturing & Retail\", \"serviceType\": \"IT/OT segmentation, immutable Veeam backups, and AI automation for manufacturing\", \"inLanguage\": \"en-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Quebec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/en/industries/manufacturing-retail\", \"description\": \"Plant and ERP ransomware protection, immutable Canadian backups, and ESSOR / Scale AI-eligible automation for manufacturers.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"en-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why is it dangerous to connect the plant directly to office Internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Shop-floor equipment (PLCs, sensors, controllers) often lacks advanced defense mechanisms. If an office employee opens an infected attachment, ransomware spreads across the internal network in seconds and paralyzes your machine tools.\"}}, {\"@type\": \"Question\", \"name\": \"How does Investissement Qu\u00e9bec\u2019s ESSOR funding program work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ESSOR\u2019s productivity and digitization stream provides non-repayable financial contributions covering up to 50% of eligible expenses for digital diagnostics, cybersecurity plans, and advanced technology integration.\"}}, {\"@type\": \"Question\", \"name\": \"Can you guarantee that updates will not halt our operations?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. All maintenance, security patching, and reboots are strictly scheduled during agreed maintenance windows (e.g., nights or weekends), with systematic pre- and post-deployment validation tests.\"}}, {\"@type\": \"Question\", \"name\": \"What if our industrial equipment runs on older versions of Windows?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When a PLC or machine tool cannot be upgraded, we isolate that endpoint in a dedicated network zone (strict micro-segmentation) protected by an industrial firewall, with no direct access to the Internet or administrative workstations.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link rel="stylesheet" href="/assets/css/industry-fintech-ai.css" />
       <HeaderEn activePath="/en/industries/manufacturing-retail" />

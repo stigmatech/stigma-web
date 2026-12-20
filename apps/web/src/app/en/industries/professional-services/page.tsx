@@ -246,12 +246,12 @@ const content = `
         </div>
         <div class="faq__list" data-faq>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
                 <span class="faq__q-text">Our consultants use both Macs and PCs. Can you manage both?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
               <div class="faq__panel-inner">
                 <p>Yes, absolutely. We deliver unified management for hybrid macOS and Windows environments using Microsoft Intune and Jamf, with identical security standards and user experience across every platform.</p>
@@ -259,12 +259,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
                 <span class="faq__q-text">How do you prevent leaks of our clients’ strategic information?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
               <div class="faq__panel-inner">
                 <p>We deploy Data Loss Prevention (DLP) policies, automatic encryption of confidential attachments, and restrict data downloads onto unauthorized personal devices.</p>
@@ -272,12 +272,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
                 <span class="faq__q-text">How long does it take to prepare a laptop for a new hire?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
               <div class="faq__panel-inner">
                 <p>With automated cloud provisioning, the device can ship directly to the employee’s home. As soon as they power it on and sign in, their applications, profiles, and security policies install automatically in under 30 minutes.</p>
@@ -285,12 +285,12 @@ const content = `
             </div>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">
+            <h3 class="faq__q">
               <button class="faq__btn" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
                 <span class="faq__q-text">Do you offer fixed all-inclusive plans with no hidden fees?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
-            </h2>
+            </h3>
             <div class="faq__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
               <div class="faq__panel-inner">
                 <p>Yes. Our MIP model operates on a predictable monthly per-user rate covering unlimited support, Zero-Trust cybersecurity, backups, and proactive Stigma Sentinel maintenance—with zero billing surprises.</p>
@@ -306,6 +306,10 @@ const content = `
 export default function ProfessionalServicesEnPage() {
   return (
     <>
+            <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Professional Services\", \"item\": \"https://stigmatech.ca/en/industries/professional-services\"}]}, {\"@type\": \"Service\", \"name\": \"Professional Services\", \"serviceType\": \"Hybrid managed IT, Microsoft 365 governance, and private AI for professional services\", \"inLanguage\": \"en-CA\", \"provider\": {\"@type\": \"Organization\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca\"}, \"areaServed\": [{\"@type\": \"AdministrativeArea\", \"name\": \"Quebec\"}, {\"@type\": \"Country\", \"name\": \"Canada\"}], \"url\": \"https://stigmatech.ca/en/industries/professional-services\", \"description\": \"Secure hybrid IT, zero-touch Intune onboarding, and private AI knowledge assistants for accounting, engineering, and advisory firms.\"}, {\"@type\": \"FAQPage\", \"inLanguage\": \"en-CA\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Our consultants use both Macs and PCs. Can you manage both?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, absolutely. We deliver unified management for hybrid macOS and Windows environments using Microsoft Intune and Jamf, with identical security standards and user experience across every platform.\"}}, {\"@type\": \"Question\", \"name\": \"How do you prevent leaks of our clients\u2019 strategic information?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We deploy Data Loss Prevention (DLP) policies, automatic encryption of confidential attachments, and restrict data downloads onto unauthorized personal devices.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to prepare a laptop for a new hire?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With automated cloud provisioning, the device can ship directly to the employee\u2019s home. As soon as they power it on and sign in, their applications, profiles, and security policies install automatically in under 30 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Do you offer fixed all-inclusive plans with no hidden fees?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Our MIP model operates on a predictable monthly per-user rate covering unlimited support, Zero-Trust cybersecurity, backups, and proactive Stigma Sentinel maintenance\u2014with zero billing surprises.\"}}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/service-support.css" />
       <link
         rel="stylesheet"
