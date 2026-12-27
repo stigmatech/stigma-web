@@ -659,15 +659,25 @@ export default function AboutPage() {
             </nav>
             <nav className="footer__col" aria-label="Intelligence Artificielle">
               <h3>
-                IA &amp; Financement<span className="footer__count">3</span>
+                IA<span className="footer__count">3</span>
               </h3>
               <ul>
+                <li>
+                  <a href="/services/fde">Ingénierie IA embarquée (FDE)</a>
+                </li>
                 <li>
                   <a href="/services/agents-ia">Déploiement d’agents IA</a>
                 </li>
                 <li>
                   <a href="/modele-mip">Modèle MIP (Managed Intelligence)</a>
                 </li>
+              </ul>
+            </nav>
+            <nav className="footer__col" aria-label="Financement">
+              <h3>
+                Financement<span className="footer__count">1</span>
+              </h3>
+              <ul>
                 <li>
                   <a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a>
                 </li>

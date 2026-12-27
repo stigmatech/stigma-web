@@ -570,9 +570,9 @@ export function FooterEn({
               </ul>
             </nav>
 
-            <nav className="footer__col" aria-label="AI & Funding">
+            <nav className="footer__col" aria-label="Artificial Intelligence">
               <h3>
-                AI &amp; Grants<span className="footer__count">4</span>
+                AI<span className="footer__count">3</span>
               </h3>
               <ul>
                 <li>
@@ -586,6 +586,14 @@ export function FooterEn({
                     MIP Model (Managed Intelligence)
                   </a>
                 </li>
+              </ul>
+            </nav>
+
+            <nav className="footer__col" aria-label="Grants & Funding">
+              <h3>
+                Grants<span className="footer__count">1</span>
+              </h3>
+              <ul>
                 <li>
                   <a href="/en/services/scale-ai-essor-grants">
                     Scale AI &amp; ESSOR Grants
