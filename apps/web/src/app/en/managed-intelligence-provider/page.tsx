@@ -226,7 +226,7 @@ const mainContent = `
             <li><strong>Human-in-the-Loop:</strong> zero critical changes execute without documented, auditable human approval for Law 25 compliance.</li>
           </ul>
           <div class="astro-actions">
-            <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/en/services/24-7-it-support">
+            <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/en/services/it-support-24-7">
               <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
               <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Explore Stigma Assist</span></div>
               <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>

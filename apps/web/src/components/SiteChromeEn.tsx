@@ -503,9 +503,9 @@ export function FooterEn({
               </div>
             </div>
 
-            <nav className="footer__col" aria-label="IT Management">
+            <nav className="footer__col" aria-label="Managed IT">
               <h3>
-                IT Management<span className="footer__count">5</span>
+                Managed IT<span className="footer__count">5</span>
               </h3>
               <ul>
                 <li>
@@ -516,17 +516,17 @@ export function FooterEn({
                 </li>
                 <li>
                   <a href="/en/services/cloud-migration-microsoft-365">
-                    Cloud &amp; Azure Migration
+                    Cloud &amp; M365 Migration
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/backups-continuity">
-                    Veeam Backups &amp; Continuity
+                    Backup &amp; Continuity
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/secure-networking">
-                    Networking &amp; Firewalls
+                    Secure Networking
                   </a>
                 </li>
               </ul>
@@ -539,59 +539,57 @@ export function FooterEn({
               <ul>
                 <li>
                   <a href="/en/services/zero-trust-cybersecurity">
-                    SentinelOne EDR/XDR Protection
+                    Zero-Trust Cybersecurity
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/human-risk-management">
-                    Human Risk Management (HRM)
+                    Human Risk Management
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/law-25-compliance">
-                    Quebec Law 25 Compliance
+                    Law 25 Compliance
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/email-security-proofpoint">
-                    Proofpoint Email Security
+                    Email Security
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/soc-dark-web-monitoring">
-                    Dark Web &amp; SOC Monitoring
+                    SOC &amp; Dark Web Monitoring
                   </a>
                 </li>
                 <li>
                   <a href="/en/services/cyber-ai-maturity-audit">
-                    Cyber &amp; AI Maturity Audit
+                    Cyber &amp; AI Audit
                   </a>
                 </li>
               </ul>
             </nav>
 
-            <nav className="footer__col" aria-label="Artificial Intelligence">
+            <nav className="footer__col" aria-label="AI Solutions">
               <h3>
-                AI<span className="footer__count">3</span>
+                AI Solutions<span className="footer__count">3</span>
               </h3>
               <ul>
                 <li>
-                  <a href="/en/services/fde">Embedded AI Engineering (FDE)</a>
+                  <a href="/en/services/fde">AI Engineering (FDE)</a>
                 </li>
                 <li>
-                  <a href="/en/services/ai-agents">AI Agents Deployment</a>
+                  <a href="/en/services/ai-agents">Autonomous AI Agents</a>
                 </li>
                 <li>
-                  <a href="/en/managed-intelligence-provider">
-                    MIP Model (Managed Intelligence)
-                  </a>
+                  <a href="/en/managed-intelligence-provider">MIP Model</a>
                 </li>
               </ul>
             </nav>
 
-            <nav className="footer__col" aria-label="Grants & Funding">
+            <nav className="footer__col" aria-label="Funding">
               <h3>
-                Grants<span className="footer__count">1</span>
+                Funding<span className="footer__count">1</span>
               </h3>
               <ul>
                 <li>

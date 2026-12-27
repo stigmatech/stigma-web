@@ -622,16 +622,16 @@ export default function AboutPage() {
                   <a href="/services/informatique-geree">Services informatiques gérés</a>
                 </li>
                 <li>
-                  <a href="/services/soutien-ti-24-7">Soutien technique 24/7</a>
+                  <a href="/services/soutien-ti-24-7">Soutien TI 24/7</a>
                 </li>
                 <li>
-                  <a href="/services/migration-cloud-microsoft-365">Migration Cloud &amp; Azure</a>
+                  <a href="/services/migration-cloud-microsoft-365">Migration Cloud &amp; M365</a>
                 </li>
                 <li>
-                  <a href="/services/sauvegardes-continuite">Sauvegardes &amp; Continuité Veeam</a>
+                  <a href="/services/sauvegardes-continuite">Sauvegardes &amp; Continuité</a>
                 </li>
                 <li>
-                  <a href="/services/reseautique-securisee">Réseautique &amp; Pare-feu</a>
+                  <a href="/services/reseautique-securisee">Réseautique sécurisée</a>
                 </li>
               </ul>
             </nav>
@@ -641,35 +641,35 @@ export default function AboutPage() {
               </h3>
               <ul>
                 <li>
-                  <a href="/services/cybersecurite-zero-trust">Protection EDR/XDR SentinelOne</a>
+                  <a href="/services/cybersecurite-zero-trust">Cybersécurité Zero-Trust</a>
                 </li>
                 <li>
-                  <a href="/services/conformite-loi-25">Conformité Loi 25 Québec</a>
+                  <a href="/services/conformite-loi-25">Conformité Loi 25</a>
                 </li>
                 <li>
-                  <a href="/services/securite-courriel-proofpoint">Protection courriel Proofpoint</a>
+                  <a href="/services/securite-courriel-proofpoint">Sécurité du courriel</a>
                 </li>
                 <li>
-                  <a href="/services/surveillance-soc-dark-web">Surveillance Dark Web &amp; SOC</a>
+                  <a href="/services/surveillance-soc-dark-web">Surveillance SOC &amp; Dark Web</a>
                 </li>
                 <li>
-                  <a href="/services/audit-maturite-cyber-ia">Audit &amp; Indice Cyber &amp; IA</a>
+                  <a href="/services/audit-maturite-cyber-ia">Audit Cyber &amp; IA</a>
                 </li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Intelligence Artificielle">
               <h3>
-                IA<span className="footer__count">3</span>
+                Intelligence IA<span className="footer__count">3</span>
               </h3>
               <ul>
                 <li>
-                  <a href="/services/fde">Ingénierie IA embarquée (FDE)</a>
+                  <a href="/services/fde">Ingénierie IA (FDE)</a>
                 </li>
                 <li>
-                  <a href="/services/agents-ia">Déploiement d’agents IA</a>
+                  <a href="/services/agents-ia">Agents IA autonomes</a>
                 </li>
                 <li>
-                  <a href="/modele-mip">Modèle MIP (Managed Intelligence)</a>
+                  <a href="/modele-mip">Modèle MIP</a>
                 </li>
               </ul>
             </nav>
@@ -679,11 +679,11 @@ export default function AboutPage() {
               </h3>
               <ul>
                 <li>
-                  <a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a>
+                  <a href="/services/subventions-scale-ai-essor">Scale AI &amp; ESSOR</a>
                 </li>
               </ul>
             </nav>
-            <nav className="footer__col" aria-label="Secteurs d'activité">
+            <nav className="footer__col" aria-label="Secteurs">
               <h3>
                 Secteurs<span className="footer__count">5</span>
               </h3>
