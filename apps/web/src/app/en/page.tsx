@@ -65,7 +65,7 @@ export default async function HomeEnPage() {
             <div className="container hero__inner">
               <div className="hero__badge">
                 <a
-                  href="/en/method"
+                  href="/en/managed-intelligence-provider"
                   aria-label="Discover Stigma Technologies' Managed Intelligence Provider (MIP) model"
                 >
                   <img

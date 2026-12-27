@@ -1,0 +1,620 @@
+/* Managed Intelligence Provider (MIP) flagship page — Stigma global design tokens */
+.mip-hero {
+  background: #020305
+    radial-gradient(58% 78% at 74% 42%, rgba(0, 4, 246, 0.34), rgba(8, 18, 190, 0.14) 48%, transparent 78%);
+  color: #edeef2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(148px, 13vw, 208px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.mip-hero__tex {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mip-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+
+.mip-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(154, 162, 255, 0.12);
+  border: 1px solid rgba(154, 162, 255, 0.32);
+  color: #e6e9ff;
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.mip-hero__pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+}
+
+.mip-hero__title {
+  font-family: var(--font-title);
+  font-size: var(--h1);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+  color: var(--white);
+  max-width: 15ch;
+  margin: 0;
+}
+
+.mip-hero__title span {
+  color: #9aa2ff;
+}
+
+.mip-hero__sub {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.62;
+  color: rgba(237, 238, 242, 0.78);
+  max-width: 56ch;
+  margin: 1.5rem 0 2rem;
+}
+
+.mip-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.mip-hero__link {
+  color: #9aa2ff;
+  font-family: var(--font-title);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.mip-hero__link:hover {
+  color: var(--white);
+}
+
+/* Hero Right Executive Console Card */
+.mip-hero__card {
+  background: rgba(12, 15, 32, 0.72);
+  border: 1px solid rgba(154, 162, 255, 0.24);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: clamp(22px, 2.5vw, 30px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.mip-hero__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(154, 162, 255, 0.16);
+  margin-bottom: 16px;
+}
+
+.mip-hero__card-title {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9aa2ff;
+}
+
+.mip-hero__card-badge {
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+
+.mip-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mip-stack__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(154, 162, 255, 0.14);
+}
+
+.mip-stack__row--active {
+  background: rgba(0, 4, 246, 0.24);
+  border-color: rgba(154, 162, 255, 0.42);
+}
+
+.mip-stack__num {
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #9aa2ff;
+}
+
+.mip-stack__label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mip-stack__label strong {
+  font-family: var(--font-title);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.mip-stack__label span {
+  font-size: 0.78rem;
+  color: rgba(237, 238, 242, 0.65);
+}
+
+.mip-stack__tag {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  color: rgba(237, 238, 242, 0.75);
+  white-space: nowrap;
+}
+
+.mip-stack__row--active .mip-stack__tag {
+  color: #4ade80;
+}
+
+.mip-hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(154, 162, 255, 0.16);
+}
+
+.mip-hero__metric strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.mip-hero__metric span {
+  font-size: 0.74rem;
+  color: rgba(237, 238, 242, 0.64);
+  line-height: 1.3;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Shared section headers */
+.mip-head {
+  max-width: 66ch;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.mip-head__title {
+  font-family: var(--font-title);
+  font-size: var(--h3);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--black);
+  margin: 0 0 1rem;
+}
+
+.mip-head__sub {
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.62;
+  color: rgba(32, 29, 29, 0.76);
+  margin: 0;
+}
+
+.mip-section--white {
+  background: var(--white);
+}
+
+.mip-section--dark {
+  background: #020305
+    radial-gradient(55% 70% at 85% 15%, rgba(0, 4, 246, 0.28), transparent 72%);
+  color: #edeef2;
+}
+
+.mip-section--dark .label {
+  color: #9aa2ff;
+}
+
+.mip-section--dark .mip-head__title {
+  color: var(--white);
+}
+
+.mip-section--dark .mip-head__sub {
+  color: rgba(237, 238, 242, 0.74);
+}
+
+/* Evolution Table: MSP -> MSSP -> MIP */
+.mip-table-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid rgba(32, 29, 29, 0.12);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+}
+
+.mip-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  text-align: left;
+}
+
+.mip-table thead th {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+  padding: 1.05rem 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid rgba(32, 29, 29, 0.12);
+  border-right: 1px solid rgba(32, 29, 29, 0.08);
+}
+
+.mip-table thead th:last-child {
+  background: var(--blue);
+  color: var(--white);
+  border-right: 0;
+}
+
+.mip-table tbody td {
+  padding: 0.98rem 1.25rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(32, 29, 29, 0.09);
+  border-right: 1px solid rgba(32, 29, 29, 0.06);
+  vertical-align: top;
+}
+
+.mip-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mip-table tbody td:first-child {
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--black);
+  width: 22%;
+}
+
+.mip-table tbody td:last-child {
+  background: rgba(0, 4, 246, 0.035);
+  color: var(--black);
+  font-weight: 500;
+  border-right: 0;
+}
+
+/* Dual-Agent Architecture (inspired by Flamingo) */
+.mip-agents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+}
+
+.mip-agent-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(154, 162, 255, 0.22);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mip-agent-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9aa2ff;
+}
+
+.mip-agent-card h3 {
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin: 0;
+}
+
+.mip-agent-card p {
+  color: rgba(237, 238, 242, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mip-agent-card ul {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(154, 162, 255, 0.16);
+  display: grid;
+  gap: 9px;
+}
+
+.mip-agent-card li {
+  font-size: 0.9rem;
+  color: rgba(237, 238, 242, 0.88);
+  padding-left: 1.35rem;
+  position: relative;
+  line-height: 1.48;
+}
+
+.mip-agent-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.mip-agent-card__foot {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.mip-agent-card__link {
+  color: #9aa2ff;
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mip-agent-card__link:hover {
+  color: var(--white);
+}
+
+/* 6 MIP Plays Grid (inspired by Pax8 Playbook) */
+.mip-plays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.mip-play {
+  background: var(--white);
+  border: 1px solid rgba(32, 29, 29, 0.1);
+  border-radius: var(--radius);
+  padding: clamp(22px, 2.4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mip-play:hover {
+  border-color: rgba(0, 4, 246, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -14px rgba(0, 4, 246, 0.16);
+}
+
+.mip-play__num {
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+}
+
+.mip-play h3 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin: 0;
+}
+
+.mip-play p {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: rgba(32, 29, 29, 0.78);
+  margin: 0;
+}
+
+/* Broker + Builder Dual Model */
+.mip-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.mip-dual__card {
+  background: var(--bg);
+  border: 1px solid rgba(32, 29, 29, 0.1);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mip-dual__card--accent {
+  background: var(--white);
+  border-color: rgba(0, 4, 246, 0.26);
+  border-top: 3px solid var(--blue);
+  box-shadow: 0 14px 36px -18px rgba(0, 4, 246, 0.18);
+}
+
+.mip-dual__tag {
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+}
+
+.mip-dual__card h3 {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin: 0;
+}
+
+.mip-dual__card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(32, 29, 29, 0.78);
+  margin: 0;
+}
+
+.mip-dual__card ul {
+  margin: 6px 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.mip-dual__card li::marker {
+  color: var(--blue);
+}
+
+/* FAQ Accordion */
+.mip-faq {
+  display: grid;
+  grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.mip-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mip-faq__item {
+  background: var(--white);
+  border: 1px solid rgba(32, 29, 29, 0.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.mip-faq__item[open] {
+  border-color: rgba(0, 4, 246, 0.28);
+}
+
+.mip-faq__item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-family: var(--font-title);
+  font-size: 1.03rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.mip-faq__item summary:hover {
+  color: var(--blue);
+}
+
+.mip-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.mip-faq__item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.mip-faq__item[open] summary::after {
+  content: "−";
+}
+
+.mip-faq__answer {
+  padding: 0 1.35rem 1.25rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: rgba(32, 29, 29, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mip-hero__grid,
+  .mip-faq {
+    grid-template-columns: 1fr;
+  }
+  .mip-plays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .mip-agents,
+  .mip-plays,
+  .mip-dual {
+    grid-template-columns: 1fr;
+  }
+  .mip-hero__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

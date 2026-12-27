@@ -280,7 +280,7 @@ export default async function HomePage() {
             <div className="container hero__inner">
               <div className="hero__badge">
                 <a
-                  href="/methode"
+                  href="/modele-mip"
                   aria-label="Découvrir le modèle Managed Intelligence Provider (MIP) de Stigma Technologies"
                 >
                   <img

@@ -15,6 +15,7 @@ const CORE_ROUTES: Array<{
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/a-propos", changeFrequency: "monthly", priority: 0.85 },
   { path: "/methode", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/modele-mip", changeFrequency: "monthly", priority: 0.9 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.9 },
   { path: "/rendez-vous", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "daily", priority: 0.9 },
