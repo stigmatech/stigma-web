@@ -91,6 +91,7 @@ export default function GetInTouchPage() {
                       <li><a className="nav__li" href="/">Accueil</a></li>
                       <li><a className="nav__li" href="/a-propos">À propos</a></li>
                       <li><a className="nav__li" href="/methode">Notre méthode</a></li>
+                      <li><a className="nav__li" href="/modele-mip">Modèle MIP</a></li>
                       <li><a className="nav__li" href="/etudes-de-cas">Études de cas</a></li>
                       <li><a className="nav__li" href="/blog">Blogue</a></li>
                       <li><a className="nav__li" href="/ressources">Ressources &amp; Guides</a></li>
@@ -309,7 +310,7 @@ export default function GetInTouchPage() {
               <ul>
                 <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
                 <li><a href="/services/agents-ia">Déploiement d&apos;agents IA</a></li>
-                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/modele-mip">Modèle MIP (Managed Intelligence)</a></li>
                 <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
               </ul>
             </nav>

@@ -90,6 +90,19 @@ export function HeaderEn({ activePath }: HeaderEnProps) {
                       <li>
                         <a
                           className="nav__li"
+                          href="/en/managed-intelligence-provider"
+                          aria-current={
+                            activePath === "/en/managed-intelligence-provider"
+                              ? "page"
+                              : undefined
+                          }
+                        >
+                          MIP Model
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          className="nav__li"
                           href="/en/case-studies"
                           aria-current={
                             activePath === "/en/case-studies" ? "page" : undefined
@@ -569,7 +582,7 @@ export function FooterEn({
                   <a href="/en/services/ai-agents">AI Agents Deployment</a>
                 </li>
                 <li>
-                  <a href="/en/method">
+                  <a href="/en/managed-intelligence-provider">
                     MIP Model (Managed Intelligence)
                   </a>
                 </li>

@@ -62,6 +62,7 @@ export default function PrivacyPage() {
                       <li><a className="nav__li" href="/">Accueil</a></li>
                       <li><a className="nav__li" href="/a-propos">À propos</a></li>
                       <li><a className="nav__li" href="/methode">Notre méthode</a></li>
+                      <li><a className="nav__li" href="/modele-mip">Modèle MIP</a></li>
                       <li><a className="nav__li" href="/etudes-de-cas">Études de cas</a></li>
                       <li><a className="nav__li" href="/blog">Blogue</a></li>
                       <li><a className="nav__li" href="/ressources">Ressources & Guides</a></li>
@@ -363,7 +364,7 @@ export default function PrivacyPage() {
               <h3>IA & Financement<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/agents-ia">Déploiement d'agents IA</a></li>
-                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/modele-mip">Modèle MIP (Managed Intelligence)</a></li>
                 <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI & ESSOR</a></li>
               </ul>
             </nav>
