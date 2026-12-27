@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     "Politique de protection des renseignements personnels et de confidentialité de Stigma Technologies Inc., conforme aux exigences de la Loi 25 au Québec.",
   alternates: {
     canonical: "https://stigmatech.ca/confidentialite",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/confidentialite",
+      "en-CA": "https://stigmatech.ca/en/privacy",
+    },
   },
   openGraph: {
     url: "https://stigmatech.ca/confidentialite",
@@ -359,8 +363,8 @@ export default function PrivacyPage() {
               <h3>IA & Financement<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/agents-ia">Déploiement d'agents IA</a></li>
-                <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-                <li><a href="/ressources">Subventions Scale AI & ESSOR</a></li>
+                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI & ESSOR</a></li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Secteurs d'activité">

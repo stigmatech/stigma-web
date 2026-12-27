@@ -48,6 +48,10 @@ export default async function HomeEnPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"Stigma Technologies\", \"url\": \"https://stigmatech.ca/en\", \"inLanguage\": \"en-CA\", \"description\": \"Managed Intelligence Provider (MIP): 24/7 Managed IT, Law 25 Zero-Trust cybersecurity, and autonomous AI agents in Quebec and Canada.\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}]}]}" }}
+      />
       <HeaderEn activePath="/en" />
 
       <main id="main">

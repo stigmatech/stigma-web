@@ -25,6 +25,10 @@ export const metadata: Metadata = {
 export default function PrivacyEnPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"name\": \"Privacy Policy — Stigma Technologies\", \"url\": \"https://stigmatech.ca/en/privacy\", \"inLanguage\": \"en-CA\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Privacy Policy\", \"item\": \"https://stigmatech.ca/en/privacy\"}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/legal.css" />
       <HeaderEn activePath="/en/privacy" />
 

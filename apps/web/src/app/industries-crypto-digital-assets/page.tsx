@@ -317,7 +317,7 @@ const content = `
           </a>
         </div>
         <div class="caseband__media">
-          <img src="/assets/img/covers/how-to-optimize-for-answer-engines-2026-guide.jpg" alt="Centre de distribution moderne avec réseau haute performance supervisé par Stigma." width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/img/covers/case-fde-logistique-qc.jpg" alt="Centre de distribution moderne avec réseau haute performance supervisé par Stigma." width="1600" height="1067" loading="lazy" decoding="async">
         </div>
       </div>
     </section>

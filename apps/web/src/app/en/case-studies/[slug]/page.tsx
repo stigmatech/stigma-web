@@ -65,8 +65,40 @@ export default async function CaseStudyEnDetailPage({
   const next =
     idx !== -1 && all.length > 1 ? all[(idx + 1) % all.length] : undefined;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: cs.title,
+        description: cs.summary,
+        inLanguage: "en-CA",
+        url: `https://stigmatech.ca/en/case-studies/${cs.slug}`,
+        image: cs.coverUrl,
+        publisher: {
+          "@type": "Organization",
+          name: "Stigma Technologies",
+          url: "https://stigmatech.ca",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        inLanguage: "en-CA",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://stigmatech.ca/en" },
+          { "@type": "ListItem", position: 2, name: "Case Studies", item: "https://stigmatech.ca/en/case-studies" },
+          { "@type": "ListItem", position: 3, name: cs.title, item: `https://stigmatech.ca/en/case-studies/${cs.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HeaderEn activePath="/en/case-studies" />
 
       <main id="main">

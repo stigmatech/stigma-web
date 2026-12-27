@@ -11,6 +11,10 @@ export const metadata: Metadata = {
     "Stigma Technologies simplifie les TI dans un monde complexe : services informatiques gérés 24/7, cybersécurité Zero-Trust (Loi 25) et déploiement d'agents IA financés jusqu'à 85 % via Scale AI & ESSOR.",
   alternates: {
     canonical: "https://stigmatech.ca",
+    languages: {
+      "fr-CA": "https://stigmatech.ca",
+      "en-CA": "https://stigmatech.ca/en",
+    },
   },
   openGraph: {
     title:
@@ -991,8 +995,8 @@ export default async function HomePage() {
               <ul>
                 <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
                 <li><a href="/services/agents-ia">Déploiement d'agents IA</a></li>
-                <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-                <li><a href="/ressources">Subventions Scale AI & ESSOR</a></li>
+                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI & ESSOR</a></li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Secteurs d'activité">

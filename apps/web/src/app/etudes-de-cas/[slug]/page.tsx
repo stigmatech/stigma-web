@@ -26,6 +26,10 @@ export async function generateMetadata({
     description: study.summary,
     alternates: {
       canonical: `https://stigmatech.ca/etudes-de-cas/${study.slug}`,
+      languages: {
+        "fr-CA": `https://stigmatech.ca/etudes-de-cas/${study.slug}`,
+        "en-CA": "https://stigmatech.ca/en/case-studies",
+      },
     },
     openGraph: {
       title: `${study.title} | Stigma Technologies`,
@@ -189,8 +193,8 @@ const footerHtml = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">

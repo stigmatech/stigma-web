@@ -25,6 +25,10 @@ export const metadata: Metadata = {
 export default function CookiesEnPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"name\": \"Cookie Policy — Stigma Technologies\", \"url\": \"https://stigmatech.ca/en/cookies\", \"inLanguage\": \"en-CA\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Cookie Policy\", \"item\": \"https://stigmatech.ca/en/cookies\"}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/legal.css" />
       <HeaderEn activePath="/en/cookies" />
 

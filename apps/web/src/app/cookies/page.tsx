@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     "Découvrez comment Stigma Technologies utilise les témoins (cookies) sur son site conformément aux normes de protection de la vie privée et à la Loi 25 du Québec.",
   alternates: {
     canonical: "https://stigmatech.ca/temoins",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/temoins",
+      "en-CA": "https://stigmatech.ca/en/cookies",
+    },
   },
   openGraph: {
     url: "https://stigmatech.ca/temoins",
@@ -290,8 +294,8 @@ export default function CookiesPage() {
               <h3>IA & Financement<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/agents-ia">Déploiement d'agents IA</a></li>
-                <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-                <li><a href="/ressources">Subventions Scale AI & ESSOR</a></li>
+                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI & ESSOR</a></li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Secteurs d'activité">

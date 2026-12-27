@@ -41,6 +41,10 @@ const arrow = (
 export default function AboutEnPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"AboutPage\", \"name\": \"About Stigma Technologies\", \"url\": \"https://stigmatech.ca/en/about\", \"inLanguage\": \"en-CA\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"About\", \"item\": \"https://stigmatech.ca/en/about\"}]}]}" }}
+      />
       <HeaderEn activePath="/en/about" />
 
       <main id="main">
@@ -289,7 +293,7 @@ export default function AboutEnPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/b2b-landing-page-test-brief.jpg"
+                    src="/assets/img/covers/res-grille-cloud.jpg"
                     alt="Law 25 compliance guide for Quebec"
                     width="1440"
                     height="1008"
@@ -309,7 +313,7 @@ export default function AboutEnPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/ab-testing-case-studies-by-industry.jpg"
+                    src="/assets/img/covers/res-subventions-scale-ai.jpg"
                     alt="Managed Intelligence Provider and enterprise AI"
                     width="1440"
                     height="1008"
@@ -329,7 +333,7 @@ export default function AboutEnPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/b2b-website-reporting-template.jpg"
+                    src="/assets/img/covers/res-indice-cyber-ia.jpg"
                     alt="Funding technology projects with Scale AI and ESSOR"
                     width="1440"
                     height="1008"

@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://stigmatech.ca/resources-astro-build-checklist',
+    languages: {
+      "fr-CA": "https://stigmatech.ca/resources-astro-build-checklist",
+      "en-CA": "https://stigmatech.ca/en/resources",
+    },
   },
 };
 
@@ -134,7 +138,7 @@ const content = `
           <h1 class="reshero__title">Douze questions indispensables avant de migrer votre infrastructure vers le Cloud</h1>
           <p class="reshero__sub">La grille d'évaluation pratique pour auditer une proposition de migration infonuagique ou de gestion TI : souveraineté des données, propriété des accès, sauvegardes immuables et engagements de service.</p>
         </div>
-        <img class="reshero__cover" src="/assets/img/covers/astro-lumos-build-checklist.jpg" alt="Grille d'évaluation pour la modernisation cloud et TI" width="2400" height="1600" fetchpriority="high">
+        <img class="reshero__cover" src="/assets/img/covers/res-grille-cloud.jpg" alt="Grille d'évaluation pour la modernisation cloud et TI" width="2400" height="1600" fetchpriority="high">
       </div>
     </header>
 
@@ -337,8 +341,8 @@ const content = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">

@@ -31,6 +31,10 @@ export default async function CaseStudiesEnPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"CollectionPage\", \"name\": \"Case Studies — Stigma Technologies\", \"url\": \"https://stigmatech.ca/en/case-studies\", \"inLanguage\": \"en-CA\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Case Studies\", \"item\": \"https://stigmatech.ca/en/case-studies\"}]}]}" }}
+      />
       <HeaderEn activePath="/en/case-studies" />
 
       <main id="main">

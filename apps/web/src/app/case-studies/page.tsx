@@ -11,6 +11,10 @@ export const metadata: Metadata = {
     "Découvrez des résultats concrets obtenus par des PME et entreprises québécoises avec Stigma Technologies : conformité Loi 25, sauvegardes immuables Veeam, cybersécurité Zero-Trust et déploiement IA.",
   alternates: {
     canonical: "https://stigmatech.ca/etudes-de-cas",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/etudes-de-cas",
+      "en-CA": "https://stigmatech.ca/en/case-studies",
+    },
   },
   openGraph: {
     title: "Études de cas TI, Cybersécurité & IA | Stigma Technologies",
@@ -174,8 +178,8 @@ const footerHtml = `
           <ul>
             <li><a href="/services/fde">Ingénierie IA embarquée (FDE)</a></li>
             <li><a href="/services/agents-ia">Déploiement d’agents IA</a></li>
-            <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-            <li><a href="/ressources">Subventions Scale AI &amp; ESSOR</a></li>
+            <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+            <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Secteurs">

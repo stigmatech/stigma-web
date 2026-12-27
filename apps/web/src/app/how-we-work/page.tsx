@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     "Découvrez comment Stigma Technologies opère vos TI au quotidien : diagnostic d'infrastructure, surveillance proactive 24/7, conformité Loi 25, agents IA et gouvernance mensuelle transparente.",
   alternates: {
     canonical: "https://stigmatech.ca/methode",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/methode",
+      "en-CA": "https://stigmatech.ca/en/method",
+    },
   },
   openGraph: {
     url: "https://stigmatech.ca/methode",
@@ -477,8 +481,8 @@ export default function HowWeWorkPage() {
               <h3>IA & Financement<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/agents-ia">Déploiement d'agents IA</a></li>
-                <li><a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a></li>
-                <li><a href="/ressources">Subventions Scale AI & ESSOR</a></li>
+                <li><a href="/methode">Modèle MIP (Managed Intelligence)</a></li>
+                <li><a href="/services/subventions-scale-ai-essor">Subventions Scale AI & ESSOR</a></li>
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Secteurs d'activité">

@@ -9,6 +9,10 @@ export const metadata: Metadata = {
     "Analyses, guides pratiques et perspectives sur les services TI gérés, la cybersécurité Zero-Trust, la conformité Loi 25 et le déploiement d’agents IA au Québec.",
   alternates: {
     canonical: "https://stigmatech.ca/blog",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/blog",
+      "en-CA": "https://stigmatech.ca/en/blog",
+    },
   },
   openGraph: {
     title: "Blogue & Stratégie TI | Stigma Technologies",

@@ -153,6 +153,10 @@ export default async function SitemapEnPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"name\": \"Sitemap — Stigma Technologies\", \"url\": \"https://stigmatech.ca/en/sitemap\", \"inLanguage\": \"en-CA\"}, {\"@type\": \"BreadcrumbList\", \"inLanguage\": \"en-CA\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://stigmatech.ca/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Sitemap\", \"item\": \"https://stigmatech.ca/en/sitemap\"}]}]}" }}
+      />
       <link rel="stylesheet" href="/assets/css/legal.css" />
       <HeaderEn activePath="/en/sitemap" />
 

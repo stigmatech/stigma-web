@@ -192,7 +192,7 @@ const content = `
           </a>
         </div>
         <div class="caseband__media">
-          <img src="/assets/img/covers/b2b-demo-form-optimization.jpg" alt="Modern factory and production floor secured by Stigma Technologies." width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/img/covers/case-veeam-manufacturier-qc.jpg" alt="Modern factory and production floor secured by Stigma Technologies." width="1600" height="1067" loading="lazy" decoding="async">
         </div>
       </div>
     </section>

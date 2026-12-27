@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     "Stigma Technologies est un Managed Intelligence Provider (MIP) basé à Montréal, au service des PME du Québec et du Canada. Services TI gérés, cybersécurité Loi 25 et agents IA.",
   alternates: {
     canonical: "https://stigmatech.ca/a-propos",
+    languages: {
+      "fr-CA": "https://stigmatech.ca/a-propos",
+      "en-CA": "https://stigmatech.ca/en/about",
+    },
   },
   openGraph: {
     url: "https://stigmatech.ca/a-propos",
@@ -492,7 +496,7 @@ export default function AboutPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/b2b-landing-page-test-brief.jpg"
+                    src="/assets/img/covers/res-grille-cloud.jpg"
                     alt="Guide de conformité Loi 25 au Québec"
                     width="1440"
                     height="1008"
@@ -512,7 +516,7 @@ export default function AboutPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/ab-testing-case-studies-by-industry.jpg"
+                    src="/assets/img/covers/res-subventions-scale-ai.jpg"
                     alt="Managed Intelligence Provider et IA en entreprise"
                     width="1440"
                     height="1008"
@@ -532,7 +536,7 @@ export default function AboutPage() {
                 <div className="post-card__media">
                   <img
                     className="post-card__img"
-                    src="/assets/img/covers/b2b-website-reporting-template.jpg"
+                    src="/assets/img/covers/res-indice-cyber-ia.jpg"
                     alt="Financement de projets technologiques Scale AI et ESSOR"
                     width="1440"
                     height="1008"
@@ -659,10 +663,10 @@ export default function AboutPage() {
                   <a href="/services/agents-ia">Déploiement d’agents IA</a>
                 </li>
                 <li>
-                  <a href="/services/subventions-scale-ai-essor">Modèle MIP (Managed Intelligence)</a>
+                  <a href="/methode">Modèle MIP (Managed Intelligence)</a>
                 </li>
                 <li>
-                  <a href="/ressources">Subventions Scale AI &amp; ESSOR</a>
+                  <a href="/services/subventions-scale-ai-essor">Subventions Scale AI &amp; ESSOR</a>
                 </li>
               </ul>
             </nav>

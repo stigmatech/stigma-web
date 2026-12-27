@@ -248,7 +248,7 @@ const content = `
           </a>
         </div>
         <div class="caseband__media">
-          <img src="/assets/img/covers/aeo-vs-seo-what-changes-for-marketing-teams.jpg" alt="Modern workstation displaying the Stigma Sentinel dashboard." width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/img/covers/case-loi25-finance-qc.jpg" alt="Modern workstation displaying the Stigma Sentinel dashboard." width="1600" height="1067" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
