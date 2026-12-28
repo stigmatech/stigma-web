@@ -12,6 +12,14 @@ export const metadata: Metadata = {
     url: "https://stigmatech.ca/en/resources",
     locale: "en_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/covers/res-diagnostic-loi25.jpg",
+        width: 1200,
+        height: 760,
+        alt: "Resources & IT Tools Hub — Stigma Technologies",
+      },
+    ],
   },
   alternates: {
     canonical: "https://stigmatech.ca/en/resources",
@@ -35,6 +43,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      inLanguage: "en-CA",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://stigmatech.ca/en" },
         { "@type": "ListItem", position: 2, name: "Resources & Tools", item: "https://stigmatech.ca/en/resources" },
@@ -146,6 +155,22 @@ const content = `
                 <a class="btn-bubble-arrow btn-bubble-arrow--black" href="/en/blog/scale-ai-essor-grants-financing-ai-projects">
                   <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                   <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">View the guide</span></div>
+                  <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="res-card">
+              <img class="res-card__img" src="/assets/img/separates-agents-ia.jpg" alt="MSP vs MSSP vs MIP Model comparison — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
+              <span class="res-card__kind">Comparison · MIP Model</span>
+              <h2 class="res-card__title"><a href="/en/managed-intelligence-provider#msp-vs-mip">MSP vs MSSP vs MIP: which model fits your SMB?</a></h2>
+              <p class="res-card__desc">Side-by-side matrix across 6 key dimensions: primary goal, operating mode, AI approach, Law 25 governance, commercial model, and code ownership.</p>
+              <div class="res-card__cta">
+                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/en/managed-intelligence-provider#msp-vs-mip">
+                  <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+                  <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Compare models</span></div>
                   <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                 </a>
               </div>

@@ -10,6 +10,14 @@ export const metadata: Metadata = {
     url: 'https://stigmatech.ca/ressources',
     locale: 'fr_CA',
     type: 'website',
+    images: [
+      {
+        url: 'https://stigmatech.ca/assets/img/covers/res-diagnostic-loi25.jpg',
+        width: 1200,
+        height: 760,
+        alt: 'Centre de ressources & Outils TI — Stigma Technologies',
+      },
+    ],
   },
   alternates: {
     canonical: 'https://stigmatech.ca/ressources',
@@ -33,6 +41,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      inLanguage: "fr-CA",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: "https://stigmatech.ca/" },
         { "@type": "ListItem", position: 2, name: "Ressources & Outils", item: "https://stigmatech.ca/ressources" },
@@ -123,7 +132,8 @@ const content = `
                         <div class="nav__group-list">
                           <a class="nav__link" href="/services/fde"><span class="nav__link-title">Ingénierie IA embarquée (FDE)</span><span class="nav__link-blurb">Audit opérationnel gratuit et déploiement IA économique en 30 jours.</span></a>
                           <a class="nav__link" href="/services/agents-ia"><span class="nav__link-title">Déploiement d’agents IA autonomes</span><span class="nav__link-blurb">Automatisation intelligente des processus opérationnels et flux d’affaires.</span></a>
-                          <a class="nav__link" href="/services/subventions-scale-ai-essor"><span class="nav__link-title">Subventions Scale AI &amp; ESSOR</span><span class="nav__link-blurb">Financement gouvernemental jusqu’à 85% de vos projets technologiques et IA.</span></a>
+                          <a class="nav__link" href="/services/subventions-scale-ai-essor"><span class="nav__link-title">Subventions Scale AI &amp; ESSOR</span><span class="nav__link-blurb">Financement gouvernemental jusqu’à 85 % de vos projets technologiques et IA.</span></a>
+                          <a class="nav__link" href="/modele-mip"><span class="nav__link-title">Modèle MIP</span><span class="nav__link-blurb">Orchestration intelligente des TI, de la sécurité Loi 25 et des agents IA.</span></a>
                         </div>
                       </div>
                     </div>
@@ -250,6 +260,22 @@ const content = `
                 <a class="btn-bubble-arrow btn-bubble-arrow--black" href="/blog/subventions-scale-ai-essor-pcan-projets-ia">
                   <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                   <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Consulter le guide</span></div>
+                  <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="res-card">
+              <img class="res-card__img" src="/assets/img/separates-agents-ia.jpg" alt="Comparatif MSP vs MSSP vs Modèle MIP — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
+              <span class="res-card__kind">Comparatif · Modèle MIP</span>
+              <h2 class="res-card__title"><a href="/modele-mip#msp-vs-mip">Comparatif MSP vs MSSP vs MIP : quel modèle pour votre PME ?</a></h2>
+              <p class="res-card__desc">Tableau détaillé sur 6 critères clés : objectif opérationnel, mode d’intervention, approche IA, gouvernance Loi 25, modèle économique et propriété du code.</p>
+              <div class="res-card__cta">
+                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/modele-mip#msp-vs-mip">
+                  <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
+                  <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Comparer les modèles</span></div>
                   <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                 </a>
               </div>
