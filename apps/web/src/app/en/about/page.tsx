@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { FooterEn, HeaderEn } from "@/components/SiteChromeEn";
+import { formatDateByLang, getAllBlogPosts } from "@/sanity/lib/fetchPosts";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "About Stigma Technologies | Managed Intelligence Provider (MIP)",
@@ -46,7 +49,10 @@ const arrow = (
   </span>
 );
 
-export default function AboutEnPage() {
+export default async function AboutEnPage() {
+  const { posts } = await getAllBlogPosts("en");
+  const latestPosts = posts.slice(0, 3);
+
   return (
     <>
       <script
@@ -297,66 +303,28 @@ export default function AboutEnPage() {
               Intelligence for<br />local leaders
             </h2>
             <div className="blogteaser__grid">
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-grille-cloud.jpg"
-                    alt="Law 25 compliance guide for Quebec"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Cybersecurity</span>
-                  <span>November 2026</span>
-                </div>
-                <h3>Law 25 in Quebec: The Essential Checklist to Protect Your SMB</h3>
-                <a className="post-card__link" href="/en/blog">
-                  Read the article →
-                </a>
-              </article>
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-subventions-scale-ai.jpg"
-                    alt="Managed Intelligence Provider and enterprise AI"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Artificial Intelligence</span>
-                  <span>November 2026</span>
-                </div>
-                <h3>Why the MIP Model Is Replacing Traditional IT Services</h3>
-                <a className="post-card__link" href="/en/blog">
-                  Read the article →
-                </a>
-              </article>
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-indice-cyber-ia.jpg"
-                    alt="Funding technology projects with Scale AI and ESSOR"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Grants</span>
-                  <span>October 2026</span>
-                </div>
-                <h3>Scale AI &amp; ESSOR Programs: How to Fund Up to 85% of Your Transformation</h3>
-                <a className="post-card__link" href="/en/blog">
-                  Read the article →
-                </a>
-              </article>
+              {latestPosts.map((post) => (
+                <article className="post-card" key={post.slug}>
+                  <div className="post-card__media">
+                    <img
+                      className="post-card__img"
+                      src={post.coverUrl}
+                      alt={post.coverAlt}
+                      width="1440"
+                      height="1008"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="post-card__meta">
+                    <span className="post-card__tag">{post.categoryTitle}</span>
+                    <span>{formatDateByLang(post.publishedAt, "en")}</span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <a className="post-card__link" href={post.href}>
+                    Read the article →
+                  </a>
+                </article>
+              ))}
             </div>
           </div>
         </section>

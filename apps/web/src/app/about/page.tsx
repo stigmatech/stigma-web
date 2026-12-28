@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { formatDateByLang, getAllBlogPosts } from "@/sanity/lib/fetchPosts";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "À propos de Stigma Technologies | Managed Intelligence Provider (MIP)",
@@ -52,7 +55,10 @@ const jsonLd = {
   ],
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { posts } = await getAllBlogPosts("fr");
+  const latestPosts = posts.slice(0, 3);
+
   return (
     <>
       <script
@@ -542,66 +548,28 @@ export default function AboutPage() {
               Intelligence pour les<br />dirigeants d’ici
             </h2>
             <div className="blogteaser__grid">
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-grille-cloud.jpg"
-                    alt="Guide de conformité Loi 25 au Québec"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Cybersécurité</span>
-                  <span>Novembre 2026</span>
-                </div>
-                <h3>Loi 25 au Québec : La liste de contrôle essentielle pour protéger votre PME</h3>
-                <a className="post-card__link" href="/blog/6-points-essentiels-loi-25-projet-loi-64-pme-quebec">
-                  Lire l’article →
-                </a>
-              </article>
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-subventions-scale-ai.jpg"
-                    alt="Managed Intelligence Provider et IA en entreprise"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Intelligence Artificielle</span>
-                  <span>Novembre 2026</span>
-                </div>
-                <h3>Pourquoi le modèle MIP remplace les services informatiques traditionnels</h3>
-                <a className="post-card__link" href="/ressources/comparatif-msp-mssp-mip">
-                  Lire l’article →
-                </a>
-              </article>
-              <article className="post-card">
-                <div className="post-card__media">
-                  <img
-                    className="post-card__img"
-                    src="/assets/img/covers/res-indice-cyber-ia.jpg"
-                    alt="Financement de projets technologiques Scale AI et ESSOR"
-                    width="1440"
-                    height="1008"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="post-card__meta">
-                  <span className="post-card__tag">Subventions</span>
-                  <span>Octobre 2026</span>
-                </div>
-                <h3>Programmes Scale AI &amp; ESSOR : Comment financer jusqu’à 85 % de votre transformation</h3>
-                <a className="post-card__link" href="/blog/subventions-scale-ai-essor-pcan-projets-ia">
-                  Lire l’article →
-                </a>
-              </article>
+              {latestPosts.map((post) => (
+                <article className="post-card" key={post.slug}>
+                  <div className="post-card__media">
+                    <img
+                      className="post-card__img"
+                      src={post.coverUrl}
+                      alt={post.coverAlt}
+                      width="1440"
+                      height="1008"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="post-card__meta">
+                    <span className="post-card__tag">{post.categoryTitle}</span>
+                    <span>{formatDateByLang(post.publishedAt, "fr")}</span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <a className="post-card__link" href={post.href}>
+                    Lire l’article →
+                  </a>
+                </article>
+              ))}
             </div>
           </div>
         </section>
