@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     url: "https://stigmatech.ca/modele-mip",
     locale: "fr_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/separates-agents-ia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Modèle Managed Intelligence Provider (MIP) — Stigma Technologies",
+      },
+    ],
   },
 };
 
@@ -184,6 +192,7 @@ const content = `
                           <a class="nav__link" href="/services/fde"><span class="nav__link-title">Ingénierie IA embarquée (FDE)</span><span class="nav__link-blurb">Audit opérationnel gratuit et déploiement IA économique en 30 jours.</span></a>
                           <a class="nav__link" href="/services/agents-ia"><span class="nav__link-title">Déploiement d’agents IA autonomes</span><span class="nav__link-blurb">Automatisation intelligente des processus opérationnels et flux d’affaires.</span></a>
                           <a class="nav__link" href="/services/subventions-scale-ai-essor"><span class="nav__link-title">Subventions Scale AI &amp; ESSOR</span><span class="nav__link-blurb">Financement gouvernemental jusqu’à 85 % de vos projets technologiques et IA.</span></a>
+                          <a class="nav__link" href="/modele-mip" aria-current="page"><span class="nav__link-title">Modèle MIP</span><span class="nav__link-blurb">Orchestration intelligente des TI, de la sécurité Loi 25 et des agents IA.</span></a>
                         </div>
                       </div>
                     </div>
@@ -255,7 +264,7 @@ const content = `
       </div>
     </section>
 
-    <section class="section evo" id="msp-vs-mip">
+    <section class="section evo evo--mip" id="msp-vs-mip">
       <div class="container">
         <div class="evo__head">
           <span class="label">MSP vs MIP</span>
@@ -310,6 +319,58 @@ const content = `
               </article>
             </div>
           </div>
+        </div>
+
+        <div class="mip-matrix-wrap">
+          <table class="mip-matrix">
+            <caption>Comparatif détaillé entre MSP, MSSP et Managed Intelligence Provider (MIP)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Critère</th>
+                <th scope="col">MSP classique<span class="mip-matrix__sub">Gestion TI</span></th>
+                <th scope="col">MSSP<span class="mip-matrix__sub">Sécurité gérée</span></th>
+                <th scope="col" class="is-mip">Stigma · MIP<span class="mip-matrix__sub">Intelligence gérée</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Objectif principal</th>
+                <td>Maintenir les postes, serveurs et réseaux opérationnels.</td>
+                <td>Détecter les menaces et surveiller les alertes de sécurité.</td>
+                <td class="is-mip">Prévenir les incidents, automatiser les processus et livrer des résultats mesurables.</td>
+              </tr>
+              <tr>
+                <th scope="row">Mode d’intervention</th>
+                <td>Réactif, piloté par file de billets.</td>
+                <td>Surveillance 24/7, escalade manuelle vers vos équipes TI.</td>
+                <td class="is-mip">Remédiation prédictive par agents IA avec validation humaine en un clic.</td>
+              </tr>
+              <tr>
+                <th scope="row">Approche IA</th>
+                <td>Aucune ou simple revente de licences Copilot sans cadre.</td>
+                <td>Algorithmes internes limités à la corrélation d’alertes.</td>
+                <td class="is-mip">Double architecture (Stigma Assist + Sentinel) et agents FDE sur mesure.</td>
+              </tr>
+              <tr>
+                <th scope="row">Gouvernance Loi 25</th>
+                <td>Partielle (souvent hors périmètre contractuel).</td>
+                <td>Journaux de sécurité techniques uniquement.</td>
+                <td class="is-mip">Hébergement Canada, RBAC, zéro entraînement public et preuves mensuelles d’audit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Modèle économique</th>
+                <td>Forfait par utilisateur / poste, outils empilés.</td>
+                <td>Forfait par terminal + licences SIEM propriétaires.</td>
+                <td class="is-mip">Couche consolidée frugale, subventionnable jusqu’à 85 % (Scale AI, ESSOR, PCAN).</td>
+              </tr>
+              <tr>
+                <th scope="row">Propriété &amp; livrables</th>
+                <td>Rapport de billets fermés.</td>
+                <td>Rapport d’alertes et d’incidents.</td>
+                <td class="is-mip">Tableau de bord ROI mensuel et code des agents FDE 100 % propriété client.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -442,9 +503,23 @@ const content = `
             <p>Automatisation des factures, soumissions et bons de commande, agents RAG internes respectant vos droits SharePoint/RBAC et déploiement dans votre Cloud privé.</p>
           </article>
         </div>
+
+        <div class="mip-cases" aria-label="Études de cas liées au modèle MIP">
+          <a class="mip-case-card" href="/etudes-de-cas/agents-ia-fde-scale-ai-distribution-logistique">
+            <span class="mip-case-card__kicker">Étude de cas · Agents IA &amp; FDE</span>
+            <h3>Automatisation logistique et financement Scale AI</h3>
+            <p>Déploiement d’agents IA connectés aux opérations d’une PME québécoise en distribution, avec gouvernance et ROI mesuré dès le premier mois.</p>
+            <span class="mip-case-card__link">Lire l’étude de cas <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mip-case-card" href="/etudes-de-cas/conformite-loi-25-zero-trust-pme-financiere">
+            <span class="mip-case-card__kicker">Étude de cas · Zero-Trust &amp; Loi 25</span>
+            <h3>Posture de sécurité consolidée pour PME financière</h3>
+            <p>Harmonisation des contrôles d’accès, de la télémétrie EDR/XDR et de la documentation de conformité Loi 25 sans friction pour les équipes.</p>
+            <span class="mip-case-card__link">Lire l’étude de cas <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </div>
     </section>
-  </main>
 `;
 
 const footerHtml = `
@@ -505,6 +580,7 @@ const footerHtml = `
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <section class="closer">

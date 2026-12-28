@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     url: "https://stigmatech.ca/en/managed-intelligence-provider",
     locale: "en_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/separates-agents-ia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Managed Intelligence Provider (MIP) Model — Stigma Technologies",
+      },
+    ],
   },
 };
 
@@ -155,7 +163,7 @@ const mainContent = `
       </div>
     </section>
 
-    <section class="section evo" id="msp-vs-mip">
+    <section class="section evo evo--mip" id="msp-vs-mip">
       <div class="container">
         <div class="evo__head">
           <span class="label">MSP vs MIP</span>
@@ -210,6 +218,58 @@ const mainContent = `
               </article>
             </div>
           </div>
+        </div>
+
+        <div class="mip-matrix-wrap">
+          <table class="mip-matrix">
+            <caption>Detailed comparison between MSP, MSSP, and Managed Intelligence Provider (MIP)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Classic MSP<span class="mip-matrix__sub">IT Management</span></th>
+                <th scope="col">MSSP<span class="mip-matrix__sub">Managed Security</span></th>
+                <th scope="col" class="is-mip">Stigma · MIP<span class="mip-matrix__sub">Managed Intelligence</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Primary goal</th>
+                <td>Keep workstations, servers, and networks running.</td>
+                <td>Detect threats and monitor security alerts.</td>
+                <td class="is-mip">Prevent incidents, automate workflows, and deliver measurable business outcomes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Operating mode</th>
+                <td>Reactive, driven by ticket queues.</td>
+                <td>24/7 monitoring with manual escalation to your team.</td>
+                <td class="is-mip">Predictive remediation by AI agents with one-tap human approval.</td>
+              </tr>
+              <tr>
+                <th scope="row">AI approach</th>
+                <td>None, or reselling Copilot seats without governance.</td>
+                <td>Internal engines limited to alert correlation.</td>
+                <td class="is-mip">Dual architecture (Stigma Assist + Sentinel) and custom FDE agents.</td>
+              </tr>
+              <tr>
+                <th scope="row">Law 25 governance</th>
+                <td>Partial (often out of contract scope).</td>
+                <td>Technical security logs only.</td>
+                <td class="is-mip">Canadian hosting, RBAC, zero public training, and monthly audit evidence.</td>
+              </tr>
+              <tr>
+                <th scope="row">Commercial model</th>
+                <td>Per-seat fee with stacked vendor tools.</td>
+                <td>Per-endpoint fee plus proprietary SIEM licenses.</td>
+                <td class="is-mip">Consolidated frugal layer, eligible for up to 85% grants (Scale AI, ESSOR, CDAP).</td>
+              </tr>
+              <tr>
+                <th scope="row">Ownership &amp; reporting</th>
+                <td>Closed-ticket count report.</td>
+                <td>Alert and incident digest.</td>
+                <td class="is-mip">Monthly ROI scorecard and 100% client-owned FDE agent code.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -342,9 +402,23 @@ const mainContent = `
             <p>Automated invoicing, quotes, and purchase orders, internal RAG agents enforcing SharePoint/RBAC permissions, and private cloud deployment.</p>
           </article>
         </div>
+
+        <div class="mip-cases" aria-label="Case studies linked to the MIP model">
+          <a class="mip-case-card" href="/en/case-studies/law-25-zero-trust-financial-smb">
+            <span class="mip-case-card__kicker">Case study · Zero-Trust &amp; Law 25</span>
+            <h3>Consolidated security posture for a financial SMB</h3>
+            <p>Unified access controls, EDR/XDR telemetry, and Law 25 compliance documentation without slowing down internal teams.</p>
+            <span class="mip-case-card__link">Read case study <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mip-case-card" href="/en/case-studies/immutable-veeam-backups-manufacturer">
+            <span class="mip-case-card__kicker">Case study · Resilience &amp; Continuity</span>
+            <h3>Immutable Veeam backups for manufacturing</h3>
+            <p>Hardened backup architecture and verified recovery procedures aligned with cyber insurance and continuity standards.</p>
+            <span class="mip-case-card__link">Read case study <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </div>
     </section>
-  </main>
 `;
 
 const postGrantContent = `
@@ -405,6 +479,7 @@ const postGrantContent = `
       </div>
     </div>
   </section>
+  </main>
 `;
 
 export default function ManagedIntelligenceProviderEnPage() {
