@@ -13,15 +13,52 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    title: "À propos de Stigma Technologies | Managed Intelligence Provider (MIP)",
+    description:
+      "Stigma Technologies est un Managed Intelligence Provider (MIP) basé à Montréal, au service des PME du Québec et du Canada. Services TI gérés, cybersécurité Loi 25 et agents IA.",
     url: "https://stigmatech.ca/a-propos",
     locale: "fr_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/separates-agents-ia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "À propos de Stigma Technologies — Managed Intelligence Provider (MIP)",
+      },
+    ],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      name: "À propos de Stigma Technologies",
+      url: "https://stigmatech.ca/a-propos",
+      inLanguage: "fr-CA",
+      description:
+        "Stigma Technologies est un Managed Intelligence Provider (MIP) basé à Montréal : infogérance 24/7, cybersécurité Zero-Trust Loi 25 et agents IA gouvernés.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      inLanguage: "fr-CA",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://stigmatech.ca/" },
+        { "@type": "ListItem", position: 2, name: "À propos", item: "https://stigmatech.ca/a-propos" },
+      ],
+    },
+  ],
 };
 
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <a className="skip-link" href="#main">
         Passer au contenu principal
       </a>
@@ -182,6 +219,12 @@ export default function AboutPage() {
                           <div className="nav__group">
                             <span className="nav__group-label">Intelligence Artificielle &amp; Modèle MIP</span>
                             <div className="nav__group-list">
+                              <a className="nav__link" href="/services/fde">
+                                <span className="nav__link-title">Ingénierie IA embarquée (FDE)</span>
+                                <span className="nav__link-blurb">
+                                  Audit opérationnel gratuit et déploiement IA économique en 30 jours.
+                                </span>
+                              </a>
                               <a className="nav__link" href="/services/agents-ia">
                                 <span className="nav__link-title">Déploiement d’agents IA autonomes</span>
                                 <span className="nav__link-blurb">
@@ -191,7 +234,13 @@ export default function AboutPage() {
                               <a className="nav__link" href="/services/subventions-scale-ai-essor">
                                 <span className="nav__link-title">Subventions Scale AI &amp; ESSOR</span>
                                 <span className="nav__link-blurb">
-                                  Financement gouvernemental jusqu’à 85% de vos projets technologiques et IA.
+                                  Financement gouvernemental jusqu’à 85 % de vos projets technologiques et IA.
+                                </span>
+                              </a>
+                              <a className="nav__link" href="/modele-mip">
+                                <span className="nav__link-title">Modèle MIP</span>
+                                <span className="nav__link-blurb">
+                                  Orchestration intelligente des TI, de la sécurité Loi 25 et des agents IA.
                                 </span>
                               </a>
                             </div>
@@ -307,7 +356,7 @@ export default function AboutPage() {
                   <h3 className="creds__item-title">Subventions Scale AI &amp; Contrats clés en main</h3>
                   <p>
                     Ententes MSA/SOW claires, facturation par bon de commande et montage complet de vos dossiers de
-                    subventions (Scale AI, ESSOR, PCAN) pour financer jusqu’à 85% de vos projets.
+                    subventions (Scale AI, ESSOR, PCAN) pour financer jusqu’à 85 % de vos projets.
                   </p>
                 </li>
               </ul>
@@ -322,10 +371,8 @@ export default function AboutPage() {
                 </div>
                 <a
                   className="badge-link"
-                  href="https://stigmatech.ca"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Stigma Technologies — Managed Intelligence Provider (MIP)"
+                  href="/modele-mip"
+                  aria-label="Découvrir le modèle Managed Intelligence Provider (MIP) de Stigma Technologies"
                 >
                   <img
                     className="badge"
@@ -412,7 +459,7 @@ export default function AboutPage() {
                 </div>
                 <p>
                   Nos sondes SOC, SentinelOne et Stigma Sentinel neutralisent les vulnérabilités et tentatives
-                  d’intrusion en temps réel, assurant 99.9% de disponibilité sur l’ensemble de vos postes et serveurs.
+                  d’intrusion en temps réel, assurant 99,9 % de disponibilité sur l’ensemble de vos postes et serveurs.
                 </p>
               </article>
               <article className="pillar">
@@ -477,7 +524,7 @@ export default function AboutPage() {
             <div className="quote__card">
               <p>
                 Sur nos mandats de modernisation MIP au Québec, le suivi mensuel démontre une disponibilité moyenne de
-                99.99%, une réduction de 60% des billets récurrents et un financement gouvernemental allant jusqu’à 85%.
+                99,99 %, une réduction de 60 % des billets récurrents et un financement gouvernemental allant jusqu’à 85 %.
               </p>
               <p className="quote__source">
                 Bilans opérationnels et audits de conformité Loi 25, Stigma Technologies, 2026.
@@ -511,7 +558,7 @@ export default function AboutPage() {
                   <span>Novembre 2026</span>
                 </div>
                 <h3>Loi 25 au Québec : La liste de contrôle essentielle pour protéger votre PME</h3>
-                <a className="post-card__link" href="/blog">
+                <a className="post-card__link" href="/blog/6-points-essentiels-loi-25-projet-loi-64-pme-quebec">
                   Lire l’article →
                 </a>
               </article>
@@ -531,7 +578,7 @@ export default function AboutPage() {
                   <span>Novembre 2026</span>
                 </div>
                 <h3>Pourquoi le modèle MIP remplace les services informatiques traditionnels</h3>
-                <a className="post-card__link" href="/blog">
+                <a className="post-card__link" href="/ressources/comparatif-msp-mssp-mip">
                   Lire l’article →
                 </a>
               </article>
@@ -550,8 +597,8 @@ export default function AboutPage() {
                   <span className="post-card__tag">Subventions</span>
                   <span>Octobre 2026</span>
                 </div>
-                <h3>Programmes Scale AI &amp; ESSOR : Comment financer jusqu’à 85% de votre transformation</h3>
-                <a className="post-card__link" href="/blog">
+                <h3>Programmes Scale AI &amp; ESSOR : Comment financer jusqu’à 85 % de votre transformation</h3>
+                <a className="post-card__link" href="/blog/subventions-scale-ai-essor-pcan-projets-ia">
                   Lire l’article →
                 </a>
               </article>
@@ -637,11 +684,14 @@ export default function AboutPage() {
             </nav>
             <nav className="footer__col" aria-label="Cybersécurité">
               <h3>
-                Cybersécurité<span className="footer__count">5</span>
+                Cybersécurité<span className="footer__count">6</span>
               </h3>
               <ul>
                 <li>
                   <a href="/services/cybersecurite-zero-trust">Cybersécurité Zero-Trust</a>
+                </li>
+                <li>
+                  <a href="/services/human-risk-management">Human Risk Management</a>
                 </li>
                 <li>
                   <a href="/services/conformite-loi-25">Conformité Loi 25</a>

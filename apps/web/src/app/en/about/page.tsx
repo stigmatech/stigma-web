@@ -19,6 +19,14 @@ export const metadata: Metadata = {
     url: "https://stigmatech.ca/en/about",
     locale: "en_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/separates-agents-ia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "About Stigma Technologies — Managed Intelligence Provider (MIP)",
+      },
+    ],
   },
 };
 
