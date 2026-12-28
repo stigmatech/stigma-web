@@ -292,7 +292,7 @@ export default function CookiesPage() {
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Intelligence Artificielle">
-              <h3>Intelligence Intelligence IA<span className="footer__count">3</span></h3>
+              <h3>Intelligence IA<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/fde">Ingénierie IA (FDE)</a></li>
                 <li><a href="/services/agents-ia">Agents IA autonomes</a></li>

@@ -46,7 +46,7 @@ export default function ContactHubClient({
     isEn ? "11 to 50 employees" : "11 à 50 employés"
   );
   const [industry, setIndustry] = useState(
-    isEn ? "Professional & Legal Services" : "Services professionnels & Juridique"
+    isEn ? "Professional Services" : "Services professionnels"
   );
   const [timing, setTiming] = useState(
     isEn ? "Within 1 to 3 months" : "D'ici 1 à 3 mois"
@@ -327,7 +327,10 @@ export default function ContactHubClient({
               </span>
             </div>
             <p className="chub__card-desc">
-              <strong>Montreal, QC, Canada</strong> ·{" "}
+              <strong>
+                {isEn ? "Montreal, QC, Canada" : "Montréal, QC, Canada"}
+              </strong>{" "}
+              ·{" "}
               {isEn
                 ? "Serving businesses across Quebec and Canada."
                 : "Intervention partout au Québec et au Canada."}
@@ -670,7 +673,7 @@ export default function ContactHubClient({
                           <option>Manufacturing &amp; Industrial</option>
                           <option>Financial Services &amp; FinTech</option>
                           <option>Insurance &amp; Legal</option>
-                          <option>Professional &amp; Legal Services</option>
+                          <option>Professional Services</option>
                           <option>Distribution &amp; Logistics</option>
                           <option>Construction &amp; Real Estate</option>
                           <option>Healthcare &amp; Clinics</option>
@@ -682,7 +685,7 @@ export default function ContactHubClient({
                           <option>Manufacturier &amp; Industriel</option>
                           <option>Services financiers &amp; FinTech</option>
                           <option>Assurances &amp; Juridique</option>
-                          <option>Services professionnels &amp; Juridique</option>
+                          <option>Services professionnels</option>
                           <option>Distribution &amp; Logistique</option>
                           <option>Construction &amp; Immobilier</option>
                           <option>Santé &amp; Cliniques</option>

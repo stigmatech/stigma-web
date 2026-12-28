@@ -20,6 +20,14 @@ export const metadata: Metadata = {
     url: "https://stigmatech.ca/contact",
     locale: "fr_CA",
     type: "website",
+    images: [
+      {
+        url: "https://stigmatech.ca/assets/img/separates-ti-247.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nous joindre — Stigma Technologies Montréal",
+      },
+    ],
   },
 };
 
@@ -36,6 +44,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      inLanguage: "fr-CA",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: "https://stigmatech.ca/" },
         { "@type": "ListItem", position: 2, name: "Nous joindre", item: "https://stigmatech.ca/contact" },
@@ -191,6 +200,10 @@ export default function GetInTouchPage() {
                                 <span className="nav__link-title">Subventions Scale AI &amp; ESSOR</span>
                                 <span className="nav__link-blurb">Financement gouvernemental jusqu&apos;à 85 % de vos projets technologiques et IA.</span>
                               </a>
+                              <a className="nav__link" href="/modele-mip">
+                                <span className="nav__link-title">Modèle MIP</span>
+                                <span className="nav__link-blurb">Orchestration intelligente des TI, de la sécurité Loi 25 et des agents IA.</span>
+                              </a>
                             </div>
                           </div>
                         </div>
@@ -306,7 +319,7 @@ export default function GetInTouchPage() {
               </ul>
             </nav>
             <nav className="footer__col" aria-label="Intelligence Artificielle">
-              <h3>Intelligence Intelligence IA<span className="footer__count">3</span></h3>
+              <h3>Intelligence IA<span className="footer__count">3</span></h3>
               <ul>
                 <li><a href="/services/fde">Ingénierie IA (FDE)</a></li>
                 <li><a href="/services/agents-ia">Agents IA autonomes</a></li>
