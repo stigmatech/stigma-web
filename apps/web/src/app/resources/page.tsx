@@ -270,10 +270,10 @@ const content = `
             <article class="res-card">
               <img class="res-card__img" src="/assets/img/separates-agents-ia.jpg" alt="Comparatif MSP vs MSSP vs Modèle MIP — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Comparatif · Modèle MIP</span>
-              <h2 class="res-card__title"><a href="/modele-mip#msp-vs-mip">Comparatif MSP vs MSSP vs MIP : quel modèle pour votre PME ?</a></h2>
-              <p class="res-card__desc">Tableau détaillé sur 6 critères clés : objectif opérationnel, mode d’intervention, approche IA, gouvernance Loi 25, modèle économique et propriété du code.</p>
+              <h2 class="res-card__title"><a href="/ressources/comparatif-msp-mssp-mip">Comparatif MSP vs MSSP vs MIP : quel modèle pour votre PME ?</a></h2>
+              <p class="res-card__desc">Tableau détaillé sur 8 critères clés : objectif opérationnel, mode d’intervention, approche IA, cybersécurité Zero-Trust, gouvernance Loi 25, coûts, propriété du code et livrables mensuels.</p>
               <div class="res-card__cta">
-                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/modele-mip#msp-vs-mip">
+                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/ressources/comparatif-msp-mssp-mip">
                   <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                   <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Comparer les modèles</span></div>
                   <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>

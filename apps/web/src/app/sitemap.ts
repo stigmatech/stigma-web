@@ -56,6 +56,7 @@ const RESOURCE_ROUTES = [
   "/ressources/grille-modernisation-cloud",
   "/ressources/auto-evaluation-loi-25",
   "/ressources/preparation-donnees-ia",
+  "/ressources/comparatif-msp-mssp-mip",
 ];
 
 function pushBilingualPair(

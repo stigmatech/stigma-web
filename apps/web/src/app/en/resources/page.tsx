@@ -165,10 +165,10 @@ const content = `
             <article class="res-card">
               <img class="res-card__img" src="/assets/img/separates-agents-ia.jpg" alt="MSP vs MSSP vs MIP Model comparison — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Comparison · MIP Model</span>
-              <h2 class="res-card__title"><a href="/en/managed-intelligence-provider#msp-vs-mip">MSP vs MSSP vs MIP: which model fits your SMB?</a></h2>
-              <p class="res-card__desc">Side-by-side matrix across 6 key dimensions: primary goal, operating mode, AI approach, Law 25 governance, commercial model, and code ownership.</p>
+              <h2 class="res-card__title"><a href="/en/resources/msp-vs-mssp-vs-mip">MSP vs MSSP vs MIP: which model fits your SMB?</a></h2>
+              <p class="res-card__desc">Side-by-side matrix across 8 key dimensions: primary goal, operating mode, AI approach, Zero-Trust security, Law 25 governance, commercial model, IP ownership, and monthly reporting.</p>
               <div class="res-card__cta">
-                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/en/managed-intelligence-provider#msp-vs-mip">
+                <a class="btn-bubble-arrow btn-bubble-arrow--blue" href="/en/resources/msp-vs-mssp-vs-mip">
                   <div class="btn-bubble-arrow__arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
                   <div class="btn-bubble-arrow__content"><span class="btn-bubble-arrow__content-text">Compare models</span></div>
                   <div class="btn-bubble-arrow__arrow is--duplicate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" class="btn-bubble-arrow__arrow-svg"><polyline points="18 8 18 18 8 18" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></polyline><line x1="18" y1="18" x2="5" y2="5" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5"></line></svg></div>
