@@ -176,7 +176,7 @@ export default function PrivacyPage() {
           <div className="container">
             <span className="label">Légal & Conformité</span>
             <h1 className="legalhead__title">Politique de confidentialité (Loi 25)</h1>
-            <p className="legalhead__updated">Dernière mise à jour : 18 novembre 2026</p>
+            <p className="legalhead__updated">Dernière mise à jour : 29 décembre 2026</p>
           </div>
         </header>
 
@@ -201,6 +201,9 @@ export default function PrivacyPage() {
                 pouvez contacter notre Responsable de la protection des renseignements personnels à :
               </p>
               <ul>
+                <li>
+                  <strong>Nom et titre :</strong> Nelly Kake — Responsable de la protection des renseignements personnels (RPRP)
+                </li>
                 <li>
                   <strong>Courriel :</strong>{" "}
                   <a href="mailto:confidentialite@stigmatech.ca">confidentialite@stigmatech.ca</a>
@@ -254,16 +257,28 @@ export default function PrivacyPage() {
                 <strong>« Préférences de témoins »</strong> situé au bas de chaque page de notre site.
               </p>
 
-              <h2>5. Hébergement et souveraineté des données</h2>
+              <h2>5. Hébergement, souveraineté et transfert hors Québec (art. 17 Loi 25)</h2>
               <p>
-                Stigma Technologies applique un principe strict de souveraineté des données. Nos environnements d'hébergement
-                et nos sauvegardes immuables sont localisés dans des centres de données hautement sécurisés situés au{" "}
+                Stigma Technologies applique un principe strict de souveraineté des données. Nos environnements d&apos;hébergement
+                principaux et nos sauvegardes immuables sont localisés dans des centres de données hautement sécurisés situés au{" "}
                 <strong>Canada</strong> (notamment Microsoft Azure région Canada Central / Canada East).
               </p>
               <p>
-                Lorsque nous faisons appel à des sous-traitants technologiques certifiés (Microsoft, SentinelOne, Acronis,
-                Veeam, Proofpoint), nous veillons à ce que des ententes contractuelles strictes de confidentialité et de
-                protection des données soient en place.
+                Toutefois, dans le cadre de l&apos;exploitation du site <strong>stigmatech.ca</strong>, de la sécurisation et de
+                l&apos;acheminement des formulaires ou de l&apos;assistance en ligne, certains fournisseurs techniques spécialisés —
+                notamment <strong>Vercel</strong> (hébergement web et exécution des formulaires), <strong>Cloudflare Turnstile</strong>{" "}
+                (protection anti-bot), <strong>CustomerMates</strong> (gestion des demandes CRM), <strong>c15t / Inth</strong>{" "}
+                (journalisation des consentements), l&apos;outil de prise de rendez-vous en ligne et l&apos;assistant conversationnel{" "}
+                <strong>VoiceStack</strong> (<code>app.voicestack.pro/embed.js</code>) — peuvent traiter, héberger ou communiquer
+                certains renseignements personnels <strong>à l&apos;extérieur du Québec</strong> (notamment aux États-Unis ou dans
+                d&apos;autres territoires où opèrent leurs serveurs).
+              </p>
+              <p>
+                Conformément à l&apos;<strong>article 17 de la Loi 25</strong>, tout transfert hors Québec n&apos;est effectué
+                qu&apos;après une <strong>évaluation des facteurs relatifs à la vie privée (ÉFVP)</strong> et la mise en place de
+                garanties contractuelles et techniques appropriées assurant une protection adéquate des renseignements personnels.
+                Lorsque nous faisons appel à nos sous-traitants technologiques certifiés (Microsoft, SentinelOne, Acronis, Veeam,
+                Proofpoint), des ententes strictes de confidentialité encadrent également le traitement.
               </p>
 
               <h2>6. Durée de conservation</h2>

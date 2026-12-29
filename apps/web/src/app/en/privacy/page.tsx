@@ -37,7 +37,7 @@ export default function PrivacyEnPage() {
           <div className="container">
             <span className="label">Legal &amp; Compliance</span>
             <h1 className="legalhead__title">Privacy Policy (Law 25)</h1>
-            <p className="legalhead__updated">Last updated: November 18, 2026</p>
+            <p className="legalhead__updated">Last updated: December 29, 2026</p>
           </div>
         </header>
 
@@ -69,6 +69,9 @@ export default function PrivacyEnPage() {
                 Privacy Officer at:
               </p>
               <ul>
+                <li>
+                  <strong>Name and title:</strong> Nelly Kake — Privacy Officer (Responsable de la protection des renseignements personnels)
+                </li>
                 <li>
                   <strong>Email:</strong>{" "}
                   <a href="mailto:confidentialite@stigmatech.ca">
@@ -147,19 +150,36 @@ export default function PrivacyEnPage() {
                 the bottom of every page on our website.
               </p>
 
-              <h2>5. Hosting and Data Sovereignty</h2>
+              <h2>5. Hosting, Data Sovereignty, and Transfers Outside Quebec (Law 25, s. 17)</h2>
               <p>
                 Stigma Technologies enforces a strict data sovereignty
-                principle. Our hosting environments and immutable backups are
-                located in highly secure data centers in{" "}
+                principle. Our primary hosting environments and immutable
+                backups are located in highly secure data centers in{" "}
                 <strong>Canada</strong> (including Microsoft Azure Canada
                 Central and Canada East regions).
               </p>
               <p>
-                When we rely on certified technology sub-processors (Microsoft,
-                SentinelOne, Acronis, Veeam, Proofpoint), we ensure strict
-                contractual confidentiality and data protection agreements are
-                in place.
+                However, to operate <strong>stigmatech.ca</strong>, secure and
+                route web form submissions, and provide online assistance,
+                certain specialized third-party providers—including{" "}
+                <strong>Vercel</strong> (web hosting and form processing),{" "}
+                <strong>Cloudflare Turnstile</strong> (anti-bot protection),{" "}
+                <strong>CustomerMates</strong> (CRM intake),{" "}
+                <strong>c15t / Inth</strong> (consent logging), our online
+                scheduling embed, and the <strong>VoiceStack</strong>{" "}
+                conversational widget (<code>app.voicestack.pro/embed.js</code>
+                )—may process, host, or transfer certain personal information{" "}
+                <strong>outside Quebec</strong> (including in the United States
+                or other jurisdictions where their servers operate).
+              </p>
+              <p>
+                In accordance with <strong>section 17 of Law 25</strong>, any
+                transfer outside Quebec occurs only after a{" "}
+                <strong>Privacy Impact Assessment (PIA / ÉFVP)</strong> and
+                with appropriate contractual and technical safeguards ensuring
+                adequate protection. Our certified technology sub-processors
+                (Microsoft, SentinelOne, Acronis, Veeam, Proofpoint) are also
+                governed by strict confidentiality agreements.
               </p>
 
               <h2>6. Retention Period</h2>

@@ -802,14 +802,30 @@ export default function ContactHubClient({
                 <p className="chub__privacy">
                   {isEn ? (
                     <>
-                      Protected in compliance with Quebec Law 25. Your details
-                      are only used to respond to your inquiry.{" "}
-                      <a href="/en/privacy">Privacy Policy</a>.
+                      By submitting this form, you explicitly consent to the
+                      collection and use of the information provided by Stigma
+                      Technologies Inc. to process your inquiry, including any
+                      necessary transfer outside Quebec following a Privacy
+                      Impact Assessment (Law 25). You may withdraw your consent
+                      at any time via{" "}
+                      <a href="mailto:confidentialite@stigmatech.ca">
+                        confidentialite@stigmatech.ca
+                      </a>
+                      . See our <a href="/en/privacy">Privacy Policy</a>.
                     </>
                   ) : (
                     <>
-                      Protégé conformément à la Loi 25 du Québec. Vos coordonnées
-                      ne servent qu&apos;à répondre à votre demande.{" "}
+                      En soumettant ce formulaire, vous consentez explicitement à
+                      la collecte et à l&apos;utilisation des renseignements
+                      fournis par Stigma Technologies Inc. afin de traiter votre
+                      demande, y compris à tout transfert hors Québec nécessaire
+                      après évaluation des facteurs relatifs à la vie privée
+                      (Loi 25). Vous pouvez retirer votre consentement en tout
+                      temps via{" "}
+                      <a href="mailto:confidentialite@stigmatech.ca">
+                        confidentialite@stigmatech.ca
+                      </a>
+                      . Consultez notre{" "}
                       <a href="/confidentialite">Politique de confidentialité</a>.
                     </>
                   )}
