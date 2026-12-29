@@ -422,6 +422,7 @@ export default function Loi25Diagnostic({
   );
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
@@ -646,6 +647,16 @@ export default function Loi25Diagnostic({
       return;
     }
 
+    if (!consentAccepted) {
+      setLeadStatus({
+        kind: "err",
+        text: isEn
+          ? "Please check the consent box to allow us to process your results and send your report under Law 25."
+          : "Veuillez cocher la case de consentement afin de nous autoriser à vous transmettre votre rapport conformément à la Loi 25.",
+      });
+      return;
+    }
+
     setSubmitting(true);
     setLeadStatus(null);
 
@@ -671,7 +682,7 @@ export default function Loi25Diagnostic({
           phone: phone.trim() || undefined,
           website: website.trim() || undefined,
           turnstileToken: turnstileToken || undefined,
-          followUpConsent: true,
+          followUpConsent: consentAccepted,
           engagement: "project",
           services: ["loi-25"],
           companySize,
@@ -1479,6 +1490,51 @@ export default function Loi25Diagnostic({
                   resetKey={turnstileResetKey}
                 />
 
+                <label className="l25__consent" htmlFor="l25-consent">
+                  <input
+                    id="l25-consent"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    checked={consentAccepted}
+                    onChange={(e) => setConsentAccepted(e.target.checked)}
+                  />
+                  <span>
+                    {isEn ? (
+                      <>
+                        I explicitly consent to Stigma Technologies Inc.
+                        collecting and using my contact details and diagnostic
+                        results to prepare and send my Law 25 action plan,
+                        including any necessary transfer outside Quebec
+                        following a Privacy Impact Assessment (Law 25). I may
+                        withdraw my consent at any time via{" "}
+                        <a href="mailto:confidentialite@stigmatech.ca">
+                          confidentialite@stigmatech.ca
+                        </a>
+                        . <a href="/en/privacy">Privacy Policy</a>.
+                      </>
+                    ) : (
+                      <>
+                        Je consens explicitement à ce que Stigma Technologies
+                        Inc. recueille et utilise mes coordonnées ainsi que les
+                        résultats de ce diagnostic pour préparer et me
+                        transmettre mon plan d&apos;action Loi 25, y compris à
+                        tout transfert hors Québec nécessaire après évaluation
+                        des facteurs relatifs à la vie privée (Loi 25). Je peux
+                        retirer mon consentement en tout temps via{" "}
+                        <a href="mailto:confidentialite@stigmatech.ca">
+                          confidentialite@stigmatech.ca
+                        </a>
+                        .{" "}
+                        <a href="/confidentialite">
+                          Politique de confidentialité
+                        </a>
+                        .
+                      </>
+                    )}
+                  </span>
+                </label>
+
                 <div className="l25__form-actions">
                   <button
                     type="submit"
@@ -1506,16 +1562,14 @@ export default function Loi25Diagnostic({
                 <p className="l25__privacy-note">
                   {isEn ? (
                     <>
-                      Your information is used solely to deliver your Law 25
-                      action plan and is never sold. Read our{" "}
-                      <a href="/en/privacy">privacy policy</a>.
+                      Protected under Quebec Law 25. Your details are never sold
+                      and you may withdraw your consent at any time.
                     </>
                   ) : (
                     <>
-                      Vos renseignements sont utilisés uniquement pour vous
-                      transmettre votre plan d&apos;action Loi 25 et ne sont
-                      jamais revendus. Consultez notre{" "}
-                      <a href="/confidentialite">politique de confidentialité</a>.
+                      Protégé conformément à la Loi 25 du Québec. Vos
+                      renseignements ne sont jamais revendus et vous pouvez
+                      retirer votre consentement en tout temps.
                     </>
                   )}
                 </p>

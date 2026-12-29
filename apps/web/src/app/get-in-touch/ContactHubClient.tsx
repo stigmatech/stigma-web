@@ -53,6 +53,7 @@ export default function ContactHubClient({
   );
   const [message, setMessage] = useState("");
   const [websiteConfirmation, setWebsiteConfirmation] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
@@ -112,6 +113,15 @@ export default function ContactHubClient({
       return;
     }
 
+    if (!consentAccepted) {
+      setErrorText(
+        isEn
+          ? "Please check the consent box to allow us to process your request under Law 25."
+          : "Veuillez cocher la case de consentement afin de nous autoriser à traiter votre demande conformément à la Loi 25."
+      );
+      return;
+    }
+
     setSubmitting(true);
     setErrorText(null);
 
@@ -132,7 +142,7 @@ export default function ContactHubClient({
           website: companyWebsite.trim() || undefined,
           websiteConfirmation: websiteConfirmation.trim() || undefined,
           turnstileToken: turnstileToken || undefined,
-          followUpConsent: true,
+          followUpConsent: consentAccepted,
           engagement: isUrgent ? "project" : "both",
           services: selectedTopics.length > 0 ? selectedTopics : ["guidance"],
           companySize,
@@ -753,6 +763,50 @@ export default function ContactHubClient({
                   resetKey={turnstileResetKey}
                 />
 
+                <label className="chub__consent" htmlFor="chub-consent">
+                  <input
+                    id="chub-consent"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    checked={consentAccepted}
+                    onChange={(e) => setConsentAccepted(e.target.checked)}
+                  />
+                  <span>
+                    {isEn ? (
+                      <>
+                        I explicitly consent to Stigma Technologies Inc.
+                        collecting and using the information entered in this
+                        form to process my inquiry, including any necessary
+                        transfer outside Quebec following a Privacy Impact
+                        Assessment (Law 25). I may withdraw my consent at any
+                        time via{" "}
+                        <a href="mailto:confidentialite@stigmatech.ca">
+                          confidentialite@stigmatech.ca
+                        </a>
+                        . <a href="/en/privacy">Privacy Policy</a>.
+                      </>
+                    ) : (
+                      <>
+                        Je consens explicitement à ce que Stigma Technologies
+                        Inc. recueille et utilise les renseignements fournis
+                        dans ce formulaire pour traiter ma demande, y compris à
+                        tout transfert hors Québec nécessaire après évaluation
+                        des facteurs relatifs à la vie privée (Loi 25). Je peux
+                        retirer mon consentement en tout temps via{" "}
+                        <a href="mailto:confidentialite@stigmatech.ca">
+                          confidentialite@stigmatech.ca
+                        </a>
+                        .{" "}
+                        <a href="/confidentialite">
+                          Politique de confidentialité
+                        </a>
+                        .
+                      </>
+                    )}
+                  </span>
+                </label>
+
                 {errorText && (
                   <p className="chub__status chub__status--err" role="alert">
                     {errorText}
@@ -802,31 +856,13 @@ export default function ContactHubClient({
                 <p className="chub__privacy">
                   {isEn ? (
                     <>
-                      By submitting this form, you explicitly consent to the
-                      collection and use of the information provided by Stigma
-                      Technologies Inc. to process your inquiry, including any
-                      necessary transfer outside Quebec following a Privacy
-                      Impact Assessment (Law 25). You may withdraw your consent
-                      at any time via{" "}
-                      <a href="mailto:confidentialite@stigmatech.ca">
-                        confidentialite@stigmatech.ca
-                      </a>
-                      . See our <a href="/en/privacy">Privacy Policy</a>.
+                      Protected in compliance with Quebec Law 25. You may
+                      withdraw your consent at any time.
                     </>
                   ) : (
                     <>
-                      En soumettant ce formulaire, vous consentez explicitement à
-                      la collecte et à l&apos;utilisation des renseignements
-                      fournis par Stigma Technologies Inc. afin de traiter votre
-                      demande, y compris à tout transfert hors Québec nécessaire
-                      après évaluation des facteurs relatifs à la vie privée
-                      (Loi 25). Vous pouvez retirer votre consentement en tout
-                      temps via{" "}
-                      <a href="mailto:confidentialite@stigmatech.ca">
-                        confidentialite@stigmatech.ca
-                      </a>
-                      . Consultez notre{" "}
-                      <a href="/confidentialite">Politique de confidentialité</a>.
+                      Protégé conformément à la Loi 25 du Québec. Vous pouvez
+                      retirer votre consentement en tout temps.
                     </>
                   )}
                 </p>

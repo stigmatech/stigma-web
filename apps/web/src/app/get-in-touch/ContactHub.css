@@ -579,6 +579,36 @@
   text-underline-offset: 2px;
 }
 
+.chub__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(32, 29, 29, 0.14);
+  background: rgba(244, 245, 252, 0.7);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(32, 29, 29, 0.86);
+  cursor: pointer;
+}
+
+.chub__consent input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.chub__consent a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .chub__status {
   margin-top: 16px;
   padding: 14px 16px;

@@ -52,6 +52,17 @@ export async function POST(request: Request) {
       ? body.services.map((s) => String(s)).filter(Boolean)
       : [];
 
+    if (body.followUpConsent !== true) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Veuillez cocher la case de consentement (Loi 25) avant d'envoyer votre demande.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (
       !fullName ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
