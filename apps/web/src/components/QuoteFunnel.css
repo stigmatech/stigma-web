@@ -92,6 +92,51 @@
   color: rgba(32, 29, 29, 0.72);
 }
 
+/* Category Tabs */
+.qf__cats-label {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+.qf__cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.qf__cat {
+  appearance: none;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(32, 29, 29, 0.14);
+  background: #f8f9fd;
+  color: rgba(32, 29, 29, 0.78);
+  font-family: var(--font-title);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.qf__cat:hover {
+  border-color: rgba(0, 4, 246, 0.42);
+  color: var(--black);
+}
+
+.qf__cat[data-active="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 0 8px 20px -10px rgba(0, 4, 246, 0.45);
+}
+
 /* Plan Selector Cards */
 .qf__plans {
   display: grid;
@@ -497,6 +542,9 @@
 }
 
 @media (max-width: 680px) {
+  .qf__cats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .qf__plans,
   .qf__fields,
   .qf__stepper {

@@ -4,10 +4,17 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import CloudflareTurnstile from "@/components/CloudflareTurnstile";
 import "./QuoteFunnel.css";
 
-type PlanSlug = "essentiel" | "avance" | "entreprise-mip";
+type CategoryId = "ti" | "cyber" | "loi25" | "ia";
+
+interface CategoryConfig {
+  id: CategoryId;
+  labelFr: string;
+  labelEn: string;
+}
 
 interface PlanConfig {
-  id: PlanSlug;
+  id: string;
+  categoryId: CategoryId;
   chipFr: string;
   chipEn: string;
   nameFr: string;
@@ -20,13 +27,22 @@ interface PlanConfig {
   grantEligible: boolean;
 }
 
+const CATEGORIES: CategoryConfig[] = [
+  { id: "ti", labelFr: "Services Informatiques gérés", labelEn: "Managed IT Services" },
+  { id: "cyber", labelFr: "Cybersécurité", labelEn: "Cybersecurity" },
+  { id: "loi25", labelFr: "Conformité Loi 25", labelEn: "Law 25 Compliance" },
+  { id: "ia", labelFr: "Intelligence artificielle", labelEn: "Artificial Intelligence" },
+];
+
 const PLANS: PlanConfig[] = [
+  // 1. Services Informatiques gérés
   {
     id: "essentiel",
+    categoryId: "ti",
     chipFr: "Essentiel",
     chipEn: "Essential",
     nameFr: "Services Informatiques Gérés",
-    nameEn: "Managed IT Services",
+    nameEn: "Proactive Managed IT",
     descFr: "Surveillance 24/7, Helpdesk illimité, Microsoft 365 et sauvegardes quotidiennes.",
     descEn: "24/7 monitoring, unlimited Helpdesk, Microsoft 365, and daily backups.",
     baseServices: ["managed-it", "helpdesk", "backup-dr"],
@@ -47,50 +63,292 @@ const PLANS: PlanConfig[] = [
     grantEligible: false,
   },
   {
-    id: "avance",
-    chipFr: "Avancé",
-    chipEn: "Advanced",
-    nameFr: "Cybersécurité & Loi 25",
-    nameEn: "Cybersecurity & Law 25",
-    descFr: "Tout Essentiel + SentinelOne EDR/XDR, Proofpoint, Dark Web et conformité Loi 25.",
-    descEn: "All Essential + SentinelOne EDR/XDR, Proofpoint, Dark Web, and Law 25.",
-    baseServices: ["managed-it", "edr-xdr", "email-security", "loi-25", "soc"],
+    id: "cloud-continuite",
+    categoryId: "ti",
+    chipFr: "Cloud & Reprise",
+    chipEn: "Cloud & Continuity",
+    nameFr: "Migration Azure & Continuité",
+    nameEn: "Azure Migration & Continuity",
+    descFr: "Tout Essentiel + migration Azure Canada, sauvegardes immuables Veeam et plan de reprise.",
+    descEn: "All Essential + Azure Canada migration, immutable Veeam backups, and DR plan.",
+    baseServices: ["managed-it", "cloud-azure", "backup-dr"],
     includesFr: [
-      "Tout le forfait Essentiel inclus",
-      "EDR/XDR SentinelOne & Bitdefender",
-      "Filtrage courriel Proofpoint anti-hameçonnage",
-      "Feuille de route & registre Loi 25",
-      "Surveillance Dark Web & intervention 24/7",
+      "Architecture Cloud souveraine Azure Canada",
+      "Migration Microsoft 365 sans interruption",
+      "Sauvegardes immuables Veeam / Acronis",
+      "Tests de restauration périodiques documentés",
+      "Plan de continuité des affaires (PCA/PRA)",
     ],
     includesEn: [
-      "Everything in Essential included",
-      "SentinelOne & Bitdefender EDR/XDR",
-      "Proofpoint advanced email protection",
-      "Law 25 roadmap & incident register",
-      "Dark Web monitoring & 24/7 response",
+      "Sovereign Azure Canada cloud architecture",
+      "Zero-downtime Microsoft 365 migration",
+      "Immutable Veeam / Acronis backups",
+      "Documented periodic restore testing",
+      "Business continuity & disaster recovery plan",
+    ],
+    grantEligible: false,
+  },
+  {
+    id: "comanage",
+    categoryId: "ti",
+    chipFr: "Comanagé",
+    chipEn: "Co-Managed IT",
+    nameFr: "Soutien à votre équipe TI interne",
+    nameEn: "Support for your internal IT",
+    descFr: "Renfort senior 24/7, outils de supervision centralisés et escalade sur les projets critiques.",
+    descEn: "Senior 24/7 backup, unified monitoring tools, and escalation for critical projects.",
+    baseServices: ["managed-it", "helpdesk"],
+    includesFr: [
+      "Plateforme RMM & supervision partagée",
+      "Escalade niveau 2 et 3 à Montréal",
+      "Remplacement pendant congés et pics",
+      "Gestion des correctifs et standards Intune",
+      "Accompagnement architecture trimestriel",
+    ],
+    includesEn: [
+      "Shared RMM & unified monitoring platform",
+      "Level 2 & 3 Montreal engineering escalation",
+      "Coverage during vacations and peak demand",
+      "Patching and Intune standards management",
+      "Quarterly architecture advisory",
+    ],
+    grantEligible: false,
+  },
+
+  // 2. Cybersécurité
+  {
+    id: "avance",
+    categoryId: "cyber",
+    chipFr: "Avancé",
+    chipEn: "Advanced",
+    nameFr: "Cybersécurité Adaptative",
+    nameEn: "Adaptive Cybersecurity",
+    descFr: "EDR/XDR SentinelOne & Bitdefender, courriel Proofpoint, Dark Web et réponse 24/7.",
+    descEn: "SentinelOne & Bitdefender EDR/XDR, Proofpoint email, Dark Web, and 24/7 response.",
+    baseServices: ["edr-xdr", "email-security", "soc"],
+    includesFr: [
+      "EDR/XDR autonome SentinelOne & Bitdefender",
+      "Filtrage courriel Proofpoint anti-hameçonnage",
+      "Surveillance proactive du Dark Web",
+      "Intervention prioritaire 24/7 en cas d’alerte",
+      "Rapport mensuel de posture de sécurité",
+    ],
+    includesEn: [
+      "Autonomous SentinelOne & Bitdefender EDR/XDR",
+      "Proofpoint advanced anti-phishing shield",
+      "Proactive Dark Web monitoring",
+      "Priority 24/7 incident response",
+      "Monthly security posture report",
+    ],
+    grantEligible: true,
+  },
+  {
+    id: "hrm",
+    categoryId: "cyber",
+    chipFr: "HRM",
+    chipEn: "HRM",
+    nameFr: "Human Risk Management",
+    nameEn: "Human Risk Management",
+    descFr: "Score de risque humain, simulations d’hameçonnage, formation continue et politiques.",
+    descEn: "Human risk scoring, phishing simulations, continuous training, and policy tracking.",
+    baseServices: ["hrm", "email-security"],
+    includesFr: [
+      "Score de risque individuel et par département",
+      "Simulations d’hameçonnage automatisées",
+      "Micro-formations bilingues continues",
+      "Gestion des politiques et preuves d’adhésion",
+      "Tableau de bord exécutif pour la direction",
+    ],
+    includesEn: [
+      "Individual and department risk scoring",
+      "Automated phishing simulations",
+      "Continuous bilingual micro-trainings",
+      "Policy distribution and acknowledgment tracking",
+      "Executive risk dashboard",
+    ],
+    grantEligible: false,
+  },
+  {
+    id: "soc-zerotrust",
+    categoryId: "cyber",
+    chipFr: "SOC 24/7",
+    chipEn: "SOC 24/7",
+    nameFr: "Surveillance SOC & Zero-Trust",
+    nameEn: "SOC Monitoring & Zero-Trust",
+    descFr: "Détection continue des menaces, durcissement Zero-Trust et dossier cyberassurance.",
+    descEn: "Continuous threat detection, Zero-Trust hardening, and cyber insurance readiness.",
+    baseServices: ["soc", "edr-xdr"],
+    includesFr: [
+      "Supervision SOC 24/7/365 des événements",
+      "Durcissement Zero-Trust des accès et identités",
+      "Chasse proactive aux menaces et isolation",
+      "Préparation et preuves pour cyberassurances",
+      "Revue trimestrielle des vulnérabilités",
+    ],
+    includesEn: [
+      "24/7/365 SOC event monitoring",
+      "Zero-Trust identity and access hardening",
+      "Proactive threat hunting and isolation",
+      "Cyber insurance readiness documentation",
+      "Quarterly vulnerability review",
+    ],
+    grantEligible: true,
+  },
+
+  // 3. Conformité Loi 25
+  {
+    id: "diagnostic-loi25",
+    categoryId: "loi25",
+    chipFr: "Diagnostic",
+    chipEn: "Assessment",
+    nameFr: "Audit & Feuille de route Loi 25",
+    nameEn: "Law 25 Audit & Roadmap",
+    descFr: "Évaluation complète des 16 critères CAI, écarts prioritaires et plan d’action 90 jours.",
+    descEn: "Full 16-criteria CAI assessment, priority gaps, and 90-day remediation plan.",
+    baseServices: ["loi-25"],
+    includesFr: [
+      "Audit des 4 piliers officiels de la CAI",
+      "Cartographie des renseignements personnels",
+      "Matrice de risques et écarts prioritaires",
+      "Feuille de route budgétée sur 90 jours",
+      "Restitution exécutive auprès du RPRP",
+    ],
+    includesEn: [
+      "Audit across the 4 official CAI pillars",
+      "Personal information data mapping",
+      "Risk matrix and priority gaps",
+      "Budgeted 90-day remediation roadmap",
+      "Executive briefing with Privacy Officer",
+    ],
+    grantEligible: true,
+  },
+  {
+    id: "conformite-loi25",
+    categoryId: "loi25",
+    chipFr: "Conformité",
+    chipEn: "Compliance",
+    nameFr: "Mise en conformité complète",
+    nameEn: "Full Compliance Program",
+    descFr: "Registre des incidents, politiques, ÉFVP, encadrement RPRP et preuves d’audit.",
+    descEn: "Incident register, policies, PIAs, Privacy Officer support, and audit evidence.",
+    baseServices: ["loi-25", "edr-xdr"],
+    includesFr: [
+      "Rédaction des politiques et avis de confidentialité",
+      "Mise en place du registre des incidents",
+      "Accompagnement aux ÉFVP (projets TI et IA)",
+      "Revue des transferts hors Québec (art. 17)",
+      "Dossier documentaire prêt pour audit CAI",
+    ],
+    includesEn: [
+      "Privacy policy and notice drafting",
+      "Incident register implementation",
+      "PIA support for IT and AI projects",
+      "Out-of-Quebec transfer review (s. 17)",
+      "Audit-ready CAI documentation package",
+    ],
+    grantEligible: true,
+  },
+  {
+    id: "gouvernance-loi25",
+    categoryId: "loi25",
+    chipFr: "Continu",
+    chipEn: "Ongoing",
+    nameFr: "Gouvernance Loi 25 continue",
+    nameEn: "Ongoing Law 25 Governance",
+    descFr: "Suivi trimestriel, formations annuelles, veille réglementaire et support RPRP.",
+    descEn: "Quarterly reviews, annual staff training, regulatory watch, and Privacy Officer backup.",
+    baseServices: ["loi-25", "hrm"],
+    includesFr: [
+      "Revue trimestrielle de conformité et registre",
+      "Formation annuelle des employés et nouveaux",
+      "Mise à jour des ÉFVP selon nouveaux outils",
+      "Support aux demandes d’accès ou incidents",
+      "Rapport annuel pour la haute direction",
+    ],
+    includesEn: [
+      "Quarterly compliance and register review",
+      "Annual training for staff and new hires",
+      "Updated PIAs for newly adopted tools",
+      "Support for access requests or incidents",
+      "Annual leadership compliance report",
+    ],
+    grantEligible: false,
+  },
+
+  // 4. Intelligence artificielle
+  {
+    id: "sprint-fde",
+    categoryId: "ia",
+    chipFr: "Sprint 30 j",
+    chipEn: "30-Day Sprint",
+    nameFr: "Ingénierie IA embarquée (FDE)",
+    nameEn: "Forward-Deployed AI (FDE)",
+    descFr: "Audit opérationnel gratuit et premier agent IA connecté à vos outils en 30 jours.",
+    descEn: "Free operational audit and first AI agent connected to your stack in 30 days.",
+    baseServices: ["fde", "ai-agents"],
+    includesFr: [
+      "Audit gratuit des processus automatisables",
+      "Premier agent IA en production en 30 jours",
+      "Connexion ERP, CRM, M365, Acomba ou Avantage",
+      "Hébergement souverain Canada (zéro fuite)",
+      "Code 100 % propriété de votre entreprise",
+    ],
+    includesEn: [
+      "Free workflow automation audit",
+      "First AI agent live in 30 days",
+      "Connected to ERP, CRM, M365, Acomba/Avantage",
+      "Sovereign Canadian hosting (zero leak)",
+      "Code 100% owned by your company",
+    ],
+    grantEligible: true,
+  },
+  {
+    id: "agents-ia",
+    categoryId: "ia",
+    chipFr: "Agents IA",
+    chipEn: "AI Agents",
+    nameFr: "Déploiement d’agents autonomes",
+    nameEn: "Autonomous AI Agents",
+    descFr: "Automatisation multi-processus, agents RAG internes et gouvernance RBAC / Loi 25.",
+    descEn: "Multi-workflow automation, internal RAG agents, and RBAC / Law 25 governance.",
+    baseServices: ["ai-agents", "fde"],
+    includesFr: [
+      "Agents documentaires RAG respectant vos droits",
+      "Automatisation factures, soumissions et tickets",
+      "Validation humaine sur actions sensibles",
+      "Journalisation complète pour audits Loi 25",
+      "Montage d’admissibilité Scale AI / ESSOR",
+    ],
+    includesEn: [
+      "Permission-aware internal RAG agents",
+      "Automated invoicing, quoting, and triage",
+      "Human-in-the-loop for sensitive actions",
+      "Full execution logging for Law 25 audits",
+      "Scale AI / ESSOR eligibility structuring",
     ],
     grantEligible: true,
   },
   {
     id: "entreprise-mip",
+    categoryId: "ia",
     chipFr: "Entreprise (MIP)",
     chipEn: "Enterprise (MIP)",
-    nameFr: "IA & Modèle MIP",
-    nameEn: "AI & MIP Model",
-    descFr: "Tout Avancé + agents IA sur mesure, gouvernance des données et Scale AI / ESSOR.",
-    descEn: "All Advanced + custom AI agents, data governance, and Scale AI / ESSOR.",
+    nameFr: "Modèle MIP complet",
+    nameEn: "Full MIP Model",
+    descFr: "TI gérées + Cybersécurité Loi 25 + agents IA sur mesure + subventions Scale AI / ESSOR.",
+    descEn: "Managed IT + Law 25 Cyber + custom AI agents + Scale AI / ESSOR grants.",
     baseServices: ["managed-it", "loi-25", "ai-agents", "fde", "scale-ai"],
     includesFr: [
-      "Tout le forfait Avancé inclus",
-      "Agents IA connectés à vos outils (ERP/CRM)",
-      "Gouvernance et souveraineté des données",
+      "Forfaits TI Essentiel et Cyber Avancé inclus",
+      "Double agent Stigma Assist & Stigma Sentinel",
+      "Gouvernance et structuration des données IA",
       "Dossiers Scale AI & ESSOR (cumul jusqu’à 85 %)",
       "Alignement stratégique bimensuel",
     ],
     includesEn: [
-      "Everything in Advanced included",
-      "Custom AI agents connected to ERP/CRM",
-      "Data governance and Canadian sovereignty",
+      "Essential IT & Advanced Cyber plans included",
+      "Dual Stigma Assist & Stigma Sentinel agents",
+      "Enterprise AI data governance & structuring",
       "Scale AI & ESSOR grants (up to 85% stacked)",
       "Bi-weekly strategic alignment reviews",
     ],
@@ -102,7 +360,7 @@ const ADDONS_FR = [
   { id: "cloud-azure", label: "Migration Cloud & Azure" },
   { id: "hrm", label: "Human Risk Management (HRM)" },
   { id: "loi-25", label: "Audit Loi 25" },
-  { id: "fde", label: "Agent IA / Sprint FDE (30 j)" },
+  { id: "fde", label: "Sprint IA / FDE (30 j)" },
   { id: "scale-ai", label: "Subventions Scale AI / ESSOR" },
   { id: "backup-dr", label: "Sauvegardes immuables Veeam" },
 ];
@@ -111,24 +369,71 @@ const ADDONS_EN = [
   { id: "cloud-azure", label: "Cloud & Azure Migration" },
   { id: "hrm", label: "Human Risk Management (HRM)" },
   { id: "loi-25", label: "Law 25 Audit" },
-  { id: "fde", label: "AI Agent / FDE Sprint (30d)" },
+  { id: "fde", label: "AI Sprint / FDE (30d)" },
   { id: "scale-ai", label: "Scale AI / ESSOR Grants" },
   { id: "backup-dr", label: "Immutable Veeam Backups" },
 ];
 
-function normalizePlanParam(raw: string | null | undefined): PlanSlug {
-  const v = (raw || "").toLowerCase().trim();
-  if (v === "avance" || v === "advanced" || v === "cyber") return "avance";
-  if (
-    v === "entreprise-mip" ||
-    v === "entreprise" ||
-    v === "enterprise-mip" ||
-    v === "enterprise" ||
-    v === "mip"
-  ) {
-    return "entreprise-mip";
+function resolveInitialSelection(
+  rawPlan: string | null,
+  rawCat: string | null
+): { categoryId: CategoryId; planId: string } {
+  const p = (rawPlan || "").toLowerCase().trim();
+  const c = (rawCat || "").toLowerCase().trim();
+
+  // Direct alias matches from homepage links & legacy query params
+  const planAliases: Record<string, string> = {
+    essentiel: "essentiel",
+    essential: "essentiel",
+    "cloud-continuite": "cloud-continuite",
+    "cloud-continuity": "cloud-continuite",
+    comanage: "comanage",
+    "co-managed": "comanage",
+    avance: "avance",
+    advanced: "avance",
+    cyber: "avance",
+    hrm: "hrm",
+    "soc-zerotrust": "soc-zerotrust",
+    soc: "soc-zerotrust",
+    "diagnostic-loi25": "diagnostic-loi25",
+    "conformite-loi25": "conformite-loi25",
+    "gouvernance-loi25": "gouvernance-loi25",
+    "sprint-fde": "sprint-fde",
+    fde: "sprint-fde",
+    "agents-ia": "agents-ia",
+    "ai-agents": "agents-ia",
+    "entreprise-mip": "entreprise-mip",
+    "enterprise-mip": "entreprise-mip",
+    entreprise: "entreprise-mip",
+    enterprise: "entreprise-mip",
+    mip: "entreprise-mip",
+  };
+
+  if (p && planAliases[p]) {
+    const matched = PLANS.find((item) => item.id === planAliases[p]);
+    if (matched) return { categoryId: matched.categoryId, planId: matched.id };
   }
-  return "essentiel";
+
+  const catAliases: Record<string, CategoryId> = {
+    ti: "ti",
+    it: "ti",
+    cyber: "cyber",
+    cybersecurite: "cyber",
+    cybersecurity: "cyber",
+    loi25: "loi25",
+    law25: "loi25",
+    "loi-25": "loi25",
+    ia: "ia",
+    ai: "ia",
+  };
+
+  if (c && catAliases[c]) {
+    const catId = catAliases[c]!;
+    const first = PLANS.find((item) => item.categoryId === catId) || PLANS[0]!;
+    return { categoryId: catId, planId: first.id };
+  }
+
+  return { categoryId: "ti", planId: "essentiel" };
 }
 
 export default function QuoteFunnelClient({
@@ -140,7 +445,8 @@ export default function QuoteFunnelClient({
   const addons = isEn ? ADDONS_EN : ADDONS_FR;
 
   const [step, setStep] = useState<1 | 2>(1);
-  const [selectedPlan, setSelectedPlan] = useState<PlanSlug>("essentiel");
+  const [selectedCategory, setSelectedCategory] = useState<CategoryId>("ti");
+  const [selectedPlan, setSelectedPlan] = useState<string>("essentiel");
   const [usersRange, setUsersRange] = useState(
     isEn ? "11 to 50 employees" : "11 à 50 employés"
   );
@@ -171,22 +477,43 @@ export default function QuoteFunnelClient({
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const raw = params.get("forfait") || params.get("plan");
-      if (raw) {
-        setSelectedPlan(normalizePlanParam(raw));
+      const rawPlan = params.get("forfait") || params.get("plan");
+      const rawCat = params.get("categorie") || params.get("category");
+      if (rawPlan || rawCat) {
+        const init = resolveInitialSelection(rawPlan, rawCat);
+        setSelectedCategory(init.categoryId);
+        setSelectedPlan(init.planId);
       }
     } catch {
       // ignore
     }
   }, []);
 
+  const handleSelectCategory = (catId: CategoryId) => {
+    setSelectedCategory(catId);
+    const firstInCat = PLANS.find((p) => p.categoryId === catId);
+    if (firstInCat) {
+      setSelectedPlan(firstInCat.id);
+    }
+  };
+
   const handleTurnstileToken = useCallback((token: string) => {
     setTurnstileToken(token);
   }, []);
 
+  const categoryPlans = useMemo(
+    () => PLANS.filter((p) => p.categoryId === selectedCategory),
+    [selectedCategory]
+  );
+
   const activePlan = useMemo(
     () => PLANS.find((p) => p.id === selectedPlan) || PLANS[0]!,
     [selectedPlan]
+  );
+
+  const activeCategory = useMemo(
+    () => CATEGORIES.find((c) => c.id === activePlan.categoryId) || CATEGORIES[0]!,
+    [activePlan.categoryId]
   );
 
   const toggleAddon = (id: string) => {
@@ -230,6 +557,7 @@ export default function QuoteFunnelClient({
     const addonLabels = addons
       .filter((a) => selectedAddons.includes(a.id))
       .map((a) => a.label);
+    const catLabel = isEn ? activeCategory.labelEn : activeCategory.labelFr;
     const planLabel = isEn
       ? `${activePlan.chipEn} — ${activePlan.nameEn}`
       : `${activePlan.chipFr} — ${activePlan.nameFr}`;
@@ -252,15 +580,16 @@ export default function QuoteFunnelClient({
           industry,
           timing,
           source: isEn
-            ? `Quote Funnel (stigmatech.ca/en/quote?plan=${selectedPlan})`
-            : `Tunnel Soumission (stigmatech.ca/soumission?forfait=${selectedPlan})`,
+            ? `Quote Funnel (stigmatech.ca/en/quote?category=${activeCategory.id}&plan=${activePlan.id})`
+            : `Tunnel Soumission (stigmatech.ca/soumission?categorie=${activeCategory.id}&forfait=${activePlan.id})`,
           dealTitle: isEn
-            ? `${company.trim()} — Quote ${activePlan.chipEn} (${usersRange})`
-            : `${company.trim()} — Soumission Forfait ${activePlan.chipFr} (${usersRange})`,
+            ? `${company.trim()} — Quote ${activePlan.chipEn} · ${catLabel} (${usersRange})`
+            : `${company.trim()} — Soumission ${activePlan.chipFr} · ${catLabel} (${usersRange})`,
           nextStep: isEn
-            ? `Prepare & send tailored quote for ${activePlan.chipEn} plan within 24 business hours`
-            : `Préparer et envoyer la soumission personnalisée Forfait ${activePlan.chipFr} sous 24 h ouvrables`,
+            ? `Prepare & send tailored quote for ${activePlan.chipEn} (${catLabel}) within 24 business hours`
+            : `Préparer et envoyer la soumission personnalisée ${activePlan.chipFr} (${catLabel}) sous 24 h ouvrables`,
           goals: [
+            `${isEn ? "Category" : "Catégorie"} : ${catLabel}.`,
             `${isEn ? "Selected plan" : "Forfait choisi"} : ${planLabel}.`,
             `${isEn ? "Offices / sites" : "Sites / bureaux"} : ${sitesCount}.`,
             addonLabels.length > 0
@@ -333,19 +662,24 @@ export default function QuoteFunnelClient({
               <p>
                 {isEn ? (
                   <>
-                    Thank you, <strong>{fullName}</strong>. Your profile for the{" "}
-                    <strong>{activePlan.chipEn}</strong> plan ({usersRange}) has
-                    been added to our CRM. A senior advisor in Montreal will
-                    prepare and send your custom quote within{" "}
+                    Thank you, <strong>{fullName}</strong>. Your profile for{" "}
+                    <strong>
+                      {activeCategory.labelEn} — {activePlan.chipEn}
+                    </strong>{" "}
+                    ({usersRange}) has been added to our CRM. A senior advisor
+                    in Montreal will prepare and send your custom quote within{" "}
                     <strong>24 business hours</strong>.
                   </>
                 ) : (
                   <>
-                    Merci, <strong>{fullName}</strong>. Votre profil pour le
-                    forfait <strong>{activePlan.chipFr}</strong> ({usersRange})
-                    a bien été transmis à notre CRM. Un conseiller principal à
-                    Montréal préparera et vous enverra votre soumission
-                    personnalisée sous <strong>24 heures ouvrables</strong>.
+                    Merci, <strong>{fullName}</strong>. Votre profil pour{" "}
+                    <strong>
+                      {activeCategory.labelFr} — {activePlan.chipFr}
+                    </strong>{" "}
+                    ({usersRange}) a bien été transmis à notre CRM. Un
+                    conseiller principal à Montréal préparera et vous enverra
+                    votre soumission personnalisée sous{" "}
+                    <strong>24 heures ouvrables</strong>.
                   </>
                 )}
               </p>
@@ -382,7 +716,7 @@ export default function QuoteFunnelClient({
                 <div className="qf__step" data-active={step === 1} data-done={step === 2}>
                   <span className="qf__step-num">{step === 2 ? "✓" : "1"}</span>
                   <span>
-                    {isEn ? "Scope & Plan" : "Forfait & cadrage"}
+                    {isEn ? "Category & Plan" : "Catégorie & forfait"}
                   </span>
                 </div>
                 <div className="qf__step" data-active={step === 2}>
@@ -402,12 +736,44 @@ export default function QuoteFunnelClient({
                   </h2>
                   <p className="qf__section-sub">
                     {isEn
-                      ? "Select the plan you are interested in and share your company size so we can prepare an accurate, no-obligation quote."
-                      : "Sélectionnez le forfait souhaité et précisez la taille de votre parc pour recevoir une soumission adaptée, sans engagement."}
+                      ? "Choose a service category, then select the plan that best fits your organization to receive a tailored, no-obligation quote."
+                      : "Choisissez une catégorie de service, puis sélectionnez le forfait adapté à votre organisation pour recevoir une soumission sur mesure, sans engagement."}
                   </p>
 
-                  <div className="qf__plans" role="radiogroup" aria-label={isEn ? "Support plans" : "Forfaits d'accompagnement"}>
-                    {PLANS.map((plan) => (
+                  <span className="qf__cats-label">
+                    {isEn ? "1. Choose a category" : "1. Choisissez une catégorie"}
+                  </span>
+                  <div
+                    className="qf__cats"
+                    role="tablist"
+                    aria-label={isEn ? "Service categories" : "Catégories de services"}
+                  >
+                    {CATEGORIES.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selectedCategory === cat.id}
+                        className="qf__cat"
+                        data-active={selectedCategory === cat.id}
+                        onClick={() => handleSelectCategory(cat.id)}
+                      >
+                        {isEn ? cat.labelEn : cat.labelFr}
+                      </button>
+                    ))}
+                  </div>
+
+                  <span className="qf__cats-label">
+                    {isEn
+                      ? `2. Available plans — ${activeCategory.labelEn}`
+                      : `2. Forfaits disponibles — ${activeCategory.labelFr}`}
+                  </span>
+                  <div
+                    className="qf__plans"
+                    role="radiogroup"
+                    aria-label={isEn ? "Available plans" : "Forfaits disponibles"}
+                  >
+                    {categoryPlans.map((plan) => (
                       <button
                         key={plan.id}
                         type="button"
@@ -813,7 +1179,7 @@ export default function QuoteFunnelClient({
         <aside className="qf__rail">
           <div className="qf__summary">
             <span className="qf__summary-kicker">
-              {isEn ? "Selected plan" : "Forfait sélectionné"}
+              {isEn ? activeCategory.labelEn : activeCategory.labelFr}
             </span>
             <h3>
               {isEn
