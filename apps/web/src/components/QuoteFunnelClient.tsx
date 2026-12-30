@@ -358,23 +358,66 @@ const PLANS: PlanConfig[] = [
   },
 ];
 
-const ADDONS_FR = [
-  { id: "cloud-azure", label: "Migration Cloud & Azure" },
-  { id: "hrm", label: "Human Risk Management (HRM)" },
-  { id: "loi-25", label: "Audit Loi 25" },
-  { id: "fde", label: "Sprint IA / FDE (30 j)" },
-  { id: "scale-ai", label: "Subventions Scale AI / ESSOR" },
-  { id: "backup-dr", label: "Sauvegardes immuables Veeam" },
-];
+interface AddonOption {
+  id: string;
+  labelFr: string;
+  labelEn: string;
+}
 
-const ADDONS_EN = [
-  { id: "cloud-azure", label: "Cloud & Azure Migration" },
-  { id: "hrm", label: "Human Risk Management (HRM)" },
-  { id: "loi-25", label: "Law 25 Audit" },
-  { id: "fde", label: "AI Sprint / FDE (30d)" },
-  { id: "scale-ai", label: "Scale AI / ESSOR Grants" },
-  { id: "backup-dr", label: "Immutable Veeam Backups" },
-];
+const ALL_ADDONS: Record<string, AddonOption> = {
+  "cloud-azure": { id: "cloud-azure", labelFr: "Migration Cloud & Azure", labelEn: "Cloud & Azure Migration" },
+  "edr-xdr": { id: "edr-xdr", labelFr: "Protection EDR/XDR", labelEn: "EDR/XDR Protection" },
+  "soc": { id: "soc", labelFr: "Mise à niveau XDR & SOC 24/7", labelEn: "Upgrade to XDR & 24/7 SOC" },
+  "email-security": { id: "email-security", labelFr: "Sécurité courriel Proofpoint", labelEn: "Proofpoint Email Security" },
+  "hrm": { id: "hrm", labelFr: "Human Risk Management (HRM)", labelEn: "Human Risk Management (HRM)" },
+  "hrm-advanced": { id: "hrm", labelFr: "HRM avancé (hameçonnage & Dark Web)", labelEn: "Advanced HRM (Phishing & Dark Web)" },
+  "backup-dr": { id: "backup-dr", labelFr: "Sauvegardes immuables Veeam", labelEn: "Immutable Veeam Backups" },
+  "loi-25": { id: "loi-25", labelFr: "Audit Loi 25", labelEn: "Law 25 Audit" },
+  "efvp": { id: "loi-25", labelFr: "Accompagnement ÉFVP (TI / IA)", labelEn: "PIA Support (IT / AI)" },
+  "policies": { id: "loi-25", labelFr: "Politiques & registre Loi 25", labelEn: "Law 25 Policies & Register" },
+  "managed-it": { id: "managed-it", labelFr: "Soutien TI géré 24/7", labelEn: "24/7 Managed IT Support" },
+  "fde": { id: "fde", labelFr: "Sprint IA / FDE (30 j)", labelEn: "AI Sprint / FDE (30d)" },
+  "ai-agents": { id: "ai-agents", labelFr: "Agents IA autonomes", labelEn: "Autonomous AI Agents" },
+  "ai-agents-extra": { id: "ai-agents", labelFr: "Agents IA additionnels", labelEn: "Additional AI Agents" },
+  "scale-ai": { id: "scale-ai", labelFr: "Subventions Scale AI / ESSOR", labelEn: "Scale AI / ESSOR Grants" },
+  "ai-training": { id: "ai-training", labelFr: "Formation Microsoft Copilot", labelEn: "Microsoft Copilot Training" },
+  "legacy-bridge": { id: "legacy-bridge", labelFr: "Passerelle ERP / Acomba / CRM", labelEn: "ERP / Acomba / CRM Bridge" },
+  "networking": { id: "managed-it", labelFr: "Réseautique & Wi-Fi multi-sites", labelEn: "Multi-site Networking & Wi-Fi" },
+};
+
+const ADDON_KEYS_BY_PLAN: Record<string, string[]> = {
+  // Services Informatiques gérés
+  essentiel: ["cloud-azure", "edr-xdr", "hrm", "backup-dr", "loi-25", "fde"],
+  "securite-continuite": ["cloud-azure", "soc", "email-security", "hrm-advanced", "loi-25", "fde"],
+  expert: ["cloud-azure", "fde", "ai-agents", "scale-ai", "ai-training", "networking"],
+  // Cybersécurité
+  avance: ["cloud-azure", "hrm-advanced", "loi-25", "backup-dr", "managed-it", "scale-ai"],
+  hrm: ["edr-xdr", "email-security", "soc", "loi-25", "cloud-azure", "ai-training"],
+  "soc-zerotrust": ["email-security", "hrm-advanced", "loi-25", "backup-dr", "managed-it", "fde"],
+  // Conformité Loi 25
+  "diagnostic-loi25": ["policies", "efvp", "edr-xdr", "hrm", "cloud-azure", "scale-ai"],
+  "conformite-loi25": ["hrm", "edr-xdr", "backup-dr", "email-security", "ai-training", "fde"],
+  "gouvernance-loi25": ["efvp", "soc", "email-security", "backup-dr", "fde", "scale-ai"],
+  // Intelligence artificielle
+  "sprint-fde": ["scale-ai", "efvp", "ai-agents-extra", "ai-training", "cloud-azure", "edr-xdr"],
+  "agents-ia": ["scale-ai", "efvp", "legacy-bridge", "ai-training", "cloud-azure", "managed-it"],
+  "entreprise-mip": ["legacy-bridge", "ai-agents-extra", "ai-training", "networking", "cloud-azure", "scale-ai"],
+};
+
+function getAddonsForPlan(
+  planId: string,
+  isEn: boolean
+): Array<{ key: string; id: string; label: string }> {
+  const keys = ADDON_KEYS_BY_PLAN[planId] || ADDON_KEYS_BY_PLAN.essentiel!;
+  return keys
+    .map((key) => ({ key, item: ALL_ADDONS[key] }))
+    .filter((entry): entry is { key: string; item: AddonOption } => Boolean(entry.item))
+    .map(({ key, item }) => ({
+      key,
+      id: item.id,
+      label: isEn ? item.labelEn : item.labelFr,
+    }));
+}
 
 function resolveInitialSelection(
   rawPlan: string | null,
@@ -447,11 +490,14 @@ export default function QuoteFunnelClient({
   lang?: "fr" | "en";
 }) {
   const isEn = lang === "en";
-  const addons = isEn ? ADDONS_EN : ADDONS_FR;
 
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("ti");
   const [selectedPlan, setSelectedPlan] = useState<string>("essentiel");
+  const addons = useMemo(
+    () => getAddonsForPlan(selectedPlan, isEn),
+    [selectedPlan, isEn]
+  );
   const [usersRange, setUsersRange] = useState(
     isEn ? "11 to 50 employees" : "11 à 50 employés"
   );
@@ -494,11 +540,17 @@ export default function QuoteFunnelClient({
     }
   }, []);
 
+  const handleSelectPlan = (planId: string) => {
+    setSelectedPlan(planId);
+    const validKeys = new Set(getAddonsForPlan(planId, isEn).map((a) => a.key));
+    setSelectedAddons((prev) => prev.filter((k) => validKeys.has(k)));
+  };
+
   const handleSelectCategory = (catId: CategoryId) => {
     setSelectedCategory(catId);
     const firstInCat = PLANS.find((p) => p.categoryId === catId);
     if (firstInCat) {
-      setSelectedPlan(firstInCat.id);
+      handleSelectPlan(firstInCat.id);
     }
   };
 
@@ -556,12 +608,11 @@ export default function QuoteFunnelClient({
     setSubmitting(true);
     setErrorText(null);
 
+    const chosenAddons = addons.filter((a) => selectedAddons.includes(a.key));
     const services = Array.from(
-      new Set([...activePlan.baseServices, ...selectedAddons])
+      new Set([...activePlan.baseServices, ...chosenAddons.map((a) => a.id)])
     );
-    const addonLabels = addons
-      .filter((a) => selectedAddons.includes(a.id))
-      .map((a) => a.label);
+    const addonLabels = chosenAddons.map((a) => a.label);
     const catLabel = isEn ? activeCategory.labelEn : activeCategory.labelFr;
     const planLabel = isEn
       ? `${activePlan.chipEn} — ${activePlan.nameEn}`
@@ -786,7 +837,7 @@ export default function QuoteFunnelClient({
                         aria-checked={selectedPlan === plan.id}
                         className="qf__plan"
                         data-selected={selectedPlan === plan.id}
-                        onClick={() => setSelectedPlan(plan.id)}
+                        onClick={() => handleSelectPlan(plan.id)}
                       >
                         <span className="qf__plan-chip">
                           {isEn ? plan.chipEn : plan.chipFr}
@@ -928,14 +979,14 @@ export default function QuoteFunnelClient({
                     <div className="qf__pills">
                       {addons.map((addon) => (
                         <button
-                          key={addon.id}
+                          key={addon.key}
                           type="button"
                           className="qf__pill"
-                          data-selected={selectedAddons.includes(addon.id)}
-                          aria-pressed={selectedAddons.includes(addon.id)}
-                          onClick={() => toggleAddon(addon.id)}
+                          data-selected={selectedAddons.includes(addon.key)}
+                          aria-pressed={selectedAddons.includes(addon.key)}
+                          onClick={() => toggleAddon(addon.key)}
                         >
-                          {selectedAddons.includes(addon.id) ? "✓ " : "+ "}
+                          {selectedAddons.includes(addon.key) ? "✓ " : "+ "}
                           {addon.label}
                         </button>
                       ))}
