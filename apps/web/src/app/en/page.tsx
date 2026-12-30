@@ -199,7 +199,7 @@ export default async function HomeEnPage() {
                     accountable Montreal partner.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--blue btn--block" href="/en/contact">
+                    <a className="btn btn--blue btn--block" href="/en/quote?plan=essential">
                       <span className="btn__label">Request a quote</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg
@@ -259,7 +259,7 @@ export default async function HomeEnPage() {
                     meet Quebec regulatory and insurer requirements.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--blue btn--block" href="/en/contact">
+                    <a className="btn btn--blue btn--block" href="/en/quote?plan=advanced">
                       <span className="btn__label">Request a quote</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg
@@ -326,7 +326,7 @@ export default async function HomeEnPage() {
                     compromising data sovereignty or security.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--white btn--block" href="/en/contact">
+                    <a className="btn btn--white btn--block" href="/en/quote?plan=enterprise-mip">
                       <span className="btn__label">Request a quote</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg

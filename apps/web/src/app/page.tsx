@@ -414,7 +414,7 @@ export default async function HomePage() {
                     Pour les PME qui souhaitent déléguer la gestion opérationnelle de leurs TI à un partenaire de confiance.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--blue btn--block" href="/contact">
+                    <a className="btn btn--blue btn--block" href="/soumission?forfait=essentiel">
                       <span className="btn__label">Demander une soumission</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg
@@ -473,7 +473,7 @@ export default async function HomePage() {
                     Pour les organisations manipulant des données clients confidentielles devant répondre aux exigences légales québécoises.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--blue btn--block" href="/contact">
+                    <a className="btn btn--blue btn--block" href="/soumission?forfait=avance">
                       <span className="btn__label">Demander une soumission</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg
@@ -539,7 +539,7 @@ export default async function HomePage() {
                     Pour les entreprises prêtes à exploiter le plein potentiel de l’intelligence artificielle sans compromettre leur sécurité.
                   </p>
                   <div className="tier__cta">
-                    <a className="btn btn--white btn--block" href="/contact">
+                    <a className="btn btn--white btn--block" href="/soumission?forfait=entreprise-mip">
                       <span className="btn__label">Demander une soumission</span>
                       <span className="btn__arrow" aria-hidden="true">
                         <svg
