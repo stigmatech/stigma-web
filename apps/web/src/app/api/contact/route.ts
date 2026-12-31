@@ -103,6 +103,41 @@ export async function POST(request: Request) {
 
     const result = await syncEnquiryToCustomerMates(payload);
 
+    // Webhook sortant optionnel (n8n, Make, Zapier, Slack/Teams) pour automatiser
+    // la réponse, les notifications et la préparation de soumission sur une instance
+    // CustomerMates auto-hébergée. Non bloquant : la fiche CRM est déjà créée.
+    const webhookUrl = process.env.CRM_LEAD_WEBHOOK_URL?.trim();
+    if (webhookUrl) {
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      const webhookSecret = process.env.CRM_LEAD_WEBHOOK_SECRET?.trim();
+      if (webhookSecret) {
+        headers["x-webhook-secret"] = webhookSecret;
+      }
+
+      try {
+        const whRes = await fetch(webhookUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            event: "lead.created",
+            timestamp: new Date().toISOString(),
+            crm: result,
+            lead: payload,
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!whRes.ok) {
+          console.error(
+            `[/api/contact] Webhook sortant HTTP ${whRes.status}`
+          );
+        }
+      } catch (whError) {
+        console.error("[/api/contact] Erreur webhook sortant :", whError);
+      }
+    }
+
     return NextResponse.json({
       ok: true,
       ...result,
