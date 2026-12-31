@@ -162,7 +162,9 @@ export default async function CaseStudyEnDetailPage({
                 </h2>
               </div>
               <div className="challenge__text">
-                <p>{cs.challenge}</p>
+                {cs.challenge.split("\n\n").map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
               </div>
             </div>
           </section>
@@ -201,8 +203,127 @@ export default async function CaseStudyEnDetailPage({
                       </svg>
                     </span>
                   </div>
-                  <p className="sol-card__text">{cs.solution}</p>
+                  {cs.solution.split("\n\n").map((para, i) => (
+                    <p key={i} className="sol-card__text">
+                      {para}
+                    </p>
+                  ))}
                 </article>
+                {cs.phases && cs.phases.length > 0 && (
+                  <article className="sol-card">
+                    <div className="sol-card__top">
+                      <h3 className="sol-card__heading">90-Day Execution Roadmap</h3>
+                      <span
+                        className="icon-chip icon-chip--muted"
+                        style={{ width: "44px", height: "44px" }}
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div style={{ display: "grid", gap: "14px", marginTop: "8px" }}>
+                      {cs.phases.map((phase) => (
+                        <div
+                          key={phase.period}
+                          style={{
+                            padding: "14px 16px",
+                            borderRadius: "10px",
+                            background: "#f7f8fc",
+                            borderLeft: "3px solid var(--blue)",
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: "0.75rem",
+                              fontWeight: 700,
+                              textTransform: "uppercase",
+                              letterSpacing: "0.04em",
+                              color: "var(--blue)",
+                              marginBottom: "4px",
+                            }}
+                          >
+                            {phase.period}
+                          </div>
+                          <div
+                            style={{
+                              fontWeight: 600,
+                              color: "#201d1d",
+                              marginBottom: "4px",
+                            }}
+                          >
+                            {phase.title}
+                          </div>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: "0.92rem",
+                              lineHeight: 1.55,
+                              color: "#4a4c5e",
+                            }}
+                          >
+                            {phase.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                )}
+                {cs.deliverables && cs.deliverables.length > 0 && (
+                  <article className="sol-card">
+                    <div className="sol-card__top">
+                      <h3 className="sol-card__heading">Key Controls &amp; Deliverables</h3>
+                      <span
+                        className="icon-chip icon-chip--muted"
+                        style={{ width: "44px", height: "44px" }}
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M9 11l3 3L22 4" />
+                          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                      </span>
+                    </div>
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        margin: "8px 0 0",
+                        padding: 0,
+                        display: "grid",
+                        gap: "8px",
+                        fontSize: "0.94rem",
+                        lineHeight: 1.5,
+                        color: "#373745",
+                      }}
+                    >
+                      {cs.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}
+                        >
+                          <span style={{ color: "var(--blue)", fontWeight: 700 }}>✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
                 {cs.quote && (
                   <article className="sol-card">
                     <div className="sol-card__top">
@@ -289,7 +410,11 @@ export default async function CaseStudyEnDetailPage({
                       </svg>
                     </span>
                   </div>
-                  <p className="out-card__text">{cs.results}</p>
+                  {cs.results.split("\n\n").map((para, i) => (
+                    <p key={i} className="out-card__text">
+                      {para}
+                    </p>
+                  ))}
                 </article>
               )}
             </div>

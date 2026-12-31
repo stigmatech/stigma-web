@@ -22,6 +22,8 @@ export interface CaseStudyItem {
   results?: string;
   quote?: string;
   quoteAuthor?: string;
+  phases?: Array<{ period: string; title: string; detail: string }>;
+  deliverables?: string[];
 }
 
 const FALLBACK_CASE_STUDIES: CaseStudyItem[] = [
@@ -90,21 +92,52 @@ const FALLBACK_CASE_STUDIES_EN: CaseStudyItem[] = [
     featured: true,
     coverUrl: "/assets/img/covers/case-loi25-finance-qc.jpg",
     summary:
-      "Raised compliance score from 31/100 to 92/100 in 90 days through Stigma's audit, full Intune encryption, CAI incident register, and 24/7 SentinelOne SOC.",
+      "Raised the firm's Quebec Law 25 compliance score from 31/100 to 92/100 in 90 days through Stigma's 100-point audit, full Microsoft Intune & BitLocker encryption, a CAI-ready incident register, and 24/7 SentinelOne EDR/XDR monitoring—securing cyber insurance renewal with zero surcharge.",
     metrics: [
       { value: "31 → 92", label: "Law 25 Score (/100)" },
-      { value: "90 days", label: "Full deployment" },
+      { value: "90 days", label: "Full deployment & training" },
       { value: "100%", label: "Encrypted devices & MFA" },
+      { value: "-85%", label: "Phishing & suspicious alerts" },
     ],
     challenge:
-      "Prior to cyber insurance renewal, the firm lacked a complete personal data inventory, an official incident register, and uniform endpoint encryption across hybrid laptops.",
+      "Less than four months before its annual cyber insurance renewal, this 65-employee financial services firm in Greater Montreal faced mounting pressure from both underwriters and institutional clients to prove Quebec Law 25 readiness. Hybrid work had expanded the endpoint footprint without centralized device governance, leaving sensitive client portfolios exposed across inconsistently configured laptops.\n\nA preliminary review surfaced three urgent blockers: no complete inventory or mapping of personal information across SharePoint and local drives, no formal incident register aligned with Commission d'accès à l'information (CAI) reporting rules, and uneven enforcement of MFA and disk encryption. Any delay risked either a steep insurance surcharge or stalled enterprise contract renewals.",
     solution:
-      "Stigma Technologies executed a 100-point audit, formalized Privacy Officer governance, deployed Microsoft Intune + BitLocker, enforced Entra ID MFA, rolled out 24/7 SentinelOne EDR/XDR, and trained 100% of staff.",
+      "Stigma Technologies deployed a structured 90-day Managed Intelligence Provider (MIP) remediation program anchored in measurable technical controls and executive-ready governance documentation. Every phase was executed alongside internal operations with zero disruption to advisory teams.\n\nOn the governance side, we formalized the Privacy Officer (RPRP) mandate, mapped personal information repositories, deployed a centralized CAI-ready incident register, and introduced clear acceptable-use and data retention policies. On the technical side, we standardized all 65 workstations through Microsoft Intune and BitLocker encryption, enforced phishing-resistant Entra ID MFA with Conditional Access, hardened email flows against spoofing, and rolled out 24/7 SentinelOne EDR/XDR with automated threat isolation.",
     results:
-      "Cyber insurance renewed with zero surcharge, board-ready compliance documentation delivered, and an 85% reduction in phishing incidents.",
+      "By day 90, the firm's Law 25 maturity score jumped from 31/100 to 92/100—backed by verifiable audit evidence delivered directly to the board of directors. The cyber insurance policy was renewed on schedule with zero surcharge and broader coverage limits.\n\nDay-to-day security posture improved immediately: 100% of managed endpoints are now encrypted and continuously monitored, phishing and suspicious email alerts dropped by 85% following bilingual awareness training, and leadership receives a concise monthly compliance and risk scorecard ready to share with institutional clients.",
     quote:
       "Stigma turned a complex regulatory mandate into a clear competitive advantage with our institutional clients.",
     quoteAuthor: "Director of Operations, Financial Firm (Montreal)",
+    phases: [
+      {
+        period: "Days 1–30 · Foundation",
+        title: "100-Point Audit & Law 25 Governance",
+        detail:
+          "Mapped personal information repositories, formally documented the Privacy Officer (RPRP) charter, established the CAI incident register, and prioritized critical risk gaps for underwriting.",
+      },
+      {
+        period: "Days 31–60 · Hardening",
+        title: "Zero-Trust Controls & Endpoint Encryption",
+        detail:
+          "Enrolled all 65 hybrid workstations into Microsoft Intune with full BitLocker encryption, enforced Entra ID MFA and Conditional Access, and deployed 24/7 SentinelOne EDR/XDR protection.",
+      },
+      {
+        period: "Days 61–90 · Validation",
+        title: "Training, Evidence Pack & Insurer Renewal",
+        detail:
+          "Delivered bilingual phishing simulations and Law 25 staff training, compiled the board-ready audit dossier, validated recovery procedures, and transitioned into monthly SLA reporting.",
+      },
+    ],
+    deliverables: [
+      "100-point Law 25 baseline and closing maturity scorecard",
+      "Documented Privacy Officer (RPRP) governance charter & retention schedule",
+      "CAI-ready confidentiality incident register and escalation playbook",
+      "100% Microsoft Intune management & full-disk BitLocker encryption",
+      "Enforced Entra ID MFA with risk-based Conditional Access policies",
+      "24/7 SentinelOne EDR/XDR deployment with automated isolation",
+      "Bilingual staff awareness training & recurring phishing simulations",
+      "Monthly executive compliance report prepared for board & insurers",
+    ],
   },
   {
     _id: "case-study-veeam-manufacturier-en",
