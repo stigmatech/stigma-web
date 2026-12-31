@@ -172,7 +172,7 @@ const content = `
         <ul class="reslist__grid">
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-diagnostic-loi25.jpg" alt="Diagnostic Gratuit Loi 25 sur 100 — Stigma Technologies" width="1200" height="760" loading="eager" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-diagnostic-loi25.webp" alt="Diagnostic Gratuit Loi 25 sur 100 — Stigma Technologies" width="1200" height="760" loading="eager" decoding="async">
               <span class="res-card__kind">Outil interactif · 3 min</span>
               <h2 class="res-card__title"><a href="/diagnostic-loi-25">Diagnostic Gratuit Loi 25 (Québec) : votre score sur 100</a></h2>
               <p class="res-card__desc">Évaluez votre organisation sur 16 critères officiels de la CAI répartis sur 4 piliers (RPRP, consentement, sécurité TI, incidents &amp; EFVP) et obtenez instantanément votre plan d’action.</p>
@@ -188,7 +188,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-calculateur-fde.jpg" alt="Calculateur de ROI IA Embarquée (FDE) — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-calculateur-fde.webp" alt="Calculateur de ROI IA Embarquée (FDE) — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Calculateur ROI</span>
               <h2 class="res-card__title"><a href="/services/fde">Calculateur de ROI : Ingénierie IA embarquée (FDE) en 30 jours</a></h2>
               <p class="res-card__desc">Simulez les heures économisées par semaine, les économies annuelles nettes et le délai de récupération d’un premier agent IA déployé directement dans vos opérations.</p>
@@ -204,7 +204,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-grille-cloud.jpg" alt="Grille d'évaluation pour la modernisation Cloud & Azure Canada" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-grille-cloud.webp" alt="Grille d'évaluation pour la modernisation Cloud & Azure Canada" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Liste de contrôle</span>
               <h2 class="res-card__title"><a href="/ressources/grille-modernisation-cloud">Douze questions indispensables avant de migrer votre infrastructure vers le Cloud</a></h2>
               <p class="res-card__desc">La grille d’évaluation complète pour auditer la souveraineté de vos données, les coûts réels d’hébergement Azure Canada et l’étanchéité de vos sauvegardes immuables.</p>
@@ -220,7 +220,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-donnees-ia.jpg" alt="Guide de préparation des données pour les agents IA" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-donnees-ia.webp" alt="Guide de préparation des données pour les agents IA" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Guide pratique</span>
               <h2 class="res-card__title"><a href="/ressources/preparation-donnees-ia">Comment préparer et assainir vos données pour déployer des agents IA</a></h2>
               <p class="res-card__desc">La méthode éprouvée pour structurer vos bases documentaires internes, éliminer les risques d’hallucination et sécuriser vos accès avant le déploiement de Copilot ou d’agents privés.</p>
@@ -236,7 +236,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-indice-cyber-ia.jpg" alt="Indice de maturité Cybersécurité & IA 2026 au Québec" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-indice-cyber-ia.webp" alt="Indice de maturité Cybersécurité & IA 2026 au Québec" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Étude 2026 · 63 PME</span>
               <h2 class="res-card__title"><a href="/services/audit-maturite-cyber-ia">Indice de maturité Cybersécurité, Loi 25 &amp; IA au Québec</a></h2>
               <p class="res-card__desc">Comparez votre PME aux 63 organisations québécoises auditées sur 100 points : résultats par secteur d’activité, écarts critiques et méthodologie de remédiation MIP.</p>
@@ -252,7 +252,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-subventions-scale-ai.jpg" alt="Guide des subventions Scale AI, ESSOR et PCAN pour projets IA" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-subventions-scale-ai.webp" alt="Guide des subventions Scale AI, ESSOR et PCAN pour projets IA" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Guide financement</span>
               <h2 class="res-card__title"><a href="/blog/subventions-scale-ai-essor-pcan-projets-ia">Subventions Scale AI, ESSOR &amp; PCAN : financer jusqu’à 85 % de vos projets IA</a></h2>
               <p class="res-card__desc">Tableau comparatif des taux de couverture, critères d’admissibilité et conseils d’experts pour structurer votre dossier de financement IA au Québec avant le premier dollar investi.</p>

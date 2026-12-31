@@ -67,7 +67,7 @@ const content = `
         <ul class="reslist__grid">
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-diagnostic-loi25.jpg" alt="Free Law 25 Diagnostic out of 100 — Stigma Technologies" width="1200" height="760" loading="eager" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-diagnostic-loi25.webp" alt="Free Law 25 Diagnostic out of 100 — Stigma Technologies" width="1200" height="760" loading="eager" decoding="async">
               <span class="res-card__kind">Interactive tool · 3 min</span>
               <h2 class="res-card__title"><a href="/en/law-25-diagnostic">Free Law 25 (Quebec) Diagnostic: your score out of 100</a></h2>
               <p class="res-card__desc">Evaluate your organization against 16 official CAI criteria across 4 pillars (Privacy Officer, consent, IT security, incidents &amp; PIA) and instantly receive your action plan.</p>
@@ -83,7 +83,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-calculateur-fde.jpg" alt="Embedded AI (FDE) ROI Calculator — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-calculateur-fde.webp" alt="Embedded AI (FDE) ROI Calculator — Stigma Technologies" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">ROI calculator</span>
               <h2 class="res-card__title"><a href="/en/services/fde">ROI Calculator: Embedded AI Engineering (FDE) in 30 days</a></h2>
               <p class="res-card__desc">Simulate hours saved per week, net annual savings, and the payback period for a first AI agent deployed directly in your operations.</p>
@@ -99,7 +99,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-grille-cloud.jpg" alt="Assessment grid for Cloud &amp; Azure Canada modernization" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-grille-cloud.webp" alt="Assessment grid for Cloud &amp; Azure Canada modernization" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Checklist</span>
               <h2 class="res-card__title"><a href="/en/services/cloud-migration-microsoft-365">Twelve essential questions before migrating your infrastructure to the Cloud</a></h2>
               <p class="res-card__desc">The complete assessment grid to audit your data sovereignty, true Azure Canada hosting costs, and the integrity of your immutable backups.</p>
@@ -115,7 +115,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-donnees-ia.jpg" alt="Data preparation guide for AI agents" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-donnees-ia.webp" alt="Data preparation guide for AI agents" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Practical guide</span>
               <h2 class="res-card__title"><a href="/en/services/ai-agents">How to prepare and clean your data to deploy AI agents</a></h2>
               <p class="res-card__desc">The proven method to structure your internal knowledge bases, eliminate hallucination risks, and secure access before deploying Copilot or private agents.</p>
@@ -131,7 +131,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-indice-cyber-ia.jpg" alt="2026 Cybersecurity &amp; AI Maturity Index in Quebec" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-indice-cyber-ia.webp" alt="2026 Cybersecurity &amp; AI Maturity Index in Quebec" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">2026 study · 63 SMBs</span>
               <h2 class="res-card__title"><a href="/en/services/cyber-ai-maturity-audit">Cybersecurity, Law 25 &amp; AI Maturity Index in Quebec</a></h2>
               <p class="res-card__desc">Compare your SMB against the 63 Quebec organizations audited on a 100-point scale: results by industry, critical gaps, and MIP remediation methodology.</p>
@@ -147,7 +147,7 @@ const content = `
 
           <li>
             <article class="res-card">
-              <img class="res-card__img" src="/assets/img/covers/res-subventions-scale-ai.jpg" alt="Guide to Scale AI, ESSOR, and CDAP grants for AI projects" width="1200" height="760" loading="lazy" decoding="async">
+              <img class="res-card__img" src="/assets/img/covers/res-subventions-scale-ai.webp" alt="Guide to Scale AI, ESSOR, and CDAP grants for AI projects" width="1200" height="760" loading="lazy" decoding="async">
               <span class="res-card__kind">Funding guide</span>
               <h2 class="res-card__title"><a href="/en/blog/scale-ai-essor-grants-financing-ai-projects">Scale AI, ESSOR &amp; CDAP Grants: fund up to 85% of your AI projects</a></h2>
               <p class="res-card__desc">Comparison table of coverage rates, eligibility criteria, and expert advice to structure your AI funding application in Quebec before the first dollar is invested.</p>
